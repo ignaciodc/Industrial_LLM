@@ -28,11 +28,12 @@ START = datetime(2026, 1, 1)
 def main(seed: int = 42):
     rng = random.Random(seed)
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if DB_PATH.exists():
-        DB_PATH.unlink()  # always rebuild from scratch
 
+    # Always rebuild from scratch. The table is dropped instead of deleting the file,
+    # which fails on Windows when another process still has the database open.
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
+    c.execute("DROP TABLE IF EXISTS machine_data")
     c.execute("""
         CREATE TABLE machine_data (
             id INTEGER PRIMARY KEY,

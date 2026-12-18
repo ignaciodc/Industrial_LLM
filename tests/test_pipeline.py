@@ -1,4 +1,5 @@
 """Offline tests (no LLM, no embedding model): python -m pytest -q   or   python tests/test_pipeline.py"""
+import contextlib
 import json
 import sqlite3
 import subprocess
@@ -41,10 +42,10 @@ def test_scoring_set_and_nodata():
 
 def test_database_is_deterministic():
     subprocess.run([sys.executable, str(ROOT / "database" / "create_machine_db.py")], check=True, capture_output=True)
-    with sqlite3.connect(DB_PATH) as c:
+    with contextlib.closing(sqlite3.connect(DB_PATH)) as c:
         a = c.execute("SELECT SUM(cycle_time), SUM(temperature) FROM machine_data WHERE machine_id='M1'").fetchone()
     subprocess.run([sys.executable, str(ROOT / "database" / "create_machine_db.py")], check=True, capture_output=True)
-    with sqlite3.connect(DB_PATH) as c:
+    with contextlib.closing(sqlite3.connect(DB_PATH)) as c:
         b = c.execute("SELECT SUM(cycle_time), SUM(temperature) FROM machine_data WHERE machine_id='M1'").fetchone()
     assert a == b
 
