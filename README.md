@@ -17,7 +17,7 @@ three evidence sources before a small local LLM writes the answer:
 4. **Handbook retrieval** (`RAG/`): MiniLM (`all-MiniLM-L6-v2`) embeddings stored in SQLite, cosine similarity plus lexical re-ranking, top-2 chunks.
 5. **Local LLM** (`agent/llm_interface.py`): Llama 3.1 8B (GGUF, Q4_K_M) through `llama-cpp-python`, `temperature=0`, `seed=42`.
 
-The benchmark (`experiments/`) compares four execution modes (`LLM`, `RAG`, `TOOL`, `PROPOSED`) defined in `experiments/pipeline.py`.
+The benchmark (`experiments/`) compares four execution modes (`LLM`, `RAG`, `TOOL`, `PROPOSED`) defined in `experiments/pipeline.py`. Three ablation variants of `PROPOSED` isolate the contribution of each component: `DATA` (LLM + machine evidence only), `NO_VALIDATOR` (without the hypothesis annotation) and `NO_HANDBOOK` (without the retrieved handbook sections).
 
 ## Status and limitations (please read)
 
@@ -81,6 +81,9 @@ python -m experiments.generate_machine_benchmark      # regenerates the question
 python -m experiments.run_machine_benchmark --modes TOOL            # no LLM needed
 python -m experiments.run_machine_benchmark                         # LLM, RAG, TOOL, PROPOSED
 python -m experiments.evaluate_machine_benchmark                    # tables in experiments/results/machine_tables/
+
+# Ablations (same planner, tool and evidence record; results are appended to the same CSV)
+python -m experiments.run_machine_benchmark --modes DATA NO_VALIDATOR NO_HANDBOOK
 
 # Another LLM (repeat step 4 with a different model; results go to machine_results_<name>.csv)
 ERAG_MODEL_PATH=models/other-model.gguf ERAG_MODEL_NAME=other-model \

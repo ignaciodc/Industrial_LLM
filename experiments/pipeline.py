@@ -22,6 +22,10 @@ class PipelineMode(Enum):
     RAG = "RAG"
     TOOL = "TOOL"
     PROPOSED = "PROPOSED"
+    # Ablation variants of PROPOSED (same planner, tool and evidence record):
+    DATA = "DATA"                  # LLM + machine evidence only (no validator, no handbook)
+    NO_VALIDATOR = "NO_VALIDATOR"  # PROPOSED without the hypothesis annotation
+    NO_HANDBOOK = "NO_HANDBOOK"    # PROPOSED without the retrieved handbook sections
 
 def run_pipeline(
     question: str,
@@ -134,7 +138,11 @@ def run_pipeline(
     # PROPOSED E-RAG
     # =====================================================
 
-    elif mode == PipelineMode.PROPOSED:
+    elif mode in (PipelineMode.PROPOSED, PipelineMode.DATA,
+                  PipelineMode.NO_VALIDATOR, PipelineMode.NO_HANDBOOK):
+
+        use_validator = mode in (PipelineMode.PROPOSED, PipelineMode.NO_HANDBOOK)
+        use_handbook = mode in (PipelineMode.PROPOSED, PipelineMode.NO_VALIDATOR)
 
         t0 = time.perf_counter()
 
@@ -158,25 +166,30 @@ def run_pipeline(
 
             evidence_time = time.perf_counter() - t0
 
+            if use_validator:
+
+                t0 = time.perf_counter()
+
+                hypothesis = validate_hypothesis(
+                    question,
+                    evidence,
+                )
+
+                validation_time = time.perf_counter() - t0
+
+        if use_handbook:
+
             t0 = time.perf_counter()
 
-            hypothesis = validate_hypothesis(
-                question,
-                evidence,
-            )
+            context_chunks = retrieve(question,top_k=2)
 
-            validation_time = time.perf_counter() - t0
-
-        t0 = time.perf_counter()
-
-        context_chunks = retrieve(question,top_k=2)
-
-        rag_time = time.perf_counter() - t0
+            rag_time = time.perf_counter() - t0
 
         t0 = time.perf_counter()
 
         answer = generate_answer(
-            mode=ExecutionMode.PROPOSED,
+            mode=(ExecutionMode.TOOL if mode == PipelineMode.DATA
+                  else ExecutionMode.PROPOSED),
             question=question,
             evidence=evidence,
             context_chunks=context_chunks,

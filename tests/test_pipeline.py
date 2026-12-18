@@ -73,3 +73,32 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok", name)
+
+
+def test_ablation_modes_use_the_expected_components(monkeypatch):
+    """DATA / NO_VALIDATOR / NO_HANDBOOK differ from PROPOSED only in the removed component."""
+    subprocess.run([sys.executable, str(ROOT / "database" / "create_machine_db.py")], check=True, capture_output=True)
+    import experiments.pipeline as pl
+
+    seen = {}
+
+    def fake_generate(mode, question, evidence=None, context_chunks=None, hypothesis=None):
+        seen.update(mode=mode.name, evidence=evidence, chunks=context_chunks, hypothesis=hypothesis)
+        return "ok"
+
+    monkeypatch.setattr(pl, "generate_answer", fake_generate)
+    monkeypatch.setattr(pl, "retrieve", lambda q, top_k=2: ["handbook"])
+    q = "Is the cycle time of machine M9 increasing?"
+
+    expected = {  # mode -> (LLM prompt mode, handbook given, hypothesis given)
+        "PROPOSED": ("PROPOSED", True, True),
+        "NO_VALIDATOR": ("PROPOSED", True, False),
+        "NO_HANDBOOK": ("PROPOSED", False, True),
+        "DATA": ("TOOL", False, False),
+    }
+    for name, (llm_mode, handbook, hypothesis) in expected.items():
+        pl.run_pipeline(q, pl.PipelineMode[name])
+        assert seen["mode"] == llm_mode, name
+        assert seen["evidence"], name  # every variant receives the same evidence record
+        assert (seen["chunks"] is not None) == handbook, name
+        assert (seen["hypothesis"] is not None) == hypothesis, name
