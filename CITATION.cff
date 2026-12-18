@@ -4,7 +4,26 @@ title: "Industrial_LLM: Evidence-Aware Retrieval-Augmented Generation for Indust
 type: software
 authors:
   - given-names: "Ignacio"
-    family-names: "TODO"   # TODO: complete authors, affiliations and ORCID
+    family-names: "Diaz-Cano"
+    email: "ignacio.diaz@uca.es"
+    affiliation: "University of Cadiz, Higher School of Engineering, Department of Computer Engineering"
+  - given-names: "Arturo"
+    family-names: "Morgado-Estevez"
+    email: "arturo.morgado@uca.es"
+    affiliation: "University of Cadiz"
+  - given-names: "Salvador"
+    family-names: "Canas Moreno"
+    email: "salvador.canas@uca.es"
+    affiliation: "University of Cadiz"
+  - given-names: "Pablo"
+    family-names: "Medina-Coello"
+    email: "pablo.medina@uca.es"
+    affiliation: "University of Cadiz"
+  - given-names: "Blas"
+    family-names: "Salvador-Dominguez"
+    email: "blas.salvador@uca.es"
+    affiliation: "University of Cadiz"
 repository-code: "https://github.com/ignaciodc/Industrial_LLM"
 license: MIT
-# TODO: add `doi` (Zenodo) after creating a tagged release, and `preferred-citation` once the article is accepted.
+# TODO: add `doi` (Zenodo) after creating a tagged release, ORCID iDs if the authors want them,
+# and `preferred-citation` once the article is accepted. Author names follow the manuscript.
