@@ -1,3 +1,6 @@
 model,comparison,n_pairs,only_PROPOSED_correct,only_other_correct,p_value_exact_mcnemar
+llama-3.1-8b,PROPOSED vs DATA,107,3,34,1.23e-07
 llama-3.1-8b,PROPOSED vs LLM,107,57,7,7.64e-11
+llama-3.1-8b,PROPOSED vs NO_HANDBOOK,107,6,20,0.00936
+llama-3.1-8b,PROPOSED vs NO_VALIDATOR,107,5,21,0.00249
 llama-3.1-8b,PROPOSED vs RAG,107,41,3,1.62e-09
