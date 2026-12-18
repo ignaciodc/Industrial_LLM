@@ -45,6 +45,14 @@ def main():
     out = args.out or RESULTS / f"machine_results_{model_name}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    # Resume: skip (question, mode) pairs already stored, so an interrupted run can be restarted.
+    done = set()
+    if out.exists():
+        with open(out, newline="", encoding="utf-8") as fh:
+            done = {(r["question_id"], r["mode"]) for r in csv.DictReader(fh)}
+        if done:
+            print(f"Resuming: {len(done)} runs already in {out}")
+
     new = not out.exists()
     with open(out, "a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
@@ -52,6 +60,8 @@ def main():
             w.writeheader()
         for i, s in enumerate(samples, 1):
             for mode in args.modes:
+                if (s["id"], mode) in done:
+                    continue
                 r = run_pipeline(s["question"], PipelineMode[mode])
                 w.writerow({
                     "question_id": s["id"], "category": s["category"], "qtype": s["qtype"],
