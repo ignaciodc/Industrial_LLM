@@ -1,0 +1,6 @@
+validation_type,correct,partial,incorrect
+generic,5,24,21
+input,0,4,24
+output,0,0,3
+validation,0,0,33
+workflow,14,0,14

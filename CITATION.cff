@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article."
+title: "Industrial_LLM: Evidence-Aware Retrieval-Augmented Generation for Industrial Decision Support"
+type: software
+authors:
+  - given-names: "Ignacio"
+    family-names: "TODO"   # TODO: complete authors, affiliations and ORCID
+repository-code: "https://github.com/ignaciodc/Industrial_LLM"
+license: MIT
+# TODO: add `doi` (Zenodo) after creating a tagged release, and `preferred-citation` once the article is accepted.

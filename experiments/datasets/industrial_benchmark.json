@@ -1,0 +1,2047 @@
+[
+    {
+        "id": "ANA_043",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "According to the handbook, how is Calculate_OEEComponents typically used?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.BOTTLENECK_LINE_0",
+            "rid": "RID:ROUTE.BOTTLENECK_LINE",
+            "tool": "Calculate_OEEComponents",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Q: \"Which station is the bottleneck?\" → A: Run OEEComponents first, identify station with highest P50, then CTT on that station"
+        }
+    },
+    {
+        "id": "ANA_046",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "In which analytical scenario is GLOBAL recommended?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.ML_0",
+            "rid": "RID:GLOBAL.ML",
+            "tool": "GLOBAL",
+            "topic": "ML_INTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Advanced Analytics",
+                "CTT"
+            ],
+            "reference_answer": "• Before acting on any Auto Random Forest, XGBoost, PCA, or MLR result • When ML output seems to contradict process knowledge"
+        }
+    },
+    {
+        "id": "ROB_071",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What should be checked before using AI_SPC to avoid invalid results?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.SPC.OVERVIEW_0",
+            "rid": "RID:TOOL.SPC.OVERVIEW",
+            "tool": "AI_SPC",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Process stable and understood; variables clearly defined; data quality ensured; see"
+        }
+    },
+    {
+        "id": "DAT_029",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What should be checked before running XGBoost?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.XGBOOST.OVERVIEW_0",
+            "rid": "RID:TOOL.XGBOOST.OVERVIEW",
+            "tool": "XGBoost",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Monitoring",
+                "SPC",
+                "XGBoost",
+                "Y By Category"
+            ],
+            "reference_answer": "Y defined; X variables selected (typically top candidates from AutoRF); see RID:GLOBAL.ML"
+        }
+    },
+    {
+        "id": "HYB_061",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "Which analysis normally follows WormHole in a complete workflow?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.WORMHOLE.OVERVIEW_0",
+            "rid": "RID:TOOL.WORMHOLE.OVERVIEW",
+            "tool": "WormHole",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Complete process path of one tracked entity; waiting times between stations; transfer delays"
+        }
+    },
+    {
+        "id": "ROB_070",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What pitfalls can make the results of Calculate_OEEComponents unreliable?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.BOTTLENECK_LINE_0",
+            "rid": "RID:ROUTE.BOTTLENECK_LINE",
+            "tool": "Calculate_OEEComponents",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Parallel stations need Machine Grouping — see RID:GLOBAL.SETTINGS • Do not use CTT alone for line-level comparison — it is single-station only"
+        }
+    },
+    {
+        "id": "DAT_023",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What should be checked before running Base_Analytics?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.BASE.OVERVIEW_0",
+            "rid": "RID:TOOL.BASE.OVERVIEW",
+            "tool": "Base_Analytics",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Filters intentional; one row = one valid observation; see RID:GLOBAL.FILTERS"
+        }
+    },
+    {
+        "id": "HYB_054",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "After completing Calculate_QualityAnalysis, what should be done next?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.QUALITY.OVERVIEW_0",
+            "rid": "RID:TOOL.QUALITY.OVERVIEW",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Auto Random Forest",
+                "CTT",
+                "OEE",
+                "Random Forest"
+            ],
+            "reference_answer": "• Combine with CTT and OEE Components for full station/line picture • For driver investigation: Auto Random Forest with quality variable as Y"
+        }
+    },
+    {
+        "id": "HYB_052",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "Which tool is recommended after GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.FILTERS_0",
+            "rid": "RID:GLOBAL.FILTERS",
+            "tool": "GLOBAL",
+            "topic": "CORRECTNESS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Serial Search"
+            ],
+            "reference_answer": "• Use Serial Search to validate setup; rerun analysis with explicit and intentional window"
+        }
+    },
+    {
+        "id": "DAT_018",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What outputs are expected from GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "What must be configured for trustworthy results in all analyses"
+        }
+    },
+    {
+        "id": "MAN_002",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What prerequisites should be verified before using Calculate_OEEComponents?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.BOTTLENECK_LINE_0",
+            "rid": "RID:ROUTE.BOTTLENECK_LINE",
+            "tool": "Calculate_OEEComponents",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "See RID:GLOBAL.SETTINGS, RID:GLOBAL.FILTERS"
+        }
+    },
+    {
+        "id": "ROB_065",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What should be checked before using GLOBAL to avoid invalid results?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "• Record ID not unique → Serial Search breaks, individual cycles cannot be distinguished • Serial Link missing or inconsistent → 90%+ of the platform functions fail or produce meaningless results • Date2 exists but does not represent the true end time → cycle times and bottleneck analyses are incorrect • Order By does not match Date logic → overlapping or negative cycle times • Missing Machine Grouping for parallel stations → timestamps from different processes are combined, CTT and OEE become unusable"
+        }
+    },
+    {
+        "id": "ANA_036",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "Explain the purpose of Calculate_CTTAnalysis.",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:MIS.P10_P50_0",
+            "rid": "RID:MIS.P10_P50",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "MISINTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:MIS.P10_P50 | TOOL:Calculate_CTTAnalysis | TOPIC:MISINTERPRETATION INTENTS: P10 vs P50, difference P10 P50, what is P10, what is P50, percentile meaning, station looks slow but P10 is fine SYMPTOM: • Station appears slow despite good technical performance • P10 and P50 confused when identifying bottleneck LIKELY_CAUSE: • P10 and P50 serve different purposes and are conflated HOW_TO_FIX: • P10 = 10th percentile cycle time = TECHNICAL CAPABILITY (how fast the station CAN run) • P50 = median flow cycle time = ACTUAL FLOW (includes up/downstream constraints) • Good P10 + High P50 = logistical constraint (starvation or blocking) — not a technical problem • Bottleneck identification uses P50; technical capability uses P10 RELATED_RIDS: RID:TOOL.CTT.INTERPRETATION, RID:TOOL.OEECOMP.INTERPRETATION"
+        }
+    },
+    {
+        "id": "ROB_068",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What can cause incorrect conclusions when using Calculate_QualityAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.QUALITY_STATION_0",
+            "rid": "RID:ROUTE.QUALITY_STATION",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Unintended station filter = wrong scope (see RID:GLOBAL.FILTERS) • Confusing FTQ with LTQ — see RID:MIS.FTQ_LTQ"
+        }
+    },
+    {
+        "id": "DAT_030",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What outputs are expected from Calculate_QualityAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.QUALITY.OVERVIEW_0",
+            "rid": "RID:TOOL.QUALITY.OVERVIEW",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Auto Random Forest",
+                "CTT",
+                "OEE",
+                "Random Forest"
+            ],
+            "reference_answer": "FTQ (first-pass rate), LTQ (final yield), rework intensity per serial"
+        }
+    },
+    {
+        "id": "MAN_007",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What is GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:MIS.MACHINE_GROUPING_0",
+            "rid": "RID:MIS.MACHINE_GROUPING",
+            "tool": "GLOBAL",
+            "topic": "MISINTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:MIS.MACHINE_GROUPING | TOOL:GLOBAL | TOPIC:MISINTERPRETATION INTENTS: machine grouping missing, wrong cycle times, cycle time drops, parallel machines, CTT wrong, negative cycle time, cycle times too low, parallel stations mixed SYMPTOM: • CTT shows sudden cycle-time drops well below physically plausible values • OEE Components shows excessive losses for parallel machine stations LIKELY_CAUSE: • Parallel stations are not separated — Machine Grouping not configured • Timestamps from different physical processes are combined, creating artificial short intervals HOW_TO_FIX: • Configure Machine Grouping using the station or nest identifier column • Each unique value in Machine Grouping = independent CTT stream • Rerun CTT and OEE Components after fix ⚠ WARNING: the platform calculates CTT correctly even in this case. The error is interpretational and caused by incorrect configuration. Only physical knowledge of the line reveals the issue. RELATED_RIDS: RID:GLOBAL.SETTINGS, RID:TOOL.CTT.PITFALLS, RID:TOOL.OEECOMP.PREREQS"
+        }
+    },
+    {
+        "id": "ANA_042",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "In which analytical scenario is Calculate_ChangeOverAnalysis recommended?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CHANGEOVER.OVERVIEW_0",
+            "rid": "RID:TOOL.CHANGEOVER.OVERVIEW",
+            "tool": "Calculate_ChangeOverAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "OEE"
+            ],
+            "reference_answer": "• Model mix affects station availability • Setup effort is suspected to be excessive • Structural losses dominate availability (not random downtime)"
+        }
+    },
+    {
+        "id": "HYB_058",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "After completing Auto_Random_Forest, what should be done next?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.AUTORF.OVERVIEW_0",
+            "rid": "RID:TOOL.AUTORF.OVERVIEW",
+            "tool": "Auto_Random_Forest",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "XGBoost",
+                "Y By Category"
+            ],
+            "reference_answer": "• XGBoost with top-ranked X candidates for deeper modeling (RID:TOOL.XGBOOST.OVERVIEW) • Y by Category to interpret how drivers affect the result"
+        }
+    },
+    {
+        "id": "DAT_019",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What inputs are required for Calculate_QualityAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.QUALITY.OVERVIEW_0",
+            "rid": "RID:TOOL.QUALITY.OVERVIEW",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Auto Random Forest",
+                "CTT",
+                "OEE",
+                "Random Forest"
+            ],
+            "reference_answer": "Station table with OK/NOK status; Serial Link; explicit station filter"
+        }
+    },
+    {
+        "id": "DAT_024",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What inputs are required for GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.FILTERS_0",
+            "rid": "RID:GLOBAL.FILTERS",
+            "tool": "GLOBAL",
+            "topic": "CORRECTNESS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Serial Search"
+            ],
+            "reference_answer": "None"
+        }
+    },
+    {
+        "id": "VAL_079",
+        "category": "validation",
+        "reasoning_type": "validation",
+        "difficulty": "medium",
+        "question": "How can the results obtained with GLOBAL be validated?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "• Run Serial Search after configuring Settings. If it works, basic configuration is valid. If not, fix before proceeding."
+        }
+    },
+    {
+        "id": "ANA_040",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "Explain the purpose of Advanced_Analytics.",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.ADVANCED.OVERVIEW_0",
+            "rid": "RID:TOOL.ADVANCED.OVERVIEW",
+            "tool": "Advanced_Analytics",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Statistically relevant predictors for binary outcomes; interaction effects; event impact quantification"
+        }
+    },
+    {
+        "id": "HYB_056",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "Which analysis normally follows Base_Analytics in a complete workflow?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.BASE.OVERVIEW_0",
+            "rid": "RID:TOOL.BASE.OVERVIEW",
+            "tool": "Base_Analytics",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Descriptive statistics and visualizations; distribution shapes; trend direction; categorical dominance"
+        }
+    },
+    {
+        "id": "MAN_015",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What is Auto_Random_Forest?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.AUTORF.INTERPRETATION_0",
+            "rid": "RID:TOOL.AUTORF.INTERPRETATION",
+            "tool": "Auto_Random_Forest",
+            "topic": "INTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:TOOL.AUTORF.INTERPRETATION | TOOL:Auto_Random_Forest | TOPIC:INTERPRETATION INTENTS: how to read auto random forest, what does ranking mean, importance score AutoRF, interpret AutoRF results • Ranking reflects statistical association, NOT causality • Ranking score combines: absolute correlation + mutual information + RF model importance • High rank = statistically associated, does NOT mean the variable is controllable • Numeric variables: included automatically • Categorical variables: included if category count is below threshold (high-cardinality excluded) • Class balancing applied to reduce bias in imbalanced OK/NOK outcomes ⚠ WARNING: See RID:GLOBAL.ML for ML interpretation rules. Always validate with process knowledge. XGBoost"
+        }
+    },
+    {
+        "id": "MAN_010",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What prerequisites should be verified before using Calculate_QualityAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.QUALITY.OVERVIEW_0",
+            "rid": "RID:TOOL.QUALITY.OVERVIEW",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Auto Random Forest",
+                "CTT",
+                "OEE",
+                "Random Forest"
+            ],
+            "reference_answer": "See RID:TOOL.QUALITY.PREREQS; RID:GLOBAL.SETTINGS; RID:GLOBAL.FILTERS"
+        }
+    },
+    {
+        "id": "DAT_032",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What should be checked before running Calculate_ChangeOverAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.CHANGEOVER_0",
+            "rid": "RID:ROUTE.CHANGEOVER",
+            "tool": "Calculate_ChangeOverAnalysis",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Model setting defined; CTT understood for the station; see RID:GLOBAL.SETTINGS"
+        }
+    },
+    {
+        "id": "DAT_022",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What should be checked before running Calculate_QualityAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.QUALITY.OVERVIEW_0",
+            "rid": "RID:TOOL.QUALITY.OVERVIEW",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Auto Random Forest",
+                "CTT",
+                "OEE",
+                "Random Forest"
+            ],
+            "reference_answer": "See RID:TOOL.QUALITY.PREREQS; RID:GLOBAL.SETTINGS; RID:GLOBAL.FILTERS"
+        }
+    },
+    {
+        "id": "VAL_080",
+        "category": "validation",
+        "reasoning_type": "validation",
+        "difficulty": "medium",
+        "question": "How do you know whether Calculate_CTTAnalysis has produced reliable results?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CTT.PREREQS_0",
+            "rid": "RID:TOOL.CTT.PREREQS",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Run Serial Search before CTT — if it works, basic setup is valid (RID:GLOBAL.SETTINGS)"
+        }
+    },
+    {
+        "id": "MAN_013",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What prerequisites should be verified before using XGBoost?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.XGBOOST.OVERVIEW_0",
+            "rid": "RID:TOOL.XGBOOST.OVERVIEW",
+            "tool": "XGBoost",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Monitoring",
+                "SPC",
+                "XGBoost",
+                "Y By Category"
+            ],
+            "reference_answer": "Y defined; X variables selected (typically top candidates from AutoRF); see RID:GLOBAL.ML"
+        }
+    },
+    {
+        "id": "MAN_009",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "When should Calculate_OEEComponents be used?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.OEECOMP.OVERVIEW_0",
+            "rid": "RID:TOOL.OEECOMP.OVERVIEW",
+            "tool": "Calculate_OEEComponents",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT"
+            ],
+            "reference_answer": "• Comparing performance across all stations to find the line bottleneck • Prioritizing improvement actions across a production line • Combining performance, availability, and quality in one view"
+        }
+    },
+    {
+        "id": "ANA_045",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "According to the handbook, how is GLOBAL typically used?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.FILTERS_0",
+            "rid": "RID:GLOBAL.FILTERS",
+            "tool": "GLOBAL",
+            "topic": "CORRECTNESS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Serial Search"
+            ],
+            "reference_answer": "• Q: \"Why did yield change after I filtered by shift?\" → A: Verify active filters and date window, then rerun with explicit assumptions"
+        }
+    },
+    {
+        "id": "ANA_035",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "What common mistakes lead to incorrect conclusions when using Calculate_CTTAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.CTT_SINGLE_STATION_0",
+            "rid": "RID:ROUTE.CTT_SINGLE_STATION",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Missing Machine Grouping causes plausible-looking but wrong CTT — see"
+        }
+    },
+    {
+        "id": "MAN_014",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What mistakes should be avoided when using Calculate_ChangeOverAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.CHANGEOVER_0",
+            "rid": "RID:ROUTE.CHANGEOVER",
+            "tool": "Calculate_ChangeOverAnalysis",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Change Over ≠ Part Changeover Time — see RID:MIS.CHANGEOVER_VS_CTT • Model must represent a true structural change — using informational attributes inflates losses PART 3: TOOL PAGES CTT — Cycle Time over Time"
+        }
+    },
+    {
+        "id": "DAT_017",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What inputs are required for Base_Analytics?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.BASE.OVERVIEW_0",
+            "rid": "RID:TOOL.BASE.OVERVIEW",
+            "tool": "Base_Analytics",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Selected table; selected variable(s)"
+        }
+    },
+    {
+        "id": "DAT_021",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "How can the results of GLOBAL be validated?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "• Run Serial Search after configuring Settings. If it works, basic configuration is valid. If not, fix before proceeding."
+        }
+    },
+    {
+        "id": "HYB_057",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "After completing Calculate_ChangeOverAnalysis, what should be done next?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CHANGEOVER.OVERVIEW_0",
+            "rid": "RID:TOOL.CHANGEOVER.OVERVIEW",
+            "tool": "Calculate_ChangeOverAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "OEE"
+            ],
+            "reference_answer": "• OEE Components to see aggregate availability impact • CTT for part-to-part flow context"
+        }
+    },
+    {
+        "id": "ANA_048",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "In which analytical scenario is Calculate_QualityAnalysis recommended?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.QUALITY.OVERVIEW_0",
+            "rid": "RID:TOOL.QUALITY.OVERVIEW",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Auto Random Forest",
+                "CTT",
+                "OEE",
+                "Random Forest"
+            ],
+            "reference_answer": "• Analyzing quality performance at a single station • Distinguishing first-pass quality from final yield • Quantifying rework loops and quality-related inefficiencies"
+        }
+    },
+    {
+        "id": "DAT_027",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What inputs are required for Calculate_CTTAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CTT.OVERVIEW_0",
+            "rid": "RID:TOOL.CTT.OVERVIEW",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "OEE"
+            ],
+            "reference_answer": "Selected station table; date filter; Machine Grouping if parallel"
+        }
+    },
+    {
+        "id": "HYB_053",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "What is the recommended next analytical step after using Calculate_QualityAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.QUALITY.OVERVIEW_0",
+            "rid": "RID:TOOL.QUALITY.OVERVIEW",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Auto Random Forest",
+                "CTT",
+                "OEE",
+                "Random Forest"
+            ],
+            "reference_answer": "• Combine with CTT and OEE Components for full station/line picture • For driver investigation: Auto Random Forest with quality variable as Y"
+        }
+    },
+    {
+        "id": "MAN_003",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What is Calculate_CTTAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CTT.PITFALLS_0",
+            "rid": "RID:TOOL.CTT.PITFALLS",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "PITFALLS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:TOOL.CTT.PITFALLS | TOOL:Calculate_CTTAnalysis | TOPIC:PITFALLS INTENTS: CTT wrong, cycle time drops, zero cycle time, bimodal histogram, CTT incorrect, CTT error, CTT artifacts SYMPTOM: Sudden Cycle-Time Drops • Likely cause: Parallel stations mixed due to missing Machine Grouping • Confirm: Cycle times drop below physically plausible values; pattern matches two parallel processes • Fix: Configure Machine Grouping using station or nest identifier — see RID:MIS.MACHINE_GROUPING SYMPTOM: Bimodal or Multi-Peak Histogram • Likely cause: Mixed products, tool change, or process condition change during analysis period • Fix: Split analysis by Model or relevant process parameter; analyze each variant separately SYMPTOM: Exactly Zero Cycle Time Values • Likely cause: Multiple rows for the same part with the same timestamp • Not the same as rework — rework has a different timestamp (true second pass) • Fix: Ensure one row = one actual process cycle per part ⚠ WARNING: CTT calculations always execute successfully. Wrong results from misconfiguration look plausible. Only physical knowledge of the line reveals the issue."
+        }
+    },
+    {
+        "id": "VAL_078",
+        "category": "validation",
+        "reasoning_type": "validation",
+        "difficulty": "medium",
+        "question": "How do you know whether GLOBAL has produced reliable results?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "• Run Serial Search after configuring Settings. If it works, basic configuration is valid. If not, fix before proceeding."
+        }
+    },
+    {
+        "id": "HYB_062",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "Which tool is recommended after Calculate_OEEComponents?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.OEECOMP.OVERVIEW_0",
+            "rid": "RID:TOOL.OEECOMP.OVERVIEW",
+            "tool": "Calculate_OEEComponents",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT"
+            ],
+            "reference_answer": "• CTT on the identified bottleneck station • Change Over Analysis if changeover dominates availability"
+        }
+    },
+    {
+        "id": "ANA_047",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "In which analytical scenario is Calculate_CTTAnalysis recommended?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CTT.OVERVIEW_0",
+            "rid": "RID:TOOL.CTT.OVERVIEW",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "OEE"
+            ],
+            "reference_answer": "• Analyzing a single station's flow and performance behavior • Diagnosing bottlenecks, downtime, or logistical constraints at one station • Understanding technical capability (P10) vs actual flow (P50)"
+        }
+    },
+    {
+        "id": "INT_075",
+        "category": "interpretation",
+        "reasoning_type": "interpretation",
+        "difficulty": "medium",
+        "question": "How should the results produced by GLOBAL be interpreted?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.MONITORING_0",
+            "rid": "RID:GLOBAL.MONITORING",
+            "tool": "GLOBAL",
+            "topic": "MONITORING_PRINCIPLE",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "AutoRF",
+                "CTT",
+                "Quality Analysis",
+                "YByCategory"
+            ],
+            "reference_answer": "• Monitoring detects WHEN something changes; analysis explains WHY it changed • After an SPC alert: use CTT for flow/time context, Quality Analysis for quality context, Base Analytics for distribution inspection"
+        }
+    },
+    {
+        "id": "ROB_064",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What mistakes should be avoided when using Calculate_OEEComponents?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.BOTTLENECK_LINE_0",
+            "rid": "RID:ROUTE.BOTTLENECK_LINE",
+            "tool": "Calculate_OEEComponents",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Parallel stations need Machine Grouping — see RID:GLOBAL.SETTINGS • Do not use CTT alone for line-level comparison — it is single-station only"
+        }
+    },
+    {
+        "id": "DAT_026",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "How can the results of Calculate_CTTAnalysis be validated?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CTT.PREREQS_0",
+            "rid": "RID:TOOL.CTT.PREREQS",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Run Serial Search before CTT — if it works, basic setup is valid (RID:GLOBAL.SETTINGS)"
+        }
+    },
+    {
+        "id": "DAT_016",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What data is needed for Calculate_CTTAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CTT.INTERPRETATION_0",
+            "rid": "RID:TOOL.CTT.INTERPRETATION",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "INTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:TOOL.CTT.INTERPRETATION | TOOL:Calculate_CTTAnalysis | TOPIC:INTERPRETATION INTENTS: how to read CTT, what is P10, what is P50, what is LTM, green area, red area, histogram CTT, finish lines, parts per hour KEY OUTPUTS: • P10 (10th percentile): technical capability — how fast the station CAN run • P50 (median): actual flow cycle time — includes logistical effects from up/downstream • LTM (Lost Time Minutes): time classified as downtime (gaps > 3×P10) • Green area: theoretical minimum production time (no losses) • Red area: losses from downtime and performance degradation • Grey shaded areas: Product/Model changeovers (planned structural changes) • Parts per Hour bar at top: output stability and hourly fluctuations INTERPRETATION RULES: • If P10 ≈ P50: station is highly automated, technically constrained, likely bottleneck • If P50 >> P10: logistical constraints dominate (starvation or blocking) • Histogram single sharp peak: dominant stable process • Histogram multiple peaks: mixed products, variants, or machine groups — separate before analyzing ⚠ WARNING: P10 is the station's technical capability, NOT the design target cycle time. They may differ due to line balancing, quality constraints, or staffing."
+        }
+    },
+    {
+        "id": "ANA_044",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "Explain the purpose of Calculate_QualityAnalysis.",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.QUALITY.INTERPRETATION_0",
+            "rid": "RID:TOOL.QUALITY.INTERPRETATION",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "INTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:TOOL.QUALITY.INTERPRETATION | TOOL:Calculate_QualityAnalysis | TOPIC:INTERPRETATION INTENTS: what is FTQ, what is LTQ, how to read quality analysis, FTQ vs LTQ, rework interpretation KEY METRICS: • FTQ = % of parts that pass on FIRST attempt (no rework at all) • LTQ = % of parts that EVENTUALLY pass (includes reworked parts that finally succeed) • A part may appear multiple times if it went through rework (multiple rows, same Serial, same station) INTERPRETATION RULES: • Low FTQ + High LTQ = heavy rework but most parts eventually pass • Low FTQ + Low LTQ = high scrap / parts failing permanently • FTQ and LTQ are computed by the platform from serial history — not pre-calculated in source DB ⚠ WARNING: FTQ and LTQ are independent of CTT performance metrics. A station can have high FTQ but poor P50."
+        }
+    },
+    {
+        "id": "HYB_051",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "Which analysis normally follows GLOBAL in a complete workflow?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "• If Serial Search fails, fix Record ID / Serial Link / Date / Order By first • Then proceed to CTT for single-station validation"
+        }
+    },
+    {
+        "id": "ANA_039",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "Explain the purpose of AI_SPC.",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:MIS.SPC_ROOT_CAUSE_0",
+            "rid": "RID:MIS.SPC_ROOT_CAUSE",
+            "tool": "AI_SPC",
+            "topic": "MISINTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:MIS.SPC_ROOT_CAUSE | TOOL:AI_SPC | TOPIC:MISINTERPRETATION INTENTS: SPC alert means root cause, SPC shows cause, why did SPC fire, SPC violation, control chart alert, acting on SPC SYMPTOM: • User acts on SPC alert as if the cause is known • User assumes SPC alert identifies the root cause LIKELY_CAUSE: • SPC is a detection tool, not a diagnosis tool — this boundary is often missed HOW_TO_FIX: • SPC alert = statistical abnormality detected • Next step after alert: investigate using CTT, Quality Analysis, or Base Analytics • Monitoring detects WHEN; analysis explains WHY RELATED_RIDS: RID:GLOBAL.MONITORING, RID:TOOL.SPC.OVERVIEW, RID:ROUTE.MONITORING"
+        }
+    },
+    {
+        "id": "MAN_005",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What information does GLOBAL provide?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "What must be configured for trustworthy results in all analyses"
+        }
+    },
+    {
+        "id": "MAN_012",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What information does WormHole provide?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.WORMHOLE.OVERVIEW_0",
+            "rid": "RID:TOOL.WORMHOLE.OVERVIEW",
+            "tool": "WormHole",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Complete process path of one tracked entity; waiting times between stations; transfer delays"
+        }
+    },
+    {
+        "id": "MAN_006",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What prerequisites should be verified before using AI_SPC?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.SPC.OVERVIEW_0",
+            "rid": "RID:TOOL.SPC.OVERVIEW",
+            "tool": "AI_SPC",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Process stable and understood; variables clearly defined; data quality ensured; see"
+        }
+    },
+    {
+        "id": "HYB_060",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "Which tool is recommended after XGBoost?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.XGBOOST.OVERVIEW_0",
+            "rid": "RID:TOOL.XGBOOST.OVERVIEW",
+            "tool": "XGBoost",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Monitoring",
+                "SPC",
+                "XGBoost",
+                "Y By Category"
+            ],
+            "reference_answer": "• Y by Category to interpret categorical distributions • Engineering investigation to validate findings ⚠ WARNING: XGBoost describes predictive relationships, not root causes. Strong effects must be validated before action. See RID:GLOBAL.ML. SPC and AI-Based Monitoring"
+        }
+    },
+    {
+        "id": "ROB_073",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What should be checked before using WormHole to avoid invalid results?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.WORMHOLE.OVERVIEW_0",
+            "rid": "RID:TOOL.WORMHOLE.OVERVIEW",
+            "tool": "WormHole",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Correct Serial Link; consistent Date ordering across stations; see RID:GLOBAL.SETTINGS"
+        }
+    },
+    {
+        "id": "MAN_011",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What prerequisites should be verified before using GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.ML_0",
+            "rid": "RID:GLOBAL.ML",
+            "tool": "GLOBAL",
+            "topic": "ML_INTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Advanced Analytics",
+                "CTT"
+            ],
+            "reference_answer": "Clearly defined Y (result variable); validated data model; stable process"
+        }
+    },
+    {
+        "id": "VAL_077",
+        "category": "validation",
+        "reasoning_type": "validation",
+        "difficulty": "medium",
+        "question": "What validation procedure is recommended for Calculate_CTTAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CTT.PREREQS_0",
+            "rid": "RID:TOOL.CTT.PREREQS",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Run Serial Search before CTT — if it works, basic setup is valid (RID:GLOBAL.SETTINGS)"
+        }
+    },
+    {
+        "id": "INT_074",
+        "category": "interpretation",
+        "reasoning_type": "interpretation",
+        "difficulty": "medium",
+        "question": "What conclusions can be drawn from GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.MONITORING_0",
+            "rid": "RID:GLOBAL.MONITORING",
+            "tool": "GLOBAL",
+            "topic": "MONITORING_PRINCIPLE",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "AutoRF",
+                "CTT",
+                "Quality Analysis",
+                "YByCategory"
+            ],
+            "reference_answer": "• Monitoring detects WHEN something changes; analysis explains WHY it changed • After an SPC alert: use CTT for flow/time context, Quality Analysis for quality context, Base Analytics for distribution inspection"
+        }
+    },
+    {
+        "id": "INT_076",
+        "category": "interpretation",
+        "reasoning_type": "interpretation",
+        "difficulty": "medium",
+        "question": "What is the correct interpretation of the output of GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.MONITORING_0",
+            "rid": "RID:GLOBAL.MONITORING",
+            "tool": "GLOBAL",
+            "topic": "MONITORING_PRINCIPLE",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "AutoRF",
+                "CTT",
+                "Quality Analysis",
+                "YByCategory"
+            ],
+            "reference_answer": "• Monitoring detects WHEN something changes; analysis explains WHY it changed • After an SPC alert: use CTT for flow/time context, Quality Analysis for quality context, Base Analytics for distribution inspection"
+        }
+    },
+    {
+        "id": "ANA_033",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "What common mistakes lead to incorrect conclusions when using GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.FILTERS_0",
+            "rid": "RID:GLOBAL.FILTERS",
+            "tool": "GLOBAL",
+            "topic": "CORRECTNESS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Serial Search"
+            ],
+            "reference_answer": "• Results can look plausible but be wrong if filters or time window are unintended • Forgotten or left-over filters from previous analyses are a leading cause of wrong conclusions • Global filters (Start Date, End Date, Zero, Null) apply to ALL tables; other filters apply only to the table they are set in"
+        }
+    },
+    {
+        "id": "DAT_031",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What inputs are required for Calculate_OEEComponents?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.OEECOMP.OVERVIEW_0",
+            "rid": "RID:TOOL.OEECOMP.OVERVIEW",
+            "tool": "Calculate_OEEComponents",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT"
+            ],
+            "reference_answer": "All station tables in active date filter"
+        }
+    },
+    {
+        "id": "ROB_069",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What mistakes should be avoided when using GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.FILTERS_0",
+            "rid": "RID:GLOBAL.FILTERS",
+            "tool": "GLOBAL",
+            "topic": "CORRECTNESS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Serial Search"
+            ],
+            "reference_answer": "• Results can look plausible but be wrong if filters or time window are unintended • Forgotten or left-over filters from previous analyses are a leading cause of wrong conclusions • Global filters (Start Date, End Date, Zero, Null) apply to ALL tables; other filters apply only to the table they are set in"
+        }
+    },
+    {
+        "id": "MAN_004",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What mistakes should be avoided when using GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "• Record ID not unique → Serial Search breaks, individual cycles cannot be distinguished • Serial Link missing or inconsistent → 90%+ of the platform functions fail or produce meaningless results • Date2 exists but does not represent the true end time → cycle times and bottleneck analyses are incorrect • Order By does not match Date logic → overlapping or negative cycle times • Missing Machine Grouping for parallel stations → timestamps from different processes are combined, CTT and OEE become unusable"
+        }
+    },
+    {
+        "id": "ROB_066",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What should be checked before using Calculate_QualityAnalysis to avoid invalid results?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.QUALITY_STATION_0",
+            "rid": "RID:ROUTE.QUALITY_STATION",
+            "tool": "Calculate_QualityAnalysis",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Unintended station filter = wrong scope (see RID:GLOBAL.FILTERS) • Confusing FTQ with LTQ — see RID:MIS.FTQ_LTQ"
+        }
+    },
+    {
+        "id": "ANA_041",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "What common mistakes lead to incorrect conclusions when using Calculate_ChangeOverAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.CHANGEOVER_0",
+            "rid": "RID:ROUTE.CHANGEOVER",
+            "tool": "Calculate_ChangeOverAnalysis",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Change Over ≠ Part Changeover Time — see RID:MIS.CHANGEOVER_VS_CTT • Model must represent a true structural change — using informational attributes inflates losses PART 3: TOOL PAGES CTT — Cycle Time over Time"
+        }
+    },
+    {
+        "id": "ROB_067",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What pitfalls can make the results of GLOBAL unreliable?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "• Record ID not unique → Serial Search breaks, individual cycles cannot be distinguished • Serial Link missing or inconsistent → 90%+ of the platform functions fail or produce meaningless results • Date2 exists but does not represent the true end time → cycle times and bottleneck analyses are incorrect • Order By does not match Date logic → overlapping or negative cycle times • Missing Machine Grouping for parallel stations → timestamps from different processes are combined, CTT and OEE become unusable"
+        }
+    },
+    {
+        "id": "MAN_008",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "When should Base_Analytics be used?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.BASE.OVERVIEW_0",
+            "rid": "RID:TOOL.BASE.OVERVIEW",
+            "tool": "Base_Analytics",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Exploring data distributions, trends, dominant effects • Detecting instability, drift, or multiple populations • Preparing for deeper root-cause or ML analyses"
+        }
+    },
+    {
+        "id": "DAT_028",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What outputs are expected from Advanced_Analytics?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.ADVANCED.OVERVIEW_0",
+            "rid": "RID:TOOL.ADVANCED.OVERVIEW",
+            "tool": "Advanced_Analytics",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Statistically relevant predictors for binary outcomes; interaction effects; event impact quantification"
+        }
+    },
+    {
+        "id": "ANA_038",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "Explain the purpose of GLOBAL.",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:MIS.ML_CAUSATION_0",
+            "rid": "RID:MIS.ML_CAUSATION",
+            "tool": "GLOBAL",
+            "topic": "MISINTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:MIS.ML_CAUSATION | TOOL:GLOBAL | TOPIC:MISINTERPRETATION INTENTS: ML result is cause, random forest identifies root cause, high importance means cause, XGBoost output is the answer, machine learning output trusted SYMPTOM: • User takes top-ranked ML variable as the confirmed root cause • User plans action based on ML output alone without engineering validation LIKELY_CAUSE: • Prediction is conflated with causation; ML output is treated as final answer HOW_TO_FIX: • ML identifies statistical associations, NOT causes • Validate with Y by Category, process knowledge, controlled experimentation • High importance ≠ controllable or practically relevant RELATED_RIDS: RID:GLOBAL.ML, RID:TOOL.AUTORF.INTERPRETATION,"
+        }
+    },
+    {
+        "id": "DAT_025",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What should be checked before running GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.FILTERS_0",
+            "rid": "RID:GLOBAL.FILTERS",
+            "tool": "GLOBAL",
+            "topic": "CORRECTNESS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Serial Search"
+            ],
+            "reference_answer": "Know active filters and date window before interpreting any result"
+        }
+    },
+    {
+        "id": "DAT_020",
+        "category": "database",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What should be checked before running Auto_Random_Forest?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.DRIVERS_UNKNOWN_X_0",
+            "rid": "RID:ROUTE.DRIVERS_UNKNOWN_X",
+            "tool": "Auto_Random_Forest",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "Clearly defined Y variable; see RID:GLOBAL.SETTINGS, RID:GLOBAL.ML"
+        }
+    },
+    {
+        "id": "HYB_063",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "What is the recommended next analytical step after using GLOBAL?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.FILTERS_0",
+            "rid": "RID:GLOBAL.FILTERS",
+            "tool": "GLOBAL",
+            "topic": "CORRECTNESS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Serial Search"
+            ],
+            "reference_answer": "• Use Serial Search to validate setup; rerun analysis with explicit and intentional window"
+        }
+    },
+    {
+        "id": "ROB_072",
+        "category": "robustness",
+        "reasoning_type": "robustness",
+        "difficulty": "hard",
+        "question": "What mistakes should be avoided when using Calculate_ChangeOverAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.CHANGEOVER_0",
+            "rid": "RID:ROUTE.CHANGEOVER",
+            "tool": "Calculate_ChangeOverAnalysis",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Change Over ≠ Part Changeover Time — see RID:MIS.CHANGEOVER_VS_CTT • Model must represent a true structural change — using informational attributes inflates losses PART 3: TOOL PAGES CTT — Cycle Time over Time"
+        }
+    },
+    {
+        "id": "HYB_055",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "Which tool is recommended after Calculate_CTTAnalysis?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.CTT.OVERVIEW_0",
+            "rid": "RID:TOOL.CTT.OVERVIEW",
+            "tool": "Calculate_CTTAnalysis",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "OEE"
+            ],
+            "reference_answer": "• If bottleneck suspected: run OEEComponents to compare all stations • If model changeovers visible: run ChangeOverAnalysis • If quality issues: run QualityAnalysis"
+        }
+    },
+    {
+        "id": "ANA_037",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "What common mistakes lead to incorrect conclusions when using Calculate_OEEComponents?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:ROUTE.BOTTLENECK_LINE_0",
+            "rid": "RID:ROUTE.BOTTLENECK_LINE",
+            "tool": "Calculate_OEEComponents",
+            "topic": "ROUTING",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Parallel stations need Machine Grouping — see RID:GLOBAL.SETTINGS • Do not use CTT alone for line-level comparison — it is single-station only"
+        }
+    },
+    {
+        "id": "HYB_059",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "After completing GLOBAL, what should be done next?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.FILTERS_0",
+            "rid": "RID:GLOBAL.FILTERS",
+            "tool": "GLOBAL",
+            "topic": "CORRECTNESS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Serial Search"
+            ],
+            "reference_answer": "• Use Serial Search to validate setup; rerun analysis with explicit and intentional window"
+        }
+    },
+    {
+        "id": "ANA_034",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "In which analytical scenario is Base_Analytics recommended?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.BASE.OVERVIEW_0",
+            "rid": "RID:TOOL.BASE.OVERVIEW",
+            "tool": "Base_Analytics",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "• Exploring data distributions, trends, dominant effects • Detecting instability, drift, or multiple populations • Preparing for deeper root-cause or ML analyses"
+        }
+    },
+    {
+        "id": "HYB_050",
+        "category": "hybrid",
+        "reasoning_type": "multi_step",
+        "difficulty": "hard",
+        "question": "What is the recommended next analytical step after using XGBoost?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "RAG",
+            "PROPOSED"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.XGBOOST.OVERVIEW_0",
+            "rid": "RID:TOOL.XGBOOST.OVERVIEW",
+            "tool": "XGBoost",
+            "topic": "OVERVIEW",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "Monitoring",
+                "SPC",
+                "XGBoost",
+                "Y By Category"
+            ],
+            "reference_answer": "• Y by Category to interpret categorical distributions • Engineering investigation to validate findings ⚠ WARNING: XGBoost describes predictive relationships, not root causes. Strong effects must be validated before action. See RID:GLOBAL.ML. SPC and AI-Based Monitoring"
+        }
+    },
+    {
+        "id": "MAN_001",
+        "category": "manual",
+        "reasoning_type": "lookup",
+        "difficulty": "easy",
+        "question": "What is Calculate_OEEComponents?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM"
+        ],
+        "expected": {
+            "chunk_id": "RID:TOOL.OEECOMP.INTERPRETATION_0",
+            "rid": "RID:TOOL.OEECOMP.INTERPRETATION",
+            "tool": "Calculate_OEEComponents",
+            "topic": "INTERPRETATION",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [],
+            "reference_answer": "RID:TOOL.OEECOMP.INTERPRETATION | TOOL:Calculate_OEEComponents | TOPIC:INTERPRETATION INTENTS: how to read OEE components, P10 vs P50 OEE, LTM meaning, bottleneck OEE, which is the bottleneck METRICS: • P10: technical capability (fastest achievable cycle time) • P50: median flow cycle time (includes up/downstream constraints — PRIMARY BOTTLENECK INDICATOR) • LTM: Lost Time Minutes from downtime (availability losses) • FTQ/LTQ: quality metrics derived from Quality Analysis logic BOTTLENECK IDENTIFICATION: • Station with highest P50 = line bottleneck • No automatic bottleneck flag — interpretation is by relative comparison OPTIMIZATION SEQUENCE: • 1. First ensure P10 is achieved (technical capability) • 2. Then improve logistical flow (reduce P50 gap vs P10) • 3. Then address LTM (availability losses) ⚠ WARNING: Improving logistics before stabilizing technical capability leads to misdirected effort."
+        }
+    },
+    {
+        "id": "ANA_049",
+        "category": "analytics",
+        "reasoning_type": "analytical",
+        "difficulty": "medium",
+        "question": "How can you verify that the analysis produced by GLOBAL is correct?",
+        "machine": null,
+        "requires_machine": false,
+        "baseline_modes": [
+            "LLM",
+            "RAG"
+        ],
+        "expected": {
+            "chunk_id": "RID:GLOBAL.SETTINGS_0",
+            "rid": "RID:GLOBAL.SETTINGS",
+            "tool": "GLOBAL",
+            "topic": "PREREQS",
+            "sources": [
+                "manual"
+            ],
+            "next_tools": [
+                "CTT",
+                "Serial Search"
+            ],
+            "reference_answer": "• Run Serial Search after configuring Settings. If it works, basic configuration is valid. If not, fix before proceeding."
+        }
+    }
+]

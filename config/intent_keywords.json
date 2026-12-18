@@ -1,0 +1,85 @@
+{
+    "cycle_analysis": [
+        "cycle",
+        "cycle time",
+        "ct",
+        "throughput",
+        "production rate",
+        "lead time",
+        "bottleneck",
+        "processing time",
+        "processing speed",
+        "line speed",
+        "takt time"
+    ],
+
+    "anomaly_detection": [
+        "anomaly",
+        "anomalies",
+        "abnormal",
+        "abnormality",
+        "alert",
+        "alarm",
+        "spc",
+        "ai-spc",
+        "outlier",
+        "drift",
+        "unstable",
+        "instability",
+        "warning"
+    ],
+
+    "parameter_analysis": [
+        "temperature",
+        "vibration",
+        "torque",
+        "sensor",
+        "machine status",
+        "condition",
+        "machine health",
+        "health"
+    ],
+
+    "quality_analysis": [
+        "quality",
+        "yield",
+        "scrap",
+        "defect",
+        "defects",
+        "rework",
+        "reject",
+        "capability",
+        "cp",
+        "cpk"
+    ],
+
+    "maintenance_analysis": [
+        "maintenance",
+        "failure",
+        "fault",
+        "repair",
+        "inspection",
+        "downtime",
+        "breakdown",
+        "availability",
+        "preventive maintenance",
+        "predictive maintenance"
+    ],
+
+    "manual_interpretation": [
+        "why",
+        "how",
+        "explain",
+        "interpret",
+        "meaning",
+        "what does",
+        "what is",
+        "purpose",
+        "when should",
+        "how should",
+        "recommend",
+        "guideline",
+        "best practice",
+        "workflow"
+    ]
+}

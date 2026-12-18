@@ -1,0 +1,9 @@
+# Core dependencies of the E-RAG prototype (Python 3.10+)
+# NOTE: pin the exact versions of your environment with `pip freeze` before the final release.
+llama-cpp-python>=0.2.75
+sentence-transformers>=2.2.2
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+pdfplumber>=0.10
+tqdm

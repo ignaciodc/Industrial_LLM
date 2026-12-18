@@ -1,0 +1,8 @@
+category,correct,partial,incorrect
+analytics,4,15,15
+database,0,2,15
+hybrid,14,0,14
+interpretation,0,2,4
+manual,1,4,10
+robustness,0,5,25
+validation,0,0,12

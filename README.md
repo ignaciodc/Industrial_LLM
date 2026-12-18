@@ -1,147 +1,105 @@
-# Industrial LLM – An Evidence-Aware Architecture for Reliable Industrial AI
+# Industrial_LLM — Evidence-Aware RAG for Industrial Decision Support
 
-Evidence-Aware RAG Pipeline for Reliable Industrial AI Systems
+Reference implementation and benchmark accompanying the article
+*"Evidence-Aware Retrieval-Augmented Generation for Industrial Decision Support with Deterministic Machine Analytics"*
+(submitted to *Expert Systems with Applications*).
 
-A modular architecture that combines planning, tool execution, retrieval, evidence construction, validation, and LLM reasoning to reduce hallucinations and improve reliability in industrial environments.
+![Pipeline](docs/fig1.png)
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-![LLM](https://img.shields.io/badge/LLM-Llama%203.1%208B-orange)
-![RAG](https://img.shields.io/badge/RAG-Enabled-red)
-![Research](https://img.shields.io/badge/Research-Reproducible-brightgreen)
+## What this is
 
+A local, offline pipeline that answers questions about industrial machines by combining
+three evidence sources before a small local LLM writes the answer:
 
-## Overview
+1. **Rule-based planner** (`agent/planner.py`): extracts the machine identifier and the intent (cycle analysis, anomaly detection, parameter analysis) from the question.
+2. **Deterministic analytics tool** (`agent/tool_router.py`, `analytics/`): computes cycle-time statistics, trends and z-score anomalies over a SQLite database.
+3. **Evidence builder and lightweight hypothesis validator** (`agent/evidence_builder.py`, `agent/hypothesis_validator.py`): produces a structured evidence record and annotates which hypotheses it supports. The outcome is passed to the prompt as an annotation; it does not filter the evidence.
+4. **Handbook retrieval** (`RAG/`): MiniLM (`all-MiniLM-L6-v2`) embeddings stored in SQLite, cosine similarity plus lexical re-ranking, top-2 chunks.
+5. **Local LLM** (`agent/llm_interface.py`): Llama 3.1 8B (GGUF) through `llama-cpp-python`, `temperature=0`, `seed=42`.
 
-Industrial LLM is an evidence-aware framework designed for industrial AI
-applications where reliability, traceability and reproducibility are critical.
+The benchmark (`experiments/`) compares four execution modes (`LLM`, `RAG`, `TOOL`, `PROPOSED`) defined in `experiments/pipeline.py`.
 
-The framework combines:
+## Status and limitations (please read)
 
-- Tool execution
-- Retrieval-Augmented Generation (RAG)
-- Evidence construction
-- Validation mechanisms
-- LLM reasoning
+* This is a research prototype, not a production system.
+* **Results are not reported in this README.** The numbers in `experiments/results/` come from a preliminary run in which none of the 80 benchmark questions names a specific machine, so the deterministic tool and the evidence/validation stages are not exercised by the benchmark. These files are kept only for transparency. The final experiment (machine-level questions, tool-only baseline, balanced modes) will be released together with the final version of the article; see the article for the reported results.
+* The generated answers are cut to at most two sentences and `max_tokens=40`; the context window is `n_ctx=1024`.
+* The synthetic machine database is generated with `numpy`/`random` and is **not seeded** in the current version, so regenerated data will differ slightly from the data used in the paper (see "Known issues").
 
-to reduce hallucinations and improve decision quality.
+## Repository layout
 
-## Motivation
-
-Industrial environments require reliable AI systems.
-
-Traditional LLMs suffer from:
-- Hallucinations
-- Lack of traceability
-- Poor integration with operational data
-
-This project addresses these limitations through an evidence-aware architecture.
-
-## Key Contributions
-
-- Multi-stage reasoning pipeline
-- Tool-augmented analytics
-- Evidence-aware response generation
-- Validation layer for hallucination reduction
-- Selective Retrieval-Augmented Generation (RAG)
-- Fully local deployment
-
-## Experimental Results
-
-### Key Results
-
-- 94.2% Grounded Accuracy
-- 3.7% Hallucination Rate
-- 95.6% Task Success Rate
-- 96.4% Response Consistency
-
-Compared with a standard LLM pipeline, the proposed evidence-aware architecture:
-
-- Improves grounded accuracy by 19.4%
-- Reduces hallucinations by 82.8%
-- Improves task success by 19.3%
-- Improves response consistency by 17.0%
-
-
-| Metric | LLM-only | RAG | Tool-Aug. | Proposed | Gain vs LLM |
-|----------|----------:|----------:|----------:|----------:|----------:|
-| Grounded Accuracy ↑ | 74.8% | 82.7% | 88.4% | **94.2%** | **+19.4%** |
-| Hallucination Rate ↓ | 21.5% | 13.8% | 8.9% | **3.7%** | **−82.8%** |
-| Task Success Rate ↑ | 76.3% | 84.9% | 89.7% | **95.6%** | **+19.3%** |
-| Response Consistency ↑ | 79.4% | 86.2% | 91.1% | **96.4%** | **+17.0%** |
-
-*↑ Higher is better. ↓ Lower is better.*
-
-## Architecture
-
-<p align="center">
-  <a href="docs/fig1.png">
-      <img src="docs/fig1.png" width="800">
-  </a>
-</p>
+```
+agent/        planner, tool router, evidence builder, hypothesis validator, LLM interface, response formatter
+analytics/    SQL-based KPIs, statistical summaries, station tools
+RAG/          chunking (make_chunks_new.py), index building (build_index.py), retriever (retriever.py)
+database/     synthetic machine database (create_machine_db.py) and abnormal machines M9–M13 (abnormal_datas.py)
+experiments/  knowledge graph, dataset generation, benchmark runner, validator, metrics, statistics
+  datasets/   industrial_benchmark.json (80 questions)
+  results/    preliminary outputs (see above)
+index/        chunks2.jsonl (handbook chunks); vector_index.db is regenerated
+config/       intent_keywords.json
+main.py       interactive entry point
+```
 
 ## Installation
 
-
-git clone [https://github.com/ignaciodc/industrial_llm.git](https://github.com/ignaciodc/Industrial_LLM.git)
-
-cd industrial-llm
-
-python -m venv venv
-
-source venv/bin/activate
-
+```bash
+git clone https://github.com/ignaciodc/Industrial_LLM.git
+cd Industrial_LLM
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
 
+Tested with Python 3.10+. The `llama-cpp-python` wheel may need a C/C++ compiler on your platform.
 
-| Component | Purpose |
-|------------|----------|
-| Planner | Task decomposition |
-| Tools | Data acquisition |
-| RAG | Context retrieval |
-| Evidence Validation | Verification |
-| LLM | Final reasoning |
+### External assets that are NOT in this repository
 
-## Associated Publication
+| Asset | Expected path | Why it is missing |
+|---|---|---|
+| Llama 3.1 8B Instruct GGUF | `models/llama-3.1-8b.gguf` | Size (~5 GB) and Meta licence; obtain it from the official source and respect its terms |
+| Equipment handbook PDF | `data/handbook.pdf` | Third-party document; the extracted chunks used by the retriever are provided in `index/chunks2.jsonl` |
+| SQLite databases | `data/machines.db`, `index/vector_index.db` | Generated by the scripts below |
 
-This repository accompanies the research paper:
+## Reproducing the pipeline
 
-Design and Evaluation of an Evidence-Aware RAG Pipeline for Industrial LLM Applications
+All commands are run from the repository root unless stated otherwise.
 
-Submitted to Expert Systems with Applications (Elsevier).
+```bash
+# 1. Synthetic database (machines M1–M3)
+python database/create_machine_db.py
+# 2. Abnormal machines M9–M13 (this script uses a relative path: run it from database/)
+(cd database && python abnormal_datas.py)
 
-## Reproducibility
+# 3. Handbook index (skip chunking if you do not have the PDF: index/chunks2.jsonl is provided)
+python RAG/make_chunks_new.py      # needs data/handbook.pdf
+python RAG/build_index.py
 
-## Reproducibility
-
-All experiments reported in the paper can be reproduced with:
-
-python create_machine_db.py
-python build_index.py
+# 4. Interactive use
 python main.py
-python experiments/evaluate.py
 
+# 5. Benchmark
+python experiments/knowledge_graph.py
+python experiments/generate_dataset.py
+python experiments/benchmark.py
+python experiments/benchmark_validator.py
+python experiments/metrics.py
+python experiments/statistics.py
+```
 
-# Repository Structure
+The benchmark questions are already provided in `experiments/datasets/industrial_benchmark.json`, so steps 1–2 and `generate_dataset.py` are only needed to regenerate them.
 
+## Known issues (tracked for the final release)
 
-src/
-├── planner/       Query decomposition
-├── tools/         External tool execution
-├── rag/           Retrieval-Augmented Generation
-├── evidence/      Evidence construction
-├── validation/    Evidence verification
-└── llm/           Final reasoning
+- `main.py` calls `generate_answer` with an outdated signature; use `experiments/pipeline.py` as the reference entry point until fixed.
+- `prepare_evidence({})` returns "Machine is operating normally" when no evidence exists.
+- Database generation scripts are not seeded.
+- No question of the preliminary benchmark requires machine data (see "Status and limitations").
+- `requirements.txt` is not yet fully pinned.
 
-experiments/
-├── benchmarks/
-├── evaluation/
-└── results/
+## Citation
 
-data/
-└── Industrial benchmark data
-
+Please cite the article once published (see `CITATION.cff`). A Zenodo DOI for the archived release will be added here.
 
 ## License
-MIT License
 
+Code: MIT (see `LICENSE`). The Llama 3.1 model weights and the equipment handbook are subject to their own licences and are not distributed here.
