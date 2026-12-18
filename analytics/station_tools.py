@@ -1,7 +1,7 @@
 import sqlite3
 import numpy as np
 
-DB = "data/machines.db"
+from analytics.specs import DB_PATH as DB, Z_THRESHOLD
 
 def analyze_machine(machine_id):
     conn = sqlite3.connect(DB)
@@ -11,6 +11,7 @@ def analyze_machine(machine_id):
         SELECT cycle_time, temperature, vibration, torque
         FROM machine_data
         WHERE machine_id=?
+        ORDER BY timestamp, id
     """, (machine_id,))
 
     rows = c.fetchall()
@@ -47,7 +48,14 @@ def analyze_machine(machine_id):
     mean_vib, std_vib = stats(vib)
     mean_torque, std_torque = stats(torque)
 
-    trend_cycle = float(cycle[-1] - mean_cycle)
+    # Cycle-time trend: change of the least-squares line fitted to the whole
+    # observation window (slope x (n-1)), in seconds. Unlike "last sample minus
+    # mean" it is not dominated by the noise of a single observation.
+    if len(cycle) > 1:
+        slope = np.polyfit(np.arange(len(cycle)), cycle, 1)[0]
+        trend_cycle = float(slope * (len(cycle) - 1))
+    else:
+        trend_cycle = 0.0
 
     anomalies = []
 
@@ -57,7 +65,7 @@ def analyze_machine(machine_id):
             return
 
         z = (arr[-1] - mean) / std
-        if abs(z) > 2:
+        if abs(z) > Z_THRESHOLD:
             anomalies.append({
                 "parameter": name,
                 "z_score": float(z)

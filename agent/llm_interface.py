@@ -20,8 +20,6 @@ from __future__ import annotations
 
 import re
 
-from llama_cpp import Llama
-
 from enum import Enum
 
 class ExecutionMode(Enum):
@@ -35,7 +33,16 @@ class ExecutionMode(Enum):
 # LLM INITIALIZATION
 # ============================================================
 
-from llama_cpp import Llama
+import os
+from pathlib import Path
+
+from analytics.specs import SPECS, TREND_THRESHOLD, ROOT
+
+# Model location can be overridden to compare several LLMs
+# (e.g. ERAG_MODEL_PATH=models/other-model.gguf). Default: Llama 3.1 8B GGUF.
+MODEL_PATH = os.environ.get("ERAG_MODEL_PATH", str(ROOT / "models" / "llama-3.1-8b.gguf"))
+MODEL_NAME = os.environ.get("ERAG_MODEL_NAME", Path(MODEL_PATH).stem)
+VERBOSE = os.environ.get("ERAG_VERBOSE", "0") == "1"
 
 # Singleton instance
 _llm = None
@@ -52,15 +59,17 @@ def get_llm():
 
     if _llm is None:
 
+        from llama_cpp import Llama  # imported lazily: TOOL mode needs no LLM
+
         _llm = Llama(
-            model_path="models/llama-3.1-8b.gguf",
+            model_path=MODEL_PATH,
             n_ctx=1024,
             n_threads=4,
             n_gpu_layers=-1,
             seed=42,
             use_mlock=True,
             low_vram=False,
-            verbose=True,
+            verbose=VERBOSE,
         )
 
     return _llm
@@ -86,26 +95,20 @@ def fmt(value, unit=""):
 def trend_label(value):
 
     if value is None:
-
         return "unavailable"
 
     try:
-
         value = float(value)
-
     except Exception:
-
         return "unavailable"
 
-    if value > 0.10:
+    if value > TREND_THRESHOLD:
+        return f"increasing ({value:.2f} s over the observation window)"
 
-        return f"increasing ({value:.2f} s/cycle)"
+    elif value < -TREND_THRESHOLD:
+        return f"decreasing ({abs(value):.2f} s over the observation window)"
 
-    elif value < -0.10:
-
-        return f"decreasing ({abs(value):.2f} s/cycle)"
-
-    return f"stable ({value:.2f} s/cycle)"
+    return f"stable ({value:.2f} s over the observation window)"
 
 
 # ============================================================
@@ -113,82 +116,73 @@ def trend_label(value):
 # ============================================================
 
 def prepare_evidence(evidence):
+    """
+    Convert the structured evidence into the values used by the prompts.
+
+    When there is no usable evidence (no machine in the question, or no data
+    for that machine) `has_evidence` is False and NO status is asserted.
+    """
 
     evidence = evidence or {}
 
     machine = evidence.get("machine") or "Unknown machine"
 
-    cycle_mean = evidence.get(
-        "mean_cycle_time",
-        evidence.get("cycle_time_mean")
-    )
-
-    cycle_std = evidence.get(
-        "std_cycle_time",
-        evidence.get("cycle_time_std")
-    )
-
+    cycle_mean = evidence.get("mean_cycle_time", evidence.get("cycle_time_mean"))
+    cycle_std = evidence.get("std_cycle_time", evidence.get("cycle_time_std"))
     cycle_trend = evidence.get("cycle_trend")
-
     mean_temp = evidence.get("mean_temperature")
-
     mean_vibration = evidence.get("mean_vibration")
-
     mean_torque = evidence.get("mean_torque")
 
-    anomaly_detected = False
+    has_evidence = bool(evidence) and not evidence.get("error") and any(
+        v is not None for v in (cycle_mean, mean_temp, mean_vibration, mean_torque)
+    )
 
     anomaly_list = []
+    out_list = []
 
-    if (
-        cycle_trend is not None
-        and abs(cycle_trend) > 0.15
-    ):
+    if has_evidence:
 
-        anomaly_detected = True
+        labels = {
+            "cycle_time": "cycle time",
+            "temperature": "temperature",
+            "vibration": "vibration",
+            "torque": "torque",
+        }
 
-        anomaly_list.append("cycle trend")
+        out = evidence.get("out_of_range")
 
-    if (
-        mean_temp is not None
-        and not (68 <= mean_temp <= 72)
-    ):
+        if out is None:  # evidence built without the nominal-range check
+            from analytics.specs import out_of_range
+            out = out_of_range({
+                "cycle_time": cycle_mean,
+                "temperature": mean_temp,
+                "vibration": mean_vibration,
+                "torque": mean_torque,
+            })
 
-        anomaly_detected = True
+        out_list = [labels[name] for name in out]
 
-        anomaly_list.append("temperature")
+        # last-sample anomalies (|z| > 2 w.r.t. the machine's own history)
+        for item in evidence.get("anomaly_details") or []:
+            if isinstance(item, dict):
+                anomaly_list.append(str(item.get("parameter")).replace("_", " "))
 
-    if (
-        mean_vibration is not None
-        and not (1.5 <= mean_vibration <= 2.5)
-    ):
-
-        anomaly_detected = True
-
-        anomaly_list.append("vibration")
-
-    if (
-        mean_torque is not None
-        and not (45 <= mean_torque <= 55)
-    ):
-
-        anomaly_detected = True
-
-        anomaly_list.append("torque")
-
-    if anomaly_detected:
+        trending = cycle_trend is not None and abs(cycle_trend) > TREND_THRESHOLD
 
         machine_status = (
             "Machine is not stable. Inspection is recommended."
+            if (out_list or anomaly_list or trending)
+            else "Machine is operating normally."
         )
 
     else:
 
-        machine_status = (
-            "Machine is operating normally."
-        )
+        machine_status = "Unknown: no machine data available."
 
     return {
+
+        "has_evidence": has_evidence,
 
         "machine": machine,
 
@@ -204,13 +198,37 @@ def prepare_evidence(evidence):
 
         "torque": mean_torque,
 
-        "anomaly_detected": anomaly_detected,
+        "anomaly_detected": bool(anomaly_list),
 
         "anomaly_list": anomaly_list,
 
-        "machine_status": machine_status
+        "out_of_range_list": out_list,
+
+        "machine_status": machine_status,
 
     }
+
+
+def evidence_block(prepared):
+    """Text block with the machine evidence used by the TOOL and PROPOSED prompts."""
+
+    if not prepared.get("has_evidence"):
+        return "No machine evidence is available for this question."
+
+    return (
+        f"Machine: {prepared['machine']}\n"
+        f"Mean cycle time: {fmt(prepared['cycle_mean'], ' s')}\n"
+        f"Cycle time standard deviation: {fmt(prepared['cycle_std'], ' s')}\n"
+        f"Cycle trend: {prepared['cycle_trend']}\n"
+        f"Mean temperature: {fmt(prepared['temperature'], ' °C')}\n"
+        f"Mean vibration: {fmt(prepared['vibration'])}\n"
+        f"Mean torque: {fmt(prepared['torque'])}\n"
+        f"Machine status: {prepared['machine_status']}\n"
+        f"Parameters outside nominal range: "
+        f"{', '.join(prepared['out_of_range_list']) if prepared['out_of_range_list'] else 'none'}\n"
+        f"Anomalies in the latest reading (more than 2 standard deviations from the machine's own history): "
+        f"{', '.join(prepared['anomaly_list']) if prepared['anomaly_list'] else 'none'}"
+    )
 
 
 # ============================================================
@@ -238,40 +256,6 @@ Rules:
 Answer:
 """
 
-'''
-def build_rag_prompt(question, context_chunks):
-
-    context = ""
-
-    if context_chunks:
-        context = "\n\n".join(context_chunks)
-        context = context[:1200]
-
-    return f"""
-You are an industrial handbook question-answering system.
-
-Use ONLY the handbook text below.
-
-Question:
-{question}
-
-Handbook:
-{context}
-
-Instructions:
-- Find the answer in the handbook.
-- If the handbook contains a NEXT section with multiple items,
-  and the question asks what comes next, select the FIRST item
-  in the NEXT list.
-- If the handbook contains the answer, give the answer directly.
-- Do not use outside knowledge.
-- Do not explain your reasoning.
-- Do not repeat the question.
-- Answer in one short sentence.
-
-Answer:
-"""
-'''
 
 def build_rag_prompt(question, context_chunks):
 
@@ -321,45 +305,15 @@ Question
 
 {question}
 
-Machine
+Machine evidence
 
-{prepared["machine"]}
-
-Mean cycle time
-
-{fmt(prepared["cycle_mean"], " s")}
-
-Cycle deviation
-
-{fmt(prepared["cycle_std"], " s")}
-
-Cycle trend
-
-{prepared["cycle_trend"]}
-
-Temperature
-
-{fmt(prepared["temperature"], " °C")}
-
-Vibration
-
-{fmt(prepared["vibration"])}
-
-Torque
-
-{fmt(prepared["torque"])}
-
-Machine status
-
-{prepared["machine_status"]}
-
-Detected anomalies
-
-{", ".join(prepared["anomaly_list"]) if prepared["anomaly_list"] else "none"}
+{evidence_block(prepared)}
 
 Rules
 
-- Use ONLY machine evidence.
+- Use ONLY the machine evidence above.
+
+- If no machine evidence is available, reply "Information unavailable".
 
 - Ignore external knowledge.
 
@@ -447,41 +401,9 @@ Question:
 
 {question}
 
-Machine
+Machine evidence
 
-{prepared["machine"]}
-
-Mean cycle time
-
-{fmt(prepared["cycle_mean"], " s")}
-
-Cycle deviation
-
-{fmt(prepared["cycle_std"], " s")}
-
-Cycle trend
-
-{prepared["cycle_trend"]}
-
-Temperature
-
-{fmt(prepared["temperature"], " °C")}
-
-Vibration
-
-{fmt(prepared["vibration"])}
-
-Torque
-
-{fmt(prepared["torque"])}
-
-Machine status
-
-{prepared["machine_status"]}
-
-Detected anomalies
-
-{", ".join(prepared["anomaly_list"]) if prepared["anomaly_list"] else "none"}
+{evidence_block(prepared)}
 
 Hypothesis validation
 
@@ -528,15 +450,9 @@ def call_llm(prompt):
         ],
     )
 
-    print("=" * 80)
-    print("PROMPT")
-    print(prompt)
-    print("=" * 80)
-
-    print("=" * 80)
-    print("RAW OUTPUT")
-    print(repr(output["choices"][0]["text"]))
-    print("=" * 80)
+    if VERBOSE:
+        print("PROMPT\n" + prompt)
+        print("RAW OUTPUT\n" + repr(output["choices"][0]["text"]))
 
     return output["choices"][0]["text"]
 
@@ -544,64 +460,6 @@ def call_llm(prompt):
 # ============================================================
 # RESPONSE CLEANING
 # ============================================================
-'''
-def clean_answer(text):
-
-    if text is None:
-        return ""
-
-    text = " ".join(text.split())
-
-    # Eliminar patrones de autocorrección generados por el modelo.
-    if "Answer:" in text:
-        text = text.split("Answer:", 1)[0].strip()
-
-    if "Corrected Answer:" in text:
-        text = text.split("Corrected Answer:", 1)[0].strip()
-
-    # El modelo puede añadir "Information unavailable."
-    # después de haber dado ya una respuesta válida.
-    if "Information unavailable." in text:
-
-        before = text.split(
-            "Information unavailable.",
-            1
-        )[0].strip()
-
-        if before:
-            text = before
-
-    markers = [
-        "Note:",
-        "Checklist:",
-        "Explanation:",
-        "Feedback:",
-        "###"
-    ]
-
-    for marker in markers:
-
-        if marker in text:
-            text = text.split(
-                marker,
-                1
-            )[0].strip()
-
-    text = re.sub(
-        r"\s+",
-        " ",
-        text
-    ).strip()
-
-    sentences = re.split(
-        r'(?<=[.!?])\s+',
-        text
-    )
-
-    return " ".join(
-        sentences[:2]
-    ).strip()
-'''
 
 
 def clean_answer(text):
@@ -843,18 +701,6 @@ def generate_answer(
             f"Unsupported execution mode: {mode}"
         )
 
-    print(f">>> Running mode: {mode.value}", flush=True)
-
-    print("=" * 80)
-    print("PROMPT")
-    print(prompt)
-    print("=" * 80)
-
     raw = call_llm(prompt)
-
-    print("=" * 80)
-    print("RAW LLM OUTPUT")
-    print(raw)
-    print("=" * 80)
 
     return clean_answer(raw)

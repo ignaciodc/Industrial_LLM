@@ -13,7 +13,7 @@ three evidence sources before a small local LLM writes the answer:
 
 1. **Rule-based planner** (`agent/planner.py`): extracts the machine identifier and the intent (cycle analysis, anomaly detection, parameter analysis) from the question.
 2. **Deterministic analytics tool** (`agent/tool_router.py`, `analytics/`): computes cycle-time statistics, trends and z-score anomalies over a SQLite database.
-3. **Evidence builder and lightweight hypothesis validator** (`agent/evidence_builder.py`, `agent/hypothesis_validator.py`): produces a structured evidence record and annotates which hypotheses it supports. The outcome is passed to the prompt as an annotation; it does not filter the evidence.
+3. **Evidence builder and lightweight hypothesis validator** (`agent/evidence_builder.py`, `agent/hypothesis_validator.py`): produces a structured evidence record (means, dispersion, least-squares cycle-time trend, last-sample z-score anomalies, parameters outside their nominal range) and annotates whether the hypothesis implied by the question is supported. The outcome is passed to the prompt as an annotation; it does not filter the evidence.
 4. **Handbook retrieval** (`RAG/`): MiniLM (`all-MiniLM-L6-v2`) embeddings stored in SQLite, cosine similarity plus lexical re-ranking, top-2 chunks.
 5. **Local LLM** (`agent/llm_interface.py`): Llama 3.1 8B (GGUF) through `llama-cpp-python`, `temperature=0`, `seed=42`.
 
@@ -21,24 +21,27 @@ The benchmark (`experiments/`) compares four execution modes (`LLM`, `RAG`, `TOO
 
 ## Status and limitations (please read)
 
-* This is a research prototype, not a production system.
-* **Results are not reported in this README.** The numbers in `experiments/results/` come from a preliminary run in which none of the 80 benchmark questions names a specific machine, so the deterministic tool and the evidence/validation stages are not exercised by the benchmark. These files are kept only for transparency. The final experiment (machine-level questions, tool-only baseline, balanced modes) will be released together with the final version of the article; see the article for the reported results.
-* The generated answers are cut to at most two sentences and `max_tokens=40`; the context window is `n_ctx=1024`.
-* The synthetic machine database is generated with `numpy`/`random` and is **not seeded** in the current version, so regenerated data will differ slightly from the data used in the paper (see "Known issues").
+* Research prototype, not a production system.
+* **Evaluation.** The main experiment is the *machine-level benchmark* (107 questions, every one names a machine; see below). Reference answers are computed directly from the database with an implementation independent from the pipeline, and answers are scored deterministically (no LLM judge). The numbers reported in the article are produced by `experiments/run_machine_benchmark.py` + `experiments/evaluate_machine_benchmark.py`; they are not repeated in this README so that there is a single source of truth.
+* The earlier *handbook benchmark* (80 questions, `experiments/datasets/industrial_benchmark.json`, scripts `generate_dataset.py`, `benchmark.py`, `benchmark_validator.py`, `metrics.py`, `statistics.py`, run as `python -m experiments.<name>` from the repository root) contains no machine-level question; it only compares LLM vs RAG on handbook knowledge, and its stored results in `experiments/results/*.csv` come from a preliminary run. It is kept for transparency.
+* The TOOL baseline is a deterministic, non-generative report; it is an upper bound for the numeric and Yes/No questions by construction (its output is checked against the independent reference in `tests/`).
+* Answers are limited to two sentences and `max_tokens=40`; context window `n_ctx=1024`.
+* Synthetic data only. The nominal ranges (`config/nominal_ranges.json`) are the specification against which "outside its nominal range" is defined.
 
 ## Repository layout
 
 ```
 agent/        planner, tool router, evidence builder, hypothesis validator, LLM interface, response formatter
-analytics/    SQL-based KPIs, statistical summaries, station tools
-RAG/          chunking (make_chunks_new.py), index building (build_index.py), retriever (retriever.py)
-database/     synthetic machine database (create_machine_db.py) and abnormal machines M9–M13 (abnormal_datas.py)
-experiments/  knowledge graph, dataset generation, benchmark runner, validator, metrics, statistics
-  datasets/   industrial_benchmark.json (80 questions)
-  results/    preliminary outputs (see above)
+analytics/    SQL-based KPIs, statistics, nominal ranges (specs.py)
+RAG/          chunking, index building, retriever
+database/     synthetic database: create_machine_db.py (seeded) + abnormal scenarios M9-M13 (abnormal_datas.py)
+config/       nominal_ranges.json, intent_keywords.json
+experiments/  pipeline.py (the four modes), machine-level benchmark, legacy handbook benchmark
+  datasets/   machine_benchmark.json (107 questions), industrial_benchmark.json (80 handbook questions)
+  results/    outputs (see notes above)
 index/        chunks2.jsonl (handbook chunks); vector_index.db is regenerated
-config/       intent_keywords.json
-main.py       interactive entry point
+tests/        offline tests (no LLM / embedding model needed)
+main.py       command-line / interactive entry point
 ```
 
 ## Installation
@@ -50,51 +53,52 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -r requirements.txt
 ```
 
-Tested with Python 3.10+. The `llama-cpp-python` wheel may need a C/C++ compiler on your platform.
-
 ### External assets that are NOT in this repository
 
 | Asset | Expected path | Why it is missing |
 |---|---|---|
-| Llama 3.1 8B Instruct GGUF | `models/llama-3.1-8b.gguf` | Size (~5 GB) and Meta licence; obtain it from the official source and respect its terms |
-| Equipment handbook PDF | `data/handbook.pdf` | Third-party document; the extracted chunks used by the retriever are provided in `index/chunks2.jsonl` |
+| Llama 3.1 8B Instruct GGUF | `models/llama-3.1-8b.gguf` (or `ERAG_MODEL_PATH`) | Size (~5 GB) and Meta licence; obtain it from the official source |
+| Equipment handbook PDF | `data/handbook.pdf` | Third-party document; the extracted chunks are in `index/chunks2.jsonl` |
 | SQLite databases | `data/machines.db`, `index/vector_index.db` | Generated by the scripts below |
 
-## Reproducing the pipeline
+## Reproducing the results
 
-All commands are run from the repository root unless stated otherwise.
+All commands are run from the repository root.
 
 ```bash
-# 1. Synthetic database (machines M1–M3)
-python database/create_machine_db.py
-# 2. Abnormal machines M9–M13 (this script uses a relative path: run it from database/)
-(cd database && python abnormal_datas.py)
+# 1. Synthetic database (M1-M3 seeded + scenarios M9-M13). Always rebuilt from scratch.
+python database/create_machine_db.py            # --seed 42 by default
 
-# 3. Handbook index (skip chunking if you do not have the PDF: index/chunks2.jsonl is provided)
-python RAG/make_chunks_new.py      # needs data/handbook.pdf
-python RAG/build_index.py
+# 2. Handbook index (only needed for RAG / PROPOSED)
+python RAG/build_index.py                       # uses index/chunks2.jsonl
+#    (python RAG/make_chunks_new.py regenerates the chunks if you have the PDF)
 
-# 4. Interactive use
-python main.py
+# 3. Offline tests (no model needed)
+python -m pytest -q tests
 
-# 5. Benchmark
-python experiments/knowledge_graph.py
-python experiments/generate_dataset.py
-python experiments/benchmark.py
-python experiments/benchmark_validator.py
-python experiments/metrics.py
-python experiments/statistics.py
+# 4. Machine-level benchmark
+python -m experiments.generate_machine_benchmark      # regenerates the questions + references
+python -m experiments.run_machine_benchmark --modes TOOL            # no LLM needed
+python -m experiments.run_machine_benchmark                         # LLM, RAG, TOOL, PROPOSED
+python -m experiments.evaluate_machine_benchmark                    # tables in experiments/results/machine_tables/
+
+# Another LLM (repeat step 4 with a different model; results go to machine_results_<name>.csv)
+ERAG_MODEL_PATH=models/other-model.gguf ERAG_MODEL_NAME=other-model \
+    python -m experiments.run_machine_benchmark --modes LLM PROPOSED
+
+# 5. Interactive use
+python main.py --mode PROPOSED -q "Is the temperature of machine M9 outside its nominal range?"
+python main.py --mode TOOL     -q "What is the mean cycle time of machine M13?"
 ```
 
-The benchmark questions are already provided in `experiments/datasets/industrial_benchmark.json`, so steps 1–2 and `generate_dataset.py` are only needed to regenerate them.
+Generation uses `temperature=0` and `seed=42`. Exact token-level reproducibility still depends on the `llama-cpp-python` build, GPU/CPU back-end and model quantisation, which should be reported next to the results.
 
-## Known issues (tracked for the final release)
+### Reproducibility checklist for the final release
 
-- `main.py` calls `generate_answer` with an outdated signature; use `experiments/pipeline.py` as the reference entry point until fixed.
-- `prepare_evidence({})` returns "Machine is operating normally" when no evidence exists.
-- Database generation scripts are not seeded.
-- No question of the preliminary benchmark requires machine data (see "Status and limitations").
-- `requirements.txt` is not yet fully pinned.
+- [ ] `pip freeze > requirements-lock.txt` on the machine that produced the reported results
+- [ ] record GGUF file name and quantisation, CPU/GPU and RAM
+- [ ] commit `experiments/results/machine_results_*.csv`
+- [ ] tag the release and archive it on Zenodo (DOI in `CITATION.cff`)
 
 ## Citation
 

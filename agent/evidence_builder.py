@@ -1,4 +1,5 @@
 # evidence_builder.py
+from analytics.specs import out_of_range
 
 def build_evidence(tool_result):
     """
@@ -40,5 +41,13 @@ but still tolerate structures with 'performance' and 'diagnostics'.
     "anomaly_details": diagnostics.get("anomalies", []),
     "error": tool_result.get("error")
 }
+
+    # Parameters whose mean lies outside the nominal range (config/nominal_ranges.json)
+    evidence["out_of_range"] = out_of_range({
+        "cycle_time": performance.get("mean_cycle_time"),
+        "temperature": performance.get("mean_temperature"),
+        "vibration": performance.get("mean_vibration"),
+        "torque": performance.get("mean_torque"),
+    })
 
     return evidence

@@ -1,7 +1,7 @@
 import sqlite3
 import numpy as np
 
-DB = "data/machines.db"
+from analytics.specs import DB_PATH as DB
 
 def calculate_cycle_stats(machine_id):
     """

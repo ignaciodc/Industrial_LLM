@@ -1,0 +1,74 @@
+"""Offline tests (no LLM, no embedding model): python -m pytest -q   or   python tests/test_pipeline.py"""
+import json
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from analytics.specs import DB_PATH  # noqa: E402
+from experiments.machine_eval import score  # noqa: E402
+
+
+def _sample(qtype, expected):
+    return {"qtype": qtype, "expected": expected}
+
+
+def test_scoring_numbers():
+    s = _sample("temperature_mean", {"type": "number", "value": 76.94, "tolerance": 0.011})
+    assert score(s, "The mean temperature of M12 is 76.94 °C.") == "correct"
+    assert score(s, "The mean temperature of M12 is 70 °C.") == "wrong"
+    assert score(s, "Information unavailable") == "abstain"
+
+
+def test_scoring_yesno():
+    s = _sample("trend", {"type": "yesno", "value": False})
+    assert score(s, "No, the cycle time is stable.") == "correct"
+    assert score(s, "Yes, it is increasing.") == "wrong"
+    assert score(s, "The cycle time looks fine.") == "unparsed"
+
+
+def test_scoring_set_and_nodata():
+    s = _sample("diagnosis", {"type": "set", "value": ["temperature", "torque"]})
+    assert score(s, "Temperature and torque are outside their range.") == "correct"
+    assert score(s, "Only temperature.") == "wrong"
+    n = _sample("no_data", {"type": "no_data"})
+    assert score(n, "No data available for this machine.") == "correct"
+    assert score(n, "The mean temperature of M99 is 70.1 °C.") == "wrong"
+
+
+def test_database_is_deterministic():
+    subprocess.run([sys.executable, str(ROOT / "database" / "create_machine_db.py")], check=True, capture_output=True)
+    with sqlite3.connect(DB_PATH) as c:
+        a = c.execute("SELECT SUM(cycle_time), SUM(temperature) FROM machine_data WHERE machine_id='M1'").fetchone()
+    subprocess.run([sys.executable, str(ROOT / "database" / "create_machine_db.py")], check=True, capture_output=True)
+    with sqlite3.connect(DB_PATH) as c:
+        b = c.execute("SELECT SUM(cycle_time), SUM(temperature) FROM machine_data WHERE machine_id='M1'").fetchone()
+    assert a == b
+
+
+def test_tool_matches_independent_ground_truth():
+    from experiments.pipeline import PipelineMode, run_pipeline
+    data = json.loads((ROOT / "experiments" / "datasets" / "machine_benchmark.json").read_text())
+    for s in data:
+        r = run_pipeline(s["question"], PipelineMode.TOOL)
+        assert score(s, r["answer"]) == "correct", (s["id"], s["question"])
+
+
+def test_proposed_prompt_without_evidence_does_not_claim_normal(monkeypatch=None):
+    import agent.llm_interface as li
+    prompts = []
+    li.call_llm = lambda p: prompts.append(p) or "Information unavailable"
+    li.generate_answer(li.ExecutionMode.PROPOSED, "What is the mean temperature of M99?",
+                       evidence={}, context_chunks=["x"], hypothesis=None)
+    assert "operating normally" not in prompts[0]
+    assert "No machine evidence is available" in prompts[0]
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+            print("ok", name)

@@ -1,9 +1,14 @@
-# Core dependencies of the E-RAG prototype (Python 3.10+)
-# NOTE: pin the exact versions of your environment with `pip freeze` before the final release.
-llama-cpp-python>=0.2.75
-sentence-transformers>=2.2.2
-numpy>=1.24
-pandas>=2.0
-matplotlib>=3.7
-pdfplumber>=0.10
-tqdm
+# E-RAG prototype. Python >= 3.10.
+# Versions marked "tested" were used to run the offline test-suite and the TOOL baseline
+# (tests/test_pipeline.py). The two packages that need the model weights / a C++ build
+# (llama-cpp-python, sentence-transformers) are bounded to the ranges the code was written
+# against: pin them with `pip freeze` on the machine that produces the paper results
+# and store the output as requirements-lock.txt (see README, "Reproducibility").
+numpy==2.5.3          # tested
+pandas==3.0.5         # tested
+matplotlib==3.11.2    # tested (only for experiments/statistics.py figures)
+pdfplumber==0.11.10   # tested (only for RAG/make_chunks_new.py)
+tqdm>=4.66,<5
+sentence-transformers>=2.2.2,<4
+llama-cpp-python>=0.2.75,<0.4
+pytest>=8             # optional, for tests/

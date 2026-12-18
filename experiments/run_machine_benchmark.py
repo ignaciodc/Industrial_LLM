@@ -1,0 +1,71 @@
+"""
+Run the machine-level benchmark.
+
+    python -m experiments.run_machine_benchmark                  # all four modes
+    python -m experiments.run_machine_benchmark --modes TOOL     # no LLM needed
+    ERAG_MODEL_PATH=models/other.gguf ERAG_MODEL_NAME=other \
+        python -m experiments.run_machine_benchmark --modes LLM PROPOSED
+
+Results are appended per run to experiments/results/machine_results_<model>.csv
+(TOOL does not use an LLM and is written with model "none").
+"""
+import argparse
+import csv
+import json
+import time
+from pathlib import Path
+
+from experiments.machine_eval import score
+from experiments.pipeline import PipelineMode, run_pipeline
+
+HERE = Path(__file__).resolve().parent
+DATASET = HERE / "datasets" / "machine_benchmark.json"
+RESULTS = HERE / "results"
+
+FIELDS = ["question_id", "category", "qtype", "mode", "model", "machine", "question",
+          "answer", "outcome", "planning_time", "tool_time", "rag_time",
+          "generation_time", "total_time"]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modes", nargs="+", default=["LLM", "RAG", "TOOL", "PROPOSED"],
+                    choices=[m.name for m in PipelineMode])
+    ap.add_argument("--limit", type=int, default=None, help="only the first N questions (smoke test)")
+    ap.add_argument("--out", type=Path, default=None, help="output CSV")
+    args = ap.parse_args()
+
+    samples = json.loads(DATASET.read_text(encoding="utf-8"))[: args.limit]
+
+    uses_llm = any(m != "TOOL" for m in args.modes)
+    model_name = "none"
+    if uses_llm:
+        from agent.llm_interface import MODEL_NAME
+        model_name = MODEL_NAME
+    out = args.out or RESULTS / f"machine_results_{model_name}.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    new = not out.exists()
+    with open(out, "a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=FIELDS)
+        if new:
+            w.writeheader()
+        for i, s in enumerate(samples, 1):
+            for mode in args.modes:
+                r = run_pipeline(s["question"], PipelineMode[mode])
+                w.writerow({
+                    "question_id": s["id"], "category": s["category"], "qtype": s["qtype"],
+                    "mode": mode, "model": "none" if mode == "TOOL" else model_name,
+                    "machine": s["machine"], "question": s["question"],
+                    "answer": r["answer"], "outcome": score(s, r["answer"]),
+                    "planning_time": r["planning_time"], "tool_time": r["tool_time"],
+                    "rag_time": r["rag_time"], "generation_time": r["generation_time"],
+                    "total_time": r["total_time"],
+                })
+                fh.flush()
+            print(f"[{i}/{len(samples)}] {s['id']} done", flush=True)
+    print(f"Results written to {out}")
+
+
+if __name__ == "__main__":
+    main()

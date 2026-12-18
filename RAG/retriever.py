@@ -5,7 +5,6 @@ import sqlite3
 import numpy as np
 import re
 from pathlib import Path
-from sentence_transformers import SentenceTransformer
 
 
 
@@ -13,7 +12,7 @@ from sentence_transformers import SentenceTransformer
 # ============================================================
 # PATHS
 # ============================================================
-DB = Path("index/vector_index.db")
+DB = Path(__file__).resolve().parents[1] / "index" / "vector_index.db"
 
 
 #BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +24,16 @@ DB = Path("index/vector_index.db")
 # EMBEDDING MODEL
 # ============================================================
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+_model = None
+
+
+def get_model():
+    """Load the embedding model lazily (TOOL/LLM modes never need it)."""
+    global _model
+    if _model is None:
+        from sentence_transformers import SentenceTransformer
+        _model = SentenceTransformer("all-MiniLM-L6-v2")
+    return _model
 
 
 
@@ -399,7 +407,7 @@ def retrieve(query, top_k=2):
     # QUERY EMBEDDING
     # ========================================================
 
-    query_emb = model.encode(
+    query_emb = get_model().encode(
         query,
         convert_to_numpy=True
     ).astype(np.float32)

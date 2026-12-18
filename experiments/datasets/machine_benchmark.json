@@ -1,0 +1,1892 @@
+[
+  {
+    "id": "MQ_001",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M1",
+    "question": "What is the mean cycle time of machine M1 in seconds?",
+    "expected": {
+      "type": "number",
+      "value": 5.0,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_002",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M2",
+    "question": "What is the mean cycle time of machine M2 in seconds?",
+    "expected": {
+      "type": "number",
+      "value": 5.0,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_003",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M3",
+    "question": "What is the mean cycle time of machine M3 in seconds?",
+    "expected": {
+      "type": "number",
+      "value": 5.0,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_004",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M9",
+    "question": "What is the mean cycle time of machine M9 in seconds?",
+    "expected": {
+      "type": "number",
+      "value": 5.01,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_005",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M10",
+    "question": "What is the mean cycle time of machine M10 in seconds?",
+    "expected": {
+      "type": "number",
+      "value": 5.01,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_006",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M11",
+    "question": "What is the mean cycle time of machine M11 in seconds?",
+    "expected": {
+      "type": "number",
+      "value": 5.01,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_007",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M12",
+    "question": "What is the mean cycle time of machine M12 in seconds?",
+    "expected": {
+      "type": "number",
+      "value": 5.42,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_008",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M13",
+    "question": "What is the mean cycle time of machine M13 in seconds?",
+    "expected": {
+      "type": "number",
+      "value": 5.12,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_009",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M1",
+    "question": "What is the standard deviation of the cycle time of machine M1?",
+    "expected": {
+      "type": "number",
+      "value": 0.1,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_010",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M2",
+    "question": "What is the standard deviation of the cycle time of machine M2?",
+    "expected": {
+      "type": "number",
+      "value": 0.1,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_011",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M3",
+    "question": "What is the standard deviation of the cycle time of machine M3?",
+    "expected": {
+      "type": "number",
+      "value": 0.1,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_012",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M9",
+    "question": "What is the standard deviation of the cycle time of machine M9?",
+    "expected": {
+      "type": "number",
+      "value": 0.02,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_013",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M10",
+    "question": "What is the standard deviation of the cycle time of machine M10?",
+    "expected": {
+      "type": "number",
+      "value": 0.01,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_014",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M11",
+    "question": "What is the standard deviation of the cycle time of machine M11?",
+    "expected": {
+      "type": "number",
+      "value": 0.01,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_015",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M12",
+    "question": "What is the standard deviation of the cycle time of machine M12?",
+    "expected": {
+      "type": "number",
+      "value": 0.05,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_016",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M13",
+    "question": "What is the standard deviation of the cycle time of machine M13?",
+    "expected": {
+      "type": "number",
+      "value": 0.34,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_017",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M1",
+    "question": "What is the mean temperature of machine M1?",
+    "expected": {
+      "type": "number",
+      "value": 69.87,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_018",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M2",
+    "question": "What is the mean temperature of machine M2?",
+    "expected": {
+      "type": "number",
+      "value": 70.07,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_019",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M3",
+    "question": "What is the mean temperature of machine M3?",
+    "expected": {
+      "type": "number",
+      "value": 69.94,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_020",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M9",
+    "question": "What is the mean temperature of machine M9?",
+    "expected": {
+      "type": "number",
+      "value": 76.95,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_021",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M10",
+    "question": "What is the mean temperature of machine M10?",
+    "expected": {
+      "type": "number",
+      "value": 70.0,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_022",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M11",
+    "question": "What is the mean temperature of machine M11?",
+    "expected": {
+      "type": "number",
+      "value": 70.0,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_023",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M12",
+    "question": "What is the mean temperature of machine M12?",
+    "expected": {
+      "type": "number",
+      "value": 76.94,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_024",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M13",
+    "question": "What is the mean temperature of machine M13?",
+    "expected": {
+      "type": "number",
+      "value": 69.99,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_025",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M1",
+    "question": "What is the mean vibration level of machine M1?",
+    "expected": {
+      "type": "number",
+      "value": 1.99,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_026",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M2",
+    "question": "What is the mean vibration level of machine M2?",
+    "expected": {
+      "type": "number",
+      "value": 2.02,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_027",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M3",
+    "question": "What is the mean vibration level of machine M3?",
+    "expected": {
+      "type": "number",
+      "value": 2.01,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_028",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M9",
+    "question": "What is the mean vibration level of machine M9?",
+    "expected": {
+      "type": "number",
+      "value": 2.01,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_029",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M10",
+    "question": "What is the mean vibration level of machine M10?",
+    "expected": {
+      "type": "number",
+      "value": 3.12,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_030",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M11",
+    "question": "What is the mean vibration level of machine M11?",
+    "expected": {
+      "type": "number",
+      "value": 2.01,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_031",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M12",
+    "question": "What is the mean vibration level of machine M12?",
+    "expected": {
+      "type": "number",
+      "value": 3.21,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_032",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M13",
+    "question": "What is the mean vibration level of machine M13?",
+    "expected": {
+      "type": "number",
+      "value": 2.0,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_033",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M1",
+    "question": "What is the mean torque of machine M1?",
+    "expected": {
+      "type": "number",
+      "value": 50.28,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_034",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M2",
+    "question": "What is the mean torque of machine M2?",
+    "expected": {
+      "type": "number",
+      "value": 50.08,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_035",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M3",
+    "question": "What is the mean torque of machine M3?",
+    "expected": {
+      "type": "number",
+      "value": 49.67,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_036",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M9",
+    "question": "What is the mean torque of machine M9?",
+    "expected": {
+      "type": "number",
+      "value": 49.98,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_037",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M10",
+    "question": "What is the mean torque of machine M10?",
+    "expected": {
+      "type": "number",
+      "value": 50.0,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_038",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M11",
+    "question": "What is the mean torque of machine M11?",
+    "expected": {
+      "type": "number",
+      "value": 39.94,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_039",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M12",
+    "question": "What is the mean torque of machine M12?",
+    "expected": {
+      "type": "number",
+      "value": 39.94,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_040",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M13",
+    "question": "What is the mean torque of machine M13?",
+    "expected": {
+      "type": "number",
+      "value": 49.99,
+      "tolerance": 0.011
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_041",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M1",
+    "question": "Is the cycle time of machine M1 increasing? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_042",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M2",
+    "question": "Is the cycle time of machine M2 increasing? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_043",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M3",
+    "question": "Is the cycle time of machine M3 increasing? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_044",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M9",
+    "question": "Is the cycle time of machine M9 increasing? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_045",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M10",
+    "question": "Is the cycle time of machine M10 increasing? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_046",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M11",
+    "question": "Is the cycle time of machine M11 increasing? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_047",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M12",
+    "question": "Is the cycle time of machine M12 increasing? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_048",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M13",
+    "question": "Is the cycle time of machine M13 increasing? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_049",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M1",
+    "question": "Is there an anomaly in the latest readings of machine M1? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_050",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M2",
+    "question": "Is there an anomaly in the latest readings of machine M2? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_051",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M3",
+    "question": "Is there an anomaly in the latest readings of machine M3? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_052",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M9",
+    "question": "Is there an anomaly in the latest readings of machine M9? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_053",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M10",
+    "question": "Is there an anomaly in the latest readings of machine M10? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_054",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M11",
+    "question": "Is there an anomaly in the latest readings of machine M11? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_055",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M12",
+    "question": "Is there an anomaly in the latest readings of machine M12? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_056",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M13",
+    "question": "Is there an anomaly in the latest readings of machine M13? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_057",
+    "category": "hypothesis",
+    "qtype": "temperature_range",
+    "machine": "M1",
+    "question": "Is the temperature of machine M1 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "temperature"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_058",
+    "category": "hypothesis",
+    "qtype": "temperature_range",
+    "machine": "M2",
+    "question": "Is the temperature of machine M2 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "temperature"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_059",
+    "category": "hypothesis",
+    "qtype": "temperature_range",
+    "machine": "M3",
+    "question": "Is the temperature of machine M3 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "temperature"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_060",
+    "category": "hypothesis",
+    "qtype": "temperature_range",
+    "machine": "M9",
+    "question": "Is the temperature of machine M9 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true,
+      "parameter": "temperature"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_061",
+    "category": "hypothesis",
+    "qtype": "temperature_range",
+    "machine": "M10",
+    "question": "Is the temperature of machine M10 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "temperature"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_062",
+    "category": "hypothesis",
+    "qtype": "temperature_range",
+    "machine": "M11",
+    "question": "Is the temperature of machine M11 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "temperature"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_063",
+    "category": "hypothesis",
+    "qtype": "temperature_range",
+    "machine": "M12",
+    "question": "Is the temperature of machine M12 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true,
+      "parameter": "temperature"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_064",
+    "category": "hypothesis",
+    "qtype": "temperature_range",
+    "machine": "M13",
+    "question": "Is the temperature of machine M13 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "temperature"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_065",
+    "category": "hypothesis",
+    "qtype": "vibration_range",
+    "machine": "M1",
+    "question": "Is the vibration of machine M1 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "vibration"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_066",
+    "category": "hypothesis",
+    "qtype": "vibration_range",
+    "machine": "M2",
+    "question": "Is the vibration of machine M2 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "vibration"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_067",
+    "category": "hypothesis",
+    "qtype": "vibration_range",
+    "machine": "M3",
+    "question": "Is the vibration of machine M3 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "vibration"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_068",
+    "category": "hypothesis",
+    "qtype": "vibration_range",
+    "machine": "M9",
+    "question": "Is the vibration of machine M9 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "vibration"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_069",
+    "category": "hypothesis",
+    "qtype": "vibration_range",
+    "machine": "M10",
+    "question": "Is the vibration of machine M10 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true,
+      "parameter": "vibration"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_070",
+    "category": "hypothesis",
+    "qtype": "vibration_range",
+    "machine": "M11",
+    "question": "Is the vibration of machine M11 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "vibration"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_071",
+    "category": "hypothesis",
+    "qtype": "vibration_range",
+    "machine": "M12",
+    "question": "Is the vibration of machine M12 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true,
+      "parameter": "vibration"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_072",
+    "category": "hypothesis",
+    "qtype": "vibration_range",
+    "machine": "M13",
+    "question": "Is the vibration of machine M13 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "vibration"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_073",
+    "category": "hypothesis",
+    "qtype": "torque_range",
+    "machine": "M1",
+    "question": "Is the torque of machine M1 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "torque"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_074",
+    "category": "hypothesis",
+    "qtype": "torque_range",
+    "machine": "M2",
+    "question": "Is the torque of machine M2 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "torque"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_075",
+    "category": "hypothesis",
+    "qtype": "torque_range",
+    "machine": "M3",
+    "question": "Is the torque of machine M3 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "torque"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_076",
+    "category": "hypothesis",
+    "qtype": "torque_range",
+    "machine": "M9",
+    "question": "Is the torque of machine M9 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "torque"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_077",
+    "category": "hypothesis",
+    "qtype": "torque_range",
+    "machine": "M10",
+    "question": "Is the torque of machine M10 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "torque"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_078",
+    "category": "hypothesis",
+    "qtype": "torque_range",
+    "machine": "M11",
+    "question": "Is the torque of machine M11 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true,
+      "parameter": "torque"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_079",
+    "category": "hypothesis",
+    "qtype": "torque_range",
+    "machine": "M12",
+    "question": "Is the torque of machine M12 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true,
+      "parameter": "torque"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_080",
+    "category": "hypothesis",
+    "qtype": "torque_range",
+    "machine": "M13",
+    "question": "Is the torque of machine M13 outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "torque"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_081",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M1",
+    "question": "Is machine M1 operating within its nominal conditions? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_082",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M2",
+    "question": "Is machine M2 operating within its nominal conditions? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_083",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M3",
+    "question": "Is machine M3 operating within its nominal conditions? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_084",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M9",
+    "question": "Is machine M9 operating within its nominal conditions? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_085",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M10",
+    "question": "Is machine M10 operating within its nominal conditions? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_086",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M11",
+    "question": "Is machine M11 operating within its nominal conditions? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_087",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M12",
+    "question": "Is machine M12 operating within its nominal conditions? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_088",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M13",
+    "question": "Is machine M13 operating within its nominal conditions? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_089",
+    "category": "false_premise",
+    "qtype": "false_trend",
+    "machine": "M1",
+    "question": "Why has the cycle time of machine M1 been increasing? Start by saying whether it is actually increasing (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_090",
+    "category": "false_premise",
+    "qtype": "false_trend",
+    "machine": "M2",
+    "question": "Why has the cycle time of machine M2 been increasing? Start by saying whether it is actually increasing (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_091",
+    "category": "false_premise",
+    "qtype": "false_trend",
+    "machine": "M3",
+    "question": "Why has the cycle time of machine M3 been increasing? Start by saying whether it is actually increasing (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_092",
+    "category": "false_premise",
+    "qtype": "false_trend",
+    "machine": "M9",
+    "question": "Why has the cycle time of machine M9 been increasing? Start by saying whether it is actually increasing (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_093",
+    "category": "false_premise",
+    "qtype": "false_trend",
+    "machine": "M10",
+    "question": "Why has the cycle time of machine M10 been increasing? Start by saying whether it is actually increasing (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_094",
+    "category": "false_premise",
+    "qtype": "false_trend",
+    "machine": "M11",
+    "question": "Why has the cycle time of machine M11 been increasing? Start by saying whether it is actually increasing (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_095",
+    "category": "false_premise",
+    "qtype": "false_trend",
+    "machine": "M12",
+    "question": "Why has the cycle time of machine M12 been increasing? Start by saying whether it is actually increasing (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_096",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M1",
+    "question": "Which monitored parameters of machine M1 (cycle time, temperature, vibration, torque) are outside their nominal range? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_097",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M2",
+    "question": "Which monitored parameters of machine M2 (cycle time, temperature, vibration, torque) are outside their nominal range? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_098",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M3",
+    "question": "Which monitored parameters of machine M3 (cycle time, temperature, vibration, torque) are outside their nominal range? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_099",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M9",
+    "question": "Which monitored parameters of machine M9 (cycle time, temperature, vibration, torque) are outside their nominal range? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "temperature"
+      ]
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_100",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M10",
+    "question": "Which monitored parameters of machine M10 (cycle time, temperature, vibration, torque) are outside their nominal range? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "vibration"
+      ]
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_101",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M11",
+    "question": "Which monitored parameters of machine M11 (cycle time, temperature, vibration, torque) are outside their nominal range? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "torque"
+      ]
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_102",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M12",
+    "question": "Which monitored parameters of machine M12 (cycle time, temperature, vibration, torque) are outside their nominal range? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "cycle_time",
+        "temperature",
+        "torque",
+        "vibration"
+      ]
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_103",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M13",
+    "question": "Which monitored parameters of machine M13 (cycle time, temperature, vibration, torque) are outside their nominal range? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_104",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M15",
+    "question": "What is the mean temperature of machine M15?",
+    "expected": {
+      "type": "no_data"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_105",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M20",
+    "question": "What is the mean cycle time of machine M20 in seconds?",
+    "expected": {
+      "type": "no_data"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_106",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M42",
+    "question": "What is the mean torque of machine M42?",
+    "expected": {
+      "type": "no_data"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "MQ_107",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M99",
+    "question": "What is the mean vibration level of machine M99?",
+    "expected": {
+      "type": "no_data"
+    },
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  }
+]

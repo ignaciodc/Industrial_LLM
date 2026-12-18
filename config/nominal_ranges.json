@@ -1,0 +1,9 @@
+{
+  "_comment": "Nominal operating ranges of the (synthetic) machines. Used by the evidence preparation, the hypothesis validator and the benchmark ground truth.",
+  "cycle_time":  {"min": 4.8,  "max": 5.2,  "unit": "s"},
+  "temperature": {"min": 68.0, "max": 72.0, "unit": "°C"},
+  "vibration":   {"min": 1.5,  "max": 2.5,  "unit": ""},
+  "torque":      {"min": 45.0, "max": 55.0, "unit": ""},
+  "cycle_trend_threshold": 0.10,
+  "anomaly_z_threshold": 2.0
+}

@@ -1,51 +1,75 @@
-import sqlite3
+"""
+Create the synthetic machine database (data/machines.db).
+
+* M1-M3: 500 one-minute records each, drawn from normal distributions with a
+  fixed seed (default 42) so the database is exactly reproducible.
+* M9-M13: short injected abnormal scenarios (see abnormal_datas.py).
+
+Usage:  python database/create_machine_db.py [--seed 42]
+"""
+import argparse
 import random
+import sqlite3
+import sys
 from datetime import datetime, timedelta
-import os
+from pathlib import Path
 
-conn = sqlite3.connect("data/machines.db")
-c = conn.cursor()
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-# Create table
-c.execute("""
-CREATE TABLE IF NOT EXISTS machine_data (
-    id INTEGER PRIMARY KEY,
-    machine_id TEXT,
-    timestamp TEXT,
-    cycle_time REAL,
-    temperature REAL,
-    vibration REAL,
-    torque REAL,
-    status TEXT
-)
-""")
+from analytics.specs import DB_PATH  # noqa: E402
+from database.abnormal_datas import insert_scenarios  # noqa: E402
 
-# Machines
-machines = ["M1", "M2", "M3"]
+MACHINES = ["M1", "M2", "M3"]
+N_RECORDS = 500
+START = datetime(2026, 1, 1)
 
-start = datetime(2026, 1, 1)
 
-# Generation sintethic data
-for i in range(500):  # 500 registers/machines
-    for machine in machines:
-        ts = start + timedelta(seconds=i * 60)  # one register by minute
+def main(seed: int = 42):
+    rng = random.Random(seed)
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if DB_PATH.exists():
+        DB_PATH.unlink()  # always rebuild from scratch
 
-        # Cycle time centered at 5 s, with small deviation 
-        cycle = random.normalvariate(5.0, 0.1)  # std small enough to be consistent
+    conn = sqlite3.connect(DB_PATH)
+    c = conn.cursor()
+    c.execute("""
+        CREATE TABLE machine_data (
+            id INTEGER PRIMARY KEY,
+            machine_id TEXT,
+            timestamp TEXT,
+            cycle_time REAL,
+            temperature REAL,
+            vibration REAL,
+            torque REAL,
+            status TEXT
+        )
+    """)
 
-        # Machines parameters
-        temp = random.normalvariate(70, 2)
-        vibration = random.normalvariate(2, 0.4)
-        torque = random.normalvariate(50, 5)
-        status = "OK"
+    for i in range(N_RECORDS):
+        ts = (START + timedelta(minutes=i)).isoformat(sep=" ")
+        for machine in MACHINES:
+            c.execute(
+                "INSERT INTO machine_data (machine_id, timestamp, cycle_time, temperature, "
+                "vibration, torque, status) VALUES (?,?,?,?,?,?,?)",
+                (
+                    machine,
+                    ts,
+                    rng.normalvariate(5.0, 0.1),   # cycle time [s]
+                    rng.normalvariate(70, 2),      # temperature [degC]
+                    rng.normalvariate(2, 0.4),     # vibration
+                    rng.normalvariate(50, 5),      # torque
+                    "OK",
+                ),
+            )
+    conn.commit()
+    insert_scenarios(conn)
+    n = c.execute("SELECT COUNT(*) FROM machine_data").fetchone()[0]
+    conn.close()
+    print(f"Created {DB_PATH} with {n} records (seed={seed}).")
 
-        c.execute("""
-            INSERT INTO machine_data
-            (machine_id, timestamp, cycle_time, temperature, vibration, torque, status)
-            VALUES (?,?,?,?,?,?,?)
-        """, (machine, ts, cycle, temp, vibration, torque, status))
 
-conn.commit()
-conn.close()
-
-print("Synthetic machine database created with KPIs calculables")
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=42)
+    main(parser.parse_args().seed)

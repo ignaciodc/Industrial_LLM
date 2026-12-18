@@ -1,214 +1,60 @@
-from agent.planner import plan
-from agent.tool_router import execute_tool
-from agent.evidence_builder import build_evidence
-from agent.llm_interface import generate_answer
-from agent.hypothesis_validator import validate_hypothesis
-from agent.response_formatter import format_machine_summary
+"""
+Interactive / command-line entry point of the E-RAG pipeline.
 
-from RAG.retriever import retrieve
+Examples
+--------
+  python main.py                                   # interactive, PROPOSED mode
+  python main.py -q "What is the mean temperature of M9?"
+  python main.py -q "Is the cycle time of M13 increasing?" --mode TOOL   # no LLM needed
+  python main.py --mode RAG --verbose
 
+It simply wraps experiments.pipeline.run_pipeline, the same code path used by
+the benchmark, so interactive answers and benchmark answers are identical.
+"""
+import argparse
 
-# ---------------------------------------------------------------------
-# Main pipeline
-# ---------------------------------------------------------------------
-
-def run_pipeline(
-    question: str,
-    use_planner: bool = True,
-    use_tools: bool = True,
-    use_evidence: bool = True,
-    use_validation: bool = True,
-    use_rag: bool = True,
-    use_llm: bool = True,
-    verbose: bool = False,
-):
-    """
-    Execute one complete pipeline.
-
-    Returns a dictionary that can be used by benchmark.py.
-    """
-
-    result = {
-        "question": question,
-        "plan": None,
-        "tool_result": None,
-        "formatted_summary": None,
-        "evidence": None,
-        "hypothesis": None,
-        "context_chunks": None,
-        "answer": None,
-    }
-
-    # ---------------------------------------------------------
-    # 1. Planner
-    # ---------------------------------------------------------
-
-    if use_planner:
-
-        result["plan"] = plan(question)
-
-        if verbose:
-            print("PLAN")
-            print(result["plan"])
-            print()
-
-    # ---------------------------------------------------------
-    # 2. Tool execution
-    # ---------------------------------------------------------
-
-    if use_tools and result["plan"]:
-
-        result["tool_result"] = execute_tool(result["plan"])
-
-        result["formatted_summary"] = format_machine_summary(
-            result["tool_result"]
-        )
-
-        if verbose:
-
-            print("FORMATTED SUMMARY")
-            print(result["formatted_summary"])
-            print()
-
-    # ---------------------------------------------------------
-    # 3. Evidence
-    # ---------------------------------------------------------
-
-    if use_evidence and result["tool_result"]:
-
-        result["evidence"] = build_evidence(
-            result["tool_result"]
-        )
-
-        if verbose:
-
-            print("EVIDENCE")
-            print(result["evidence"])
-            print()
-
-    # ---------------------------------------------------------
-    # 4. Validation
-    # ---------------------------------------------------------
-
-    if (
-        use_validation
-        and result["evidence"]
-    ):
-
-        result["hypothesis"] = validate_hypothesis(
-            question,
-            result["evidence"]
-        )
-
-        if verbose:
-
-            print("HYPOTHESIS")
-            print(result["hypothesis"])
-            print()
-
-    # ---------------------------------------------------------
-    # 5. RAG
-    # ---------------------------------------------------------
-
-    if use_rag:
-
-        result["context_chunks"] = retrieve(question)
-
-        if verbose:
-
-            print("RETRIEVED CONTEXT")
-            print(result["context_chunks"])
-            print()
-
-    # ---------------------------------------------------------
-    # 6. Final LLM
-    # ---------------------------------------------------------
-
-    if use_llm:
-
-        if (
-            result["tool_result"]
-            and result["evidence"]
-            and not all(
-                value is None
-                for value in result["evidence"].values()
-                if not isinstance(value, list)
-            )
-        ):
-
-            result["answer"] = generate_answer(
-
-                question,
-
-                result["evidence"],
-
-                result["context_chunks"],
-
-                result["hypothesis"]
-
-            )
-
-            if verbose:
-
-                print("FINAL ANSWER\n")
-                print(result["answer"])
-                print()
-
-    return result
+from experiments.pipeline import PipelineMode, run_pipeline
 
 
-# ---------------------------------------------------------------------
-# Interactive mode
-# ---------------------------------------------------------------------
+def answer_question(question: str, mode: PipelineMode, verbose: bool = False) -> dict:
+    return run_pipeline(question=question, mode=mode, verbose=verbose)
 
-def interactive_mode():
 
+def interactive_mode(mode: PipelineMode, verbose: bool):
+    print(f"E-RAG interactive mode [{mode.value}] - type 'exit' to quit")
     while True:
-
-        print("💬 Ask about the handbook (type 'exit' to quit)")
-
-        question = input("Ask question: ").strip()
-
-        if question.lower() in ["exit", "quit"]:
-
-            print("👋 Goodbye!")
-
+        try:
+            question = input("Question: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
             break
-
+        if question.lower() in {"exit", "quit"}:
+            break
         if not question:
-
-            print("Please enter a valid question.\n")
-
             continue
+        result = answer_question(question, mode, verbose)
+        print("\n" + str(result["answer"]) + f"\n({result['total_time']:.2f} s)\n")
 
-        print("\n" + "#" * 70 + "\n")
-
-        result = run_pipeline(
-
-            question,
-
-            verbose=True
-
-        )
-
-        if result["answer"] is None:
-
-            print(
-                "No answer could be generated.\n"
-            )
-
-        print("\n" + "#" * 70 + "\n")
-
-
-# ---------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("-q", "--question", help="Answer a single question and exit")
+    parser.add_argument(
+        "--mode",
+        choices=[m.name for m in PipelineMode],
+        default=PipelineMode.PROPOSED.name,
+        help="LLM | RAG | TOOL | PROPOSED (default)",
+    )
+    parser.add_argument("--verbose", action="store_true", help="Print intermediate stages")
+    args = parser.parse_args()
+    mode = PipelineMode[args.mode]
 
-    interactive_mode()
+    if args.question:
+        result = answer_question(args.question, mode, args.verbose)
+        print(result["answer"])
+    else:
+        interactive_mode(mode, args.verbose)
 
 
 if __name__ == "__main__":
-
     main()
