@@ -474,187 +474,50 @@ def retrieve(query, top_k=2):
     # ========================================================
 
     if os.environ.get("ERAG_VERBOSE", "0") == "1":
-
-    # --------------------------------------------------------
-    # RETURN
-    # --------------------------------------------------------
-
-    return score
-
-
-# ============================================================
-# RETRIEVAL
-# ============================================================
-
-def retrieve(query, top_k=2):
-    """
-    Retrieve the top_k most relevant handbook chunks.
-
-    Retrieval consists of:
-
-    1. Semantic similarity using MiniLM.
-    2. Lightweight lexical routing.
-    3. Targeted reranking for workflow questions.
-
-    The reranking is deliberately conservative so that
-    unrelated NEXT sections cannot dominate the retrieval.
-    """
-
-    if not query or not query.strip():
-
-        return []
-
-    if top_k <= 0:
-
-        return []
-
-    if not DB.exists():
-
-        raise FileNotFoundError(
-            f"Vector database not found: {DB}"
-        )
-
-    # ========================================================
-    # LOAD DATABASE
-    # ========================================================
-
-    conn = sqlite3.connect(
-        str(DB)
-    )
-
-    try:
-
-        cursor = conn.cursor()
-
-        cursor.execute(
-            """
-            SELECT id, text, embedding
-            FROM chunks
-            """
-        )
-
-        rows = cursor.fetchall()
-
-    finally:
-
-        conn.close()
-
-    if not rows:
-
-        return []
-
-    # ========================================================
-    # QUERY EMBEDDING
-    # ========================================================
-
-    query_emb = get_model().encode(
-        query,
-        convert_to_numpy=True
-    ).astype(np.float32)
-
-    # ========================================================
-    # QUERY ANALYSIS
-    # ========================================================
-
-    mentioned_tools = detect_mentioned_tools(
-        query
-    )
-
-    workflow_question = is_workflow_question(
-        query
-    )
-
-    # ========================================================
-    # SCORE
-    # ========================================================
-
-    scored = []
-
-    for chunk_id, text, emb_blob in rows:
-
-        emb = np.frombuffer(
-            emb_blob,
-            dtype=np.float32
-        )
-
-        semantic_score = cosine_similarity(
-            query_emb,
-            emb
-        )
-
-        final_score = rerank_score(
-            semantic_score=semantic_score,
-            text=text,
-            query=query,
-            mentioned_tools=mentioned_tools,
-            workflow_question=workflow_question,
-        )
-
-        scored.append(
-            (
-                final_score,
-                semantic_score,
-                chunk_id,
-                text,
-            )
-        )
-
-    # ========================================================
-    # SORT
-    # ========================================================
-
-    scored.sort(
-        key=lambda item: item[0],
-        reverse=True,
-    )
-
-    # ========================================================
-    # DEBUG
-    # ========================================================
-
-    print()
-    print(
-        f"QUERY: {query}"
-    )
-
-    print(
-        f"WORKFLOW QUESTION: {workflow_question}"
-    )
-
-    print(
-        f"MENTIONED TOOLS: {mentioned_tools}"
-    )
-
-    print(
-        "=" * 80
-    )
-
-    for (
-        final_score,
-        semantic_score,
-        chunk_id,
-        text,
-    ) in scored[:top_k]:
-
+        print()
         print(
-            f"FINAL : {final_score:.6f}"
+            f"QUERY: {query}"
         )
 
         print(
-            f"SEM   : {semantic_score:.6f}"
+            f"WORKFLOW QUESTION: {workflow_question}"
         )
 
         print(
-            chunk_id
-        )
-
-        print(
-            text[:800]
+            f"MENTIONED TOOLS: {mentioned_tools}"
         )
 
         print(
             "=" * 80
         )
+
+        for (
+            final_score,
+            semantic_score,
+            chunk_id,
+            text,
+        ) in scored[:top_k]:
+
+            print(
+                f"FINAL : {final_score:.6f}"
+            )
+
+            print(
+                f"SEM   : {semantic_score:.6f}"
+            )
+
+            print(
+                chunk_id
+            )
+
+            print(
+                text[:800]
+            )
+
+            print(
+                "=" * 80
+            )
+
 
     # ========================================================
     # RETURN
