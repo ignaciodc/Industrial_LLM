@@ -1,13 +1,10 @@
-# E-RAG prototype. Python >= 3.10.
-# Versions marked "tested" were used to run the offline test-suite and the TOOL baseline
-# (tests/test_pipeline.py). The two packages that need the model weights / a C++ build
-# (llama-cpp-python, sentence-transformers) are bounded to the ranges the code was written
-# against: pin them with `pip freeze` on the machine that produces the paper results
-# and store the output as requirements-lock.txt (see README, "Reproducibility").
-numpy==2.5.3          # tested
-pandas==3.0.5         # tested
-matplotlib==3.11.2    # tested (only for experiments/statistics.py figures)
-pdfplumber==0.11.10   # tested (only for RAG/make_chunks_new.py)
+# E-RAG prototype. Python >= 3.10 (tested by the authors on Python 3.11 / Windows).
+# Ranges, not exact pins: exact versions of the environment that produced the paper results
+# go in requirements-lock.txt (`pip freeze > requirements-lock.txt`, see README).
+numpy>=1.24,<3
+pandas>=2.0,<4
+matplotlib>=3.7
+pdfplumber>=0.10
 tqdm>=4.66,<5
 sentence-transformers>=2.2.2,<4
 llama-cpp-python>=0.2.75,<0.4
