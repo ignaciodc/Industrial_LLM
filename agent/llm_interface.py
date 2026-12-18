@@ -48,6 +48,15 @@ VERBOSE = os.environ.get("ERAG_VERBOSE", "0") == "1"
 _llm = None
 
 
+def gpu_offload_supported():
+    """True when the installed llama-cpp-python build can offload layers to a GPU."""
+    try:
+        import llama_cpp
+        return bool(llama_cpp.llama_supports_gpu_offload())
+    except Exception:
+        return False
+
+
 def get_llm():
     """
     Lazily initialize the LLM instance.
@@ -65,7 +74,7 @@ def get_llm():
             model_path=MODEL_PATH,
             n_ctx=1024,
             n_threads=4,
-            n_gpu_layers=-1,
+            n_gpu_layers=int(os.environ.get("ERAG_N_GPU_LAYERS", "-1")),
             seed=42,
             use_mlock=True,
             low_vram=False,

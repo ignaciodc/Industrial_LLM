@@ -40,8 +40,10 @@ def main():
     uses_llm = any(m != "TOOL" for m in args.modes)
     model_name = "none"
     if uses_llm:
-        from agent.llm_interface import MODEL_NAME
+        from agent.llm_interface import MODEL_NAME, gpu_offload_supported
         model_name = MODEL_NAME
+        print(f"GPU offload supported by this llama-cpp-python build: {gpu_offload_supported()}"
+              + ("" if gpu_offload_supported() else "  (running on CPU: expect it to be slow)"))
     out = args.out or RESULTS / f"machine_results_{model_name}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
 
