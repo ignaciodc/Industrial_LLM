@@ -49,12 +49,14 @@ _llm = None
 
 
 def gpu_offload_supported():
-    """True when the installed llama-cpp-python build can offload layers to a GPU."""
-    try:
-        import llama_cpp
-        return bool(llama_cpp.llama_supports_gpu_offload())
-    except Exception:
-        return False
+    """True when the installed llama-cpp-python build can offload layers to a GPU.
+
+    Raises the original import error if llama-cpp-python cannot be loaded at all
+    (e.g. a CUDA wheel whose CUDA DLLs are missing), so that this is not mistaken
+    for "CPU only".
+    """
+    import llama_cpp
+    return bool(llama_cpp.llama_supports_gpu_offload())
 
 
 def get_llm():
