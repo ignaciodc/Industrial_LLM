@@ -95,9 +95,9 @@ Generation uses `temperature=0` and `seed=42`. Exact token-level reproducibility
 
 ### Reproducibility checklist for the final release
 
-- [ ] `pip freeze > requirements-lock.txt` on the machine that produced the reported results
+- [x] `requirements-lock.txt` (exact environment of the reported run: Python 3.11, Windows, llama-cpp-python 0.3.4 CUDA 12.4 wheel, RTX 4060 Laptop 8 GB)
 - [ ] record GGUF file name and quantisation, CPU/GPU and RAM
-- [ ] commit `experiments/results/machine_results_*.csv`
+- [x] `experiments/results/machine_results_*.csv` and `machine_tables/` committed
 - [ ] tag the release and archive it on Zenodo (DOI in `CITATION.cff`)
 
 ## Citation

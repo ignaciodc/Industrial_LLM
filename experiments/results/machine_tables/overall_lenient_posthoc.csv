@@ -1,0 +1,5 @@
+model,mode,n,correct_%,ci95_low_%,ci95_high_%,wrong_%,abstain_%,unparsed_%,latency_mean_s,latency_median_s
+llama-3.1-8b,LLM,107,10.3,5.8,17.5,89.7,0.0,0.0,1.018,1.035
+llama-3.1-8b,PROPOSED,107,60.7,51.3,69.5,16.8,20.6,1.9,1.148,1.243
+llama-3.1-8b,RAG,107,26.2,18.8,35.2,51.4,2.8,19.6,1.138,1.094
+none,TOOL,107,100.0,96.5,100.0,0.0,0.0,0.0,0.005,0.005

@@ -11,6 +11,7 @@ Outputs (experiments/results/machine_tables/):
                    with 95 % Wilson intervals for the correct rate, and latency
   by_category.csv  the same, split by question category
   paired_tests.csv exact McNemar tests (PROPOSED vs every other mode, same model)
+  *_lenient_posthoc.csv  secondary scoring that accepts the first Yes/No token anywhere (post-hoc)
 """
 import json
 import math
@@ -81,6 +82,10 @@ def main():
     df["outcome"] = [score(samples[q], a) for q, a in zip(df["question_id"], df["answer"])]
 
     OUT.mkdir(parents=True, exist_ok=True)
+    lenient = df.copy()
+    lenient["outcome"] = [score(samples[q], a, lenient=True) for q, a in zip(df["question_id"], df["answer"])]
+    summarise(lenient, ["model", "mode"]).to_csv(OUT / "overall_lenient_posthoc.csv", index=False)
+    summarise(lenient, ["model", "mode", "category"]).to_csv(OUT / "by_category_lenient_posthoc.csv", index=False)
     overall = summarise(df, ["model", "mode"])
     by_cat = summarise(df, ["model", "mode", "category"])
     overall.to_csv(OUT / "overall.csv", index=False)
@@ -99,8 +104,8 @@ def main():
             b = both[other] == "correct"
             only_p, only_o = int((a & ~b).sum()), int((~a & b).sum())
             tests.append({"model": model, "comparison": f"PROPOSED vs {other}", "n_pairs": len(both),
-                          "only_PROPOSED_correct": only_p, f"only_{other}_correct": only_o,
-                          "p_value_exact_mcnemar": round(mcnemar_exact(only_p, only_o), 4)})
+                          "only_PROPOSED_correct": only_p, "only_other_correct": only_o,
+                          "p_value_exact_mcnemar": float(f"{mcnemar_exact(only_p, only_o):.3g}")})
     pd.DataFrame(tests).to_csv(OUT / "paired_tests.csv", index=False)
 
     pd.set_option("display.width", 200)

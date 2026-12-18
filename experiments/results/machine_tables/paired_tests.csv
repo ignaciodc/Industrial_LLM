@@ -1,0 +1,3 @@
+model,comparison,n_pairs,only_PROPOSED_correct,only_other_correct,p_value_exact_mcnemar
+llama-3.1-8b,PROPOSED vs LLM,107,57,7,7.64e-11
+llama-3.1-8b,PROPOSED vs RAG,107,41,3,1.62e-09

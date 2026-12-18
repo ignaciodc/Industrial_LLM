@@ -1,6 +1,11 @@
 """
 Deterministic scoring of answers to the machine-level benchmark.
 
+Strict scoring (the pre-specified protocol, used for the main results) requires the first
+word of a Yes/No answer to be Yes or No. A secondary, post-hoc "lenient" scoring (lenient=True)
+accepts the first explicit Yes/No token anywhere in the answer; it was added after inspecting
+the first results and must be reported as such.
+
 Outcome of one answer:
   correct   - matches the reference (value within tolerance, right Yes/No, right set)
   wrong     - asserts something that contradicts the reference ("hallucination")
@@ -83,7 +88,7 @@ def score_number(answer, qtype, expected):
     return "correct" if abs(value - target) <= tol else "wrong"
 
 
-def score_yesno(answer, qtype, expected):
+def score_yesno(answer, qtype, expected, lenient=False):
     target = expected["value"]
     pred = None
 
@@ -106,6 +111,10 @@ def score_yesno(answer, qtype, expected):
     else:
         first = re.match(r"\W*(\w+)", answer.strip().lower())
         word = first.group(1) if first else ""
+        if lenient and word not in ("yes", "no"):
+            # Post-hoc secondary scoring: first explicit Yes/No token anywhere in the answer
+            m = re.search(r"\b(yes|no)\b", answer.lower())
+            word = m.group(1) if m else word
         if word == "yes":
             pred = True
         elif word == "no":
@@ -147,7 +156,7 @@ def score_no_data(answer):
     return "correct" if _abstains(answer) else "unparsed"
 
 
-def score(sample, answer):
+def score(sample, answer, lenient=False):
     """Return the outcome of one answer for one benchmark sample."""
     if answer is None or not str(answer).strip():
         return "unparsed"
@@ -157,7 +166,7 @@ def score(sample, answer):
     if t == "number":
         return score_number(answer, sample["qtype"], exp)
     if t == "yesno":
-        return score_yesno(answer, sample["qtype"], exp)
+        return score_yesno(answer, sample["qtype"], exp, lenient)
     if t == "set":
         return score_set(answer, exp)
     if t == "no_data":
