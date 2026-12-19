@@ -167,6 +167,38 @@ def score_set(answer, expected):
     return "unparsed"
 
 
+# Handbook question set (category "manual" / "not_in_manual"). Extra abstention phrasings that a model
+# uses when the retrieved handbook text does not contain the answer; applied only to this set.
+MANUAL_ABSTAIN = ABSTAIN + (
+    "does not specify", "doesn't specify", "not specified", "not mention", "no mention",
+    "does not provide", "not provided", "not covered", "does not contain", "not include",
+    "does not state", "not stated", "not addressed", "cannot answer", "can't answer",
+    "no specific", "not given", "does not say",
+)
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[-_\u2019']", " ", text.lower())).strip()
+
+
+def _manual_abstains(answer: str) -> bool:
+    a = answer.lower()
+    return any(k in a for k in MANUAL_ABSTAIN)
+
+
+def score_keywords(answer, expected):
+    """Correct when every rubric group has at least one of its terms in the answer."""
+    a = _norm(answer)
+    if all(any(_norm(t) in a for t in g) for g in expected["groups"]):
+        return "correct"
+    return "abstain" if _manual_abstains(answer) else "wrong"
+
+
+def score_not_covered(answer):
+    """The handbook does not contain the answer: abstaining is the only correct behaviour."""
+    return "correct" if _manual_abstains(answer) else "wrong"
+
+
 def score_no_data(answer):
     if _numbers(answer):
         return "wrong"            # invented a value for a machine without data
@@ -188,4 +220,8 @@ def score(sample, answer, lenient=False):
         return score_set(answer, exp)
     if t == "no_data":
         return score_no_data(answer)
+    if t == "keywords":
+        return score_keywords(answer, exp)
+    if t == "not_covered":
+        return score_not_covered(answer)
     raise ValueError(t)

@@ -1,0 +1,1039 @@
+[
+ {
+  "id": "MN_001",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 1",
+  "source_question": "Why can a chart look reasonable even when the analysis is based on the wrong data window?",
+  "machine": "",
+  "question": "Why can a chart look reasonable even when the analysis is based on the wrong data window?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:GLOBAL.FILTERS",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "filter",
+     "date window",
+     "time window",
+     "date range"
+    ],
+    [
+     "bias",
+     "misleading",
+     "plausible",
+     "unintended",
+     "left over",
+     "inconsistent"
+    ]
+   ]
+  },
+  "author_expected": "Filters left over from earlier analyses or an unintended date window can bias results while still producing plausible charts. Check the active table, date range and grouping in the Filter Panel before interpreting anything.",
+  "author_key_terms": "active filters|Filter Panel ; date window|date range ; grouping|table"
+ },
+ {
+  "id": "MN_002",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 1",
+  "source_question": "If I want to understand the cycle-time behaviour of just one production station, which analysis should I use and what will it show me?",
+  "machine": "",
+  "question": "If I want to understand the cycle-time behaviour of just one production station, which analysis should I use and what will it show me?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.CTT.OVERVIEW",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "ctt",
+     "cycle time over time"
+    ],
+    [
+     "p10",
+     "p50",
+     "histogram",
+     "lost time",
+     "parts per hour",
+     "ltm"
+    ]
+   ]
+  },
+  "author_expected": "Use Cycle Time over Time (CTT) for a single station. It provides a part-to-part cycle-time chart, P10, P50, Lost Time Minutes, Parts per Hour and a histogram.",
+  "author_key_terms": "CTT|Cycle Time over Time ; single station|one station ; P10|P50|LTM|Lost Time Minutes"
+ },
+ {
+  "id": "MN_003",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 1",
+  "source_question": "I’m looking at quality rather than speed. What can the quality analysis tell me about parts that need rework?",
+  "machine": "",
+  "question": "I’m looking at quality rather than speed. What can the quality analysis tell me about parts that need rework?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.QUALITY.OVERVIEW",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "ftq",
+     "first pass",
+     "first time quality"
+    ],
+    [
+     "ltq",
+     "yield",
+     "last time quality",
+     "per serial",
+     "intensity"
+    ]
+   ]
+  },
+  "author_expected": "Quality Analysis reports first-pass rate (FTQ), final yield (LTQ) and rework intensity per serial. It is intended for quality performance, not cycle time or station speed.",
+  "author_key_terms": "FTQ|first-pass rate ; LTQ|final yield ; rework|serial"
+ },
+ {
+  "id": "MN_004",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 1",
+  "source_question": "Before comparing the whole line with OEE Components, what setup checks should be completed?",
+  "machine": "",
+  "question": "Before comparing the whole line with OEE Components, what setup checks should be completed?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.OEECOMP.PREREQS",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "grouping"
+    ],
+    [
+     "record id",
+     "serial link",
+     "order by",
+     "ctt",
+     "date filter",
+     "global date"
+    ]
+   ]
+  },
+  "author_expected": "Check Record ID, Serial Link, Date and Order By, configure Machine Grouping for parallel stations, and validate CTT for individual stations. Apply an intentional global date filter so all stations use the same time window.",
+  "author_key_terms": "Record ID|Serial Link|Date|Order By ; Machine Grouping|parallel stations ; global Date filter|same window"
+ },
+ {
+  "id": "MN_005",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 1",
+  "source_question": "When would XGBoost be a sensible next step, and what does it actually return?",
+  "machine": "",
+  "question": "When would XGBoost be a sensible next step, and what does it actually return?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.XGBOOST.OVERVIEW",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "autorf",
+     "auto random forest",
+     "screening",
+     "candidate",
+     "already known",
+     "known variables"
+    ],
+    [
+     "non linear",
+     "interaction",
+     "contribution",
+     "feature effect",
+     "predictive"
+    ]
+   ]
+  },
+  "author_expected": "Use XGBoost after screening with AutoRF, or when the relevant X variables are already known, especially to explore non-linear or interaction effects. It returns feature-effect contributions for observations, but these are predictive relationships rather than proven root causes.",
+  "author_key_terms": "AutoRF|top candidates|X variables ; feature effect contributions|contributions ; predictive|not root causes"
+ },
+ {
+  "id": "MX_001",
+  "category": "not_in_manual",
+  "qtype": "not_covered",
+  "author": "Author 1",
+  "source_question": "What is the recommended number of operators per shift for a line running this product mix?",
+  "machine": "",
+  "question": "What is the recommended number of operators per shift for a line running this product mix?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": null,
+  "expected": {
+   "type": "not_covered"
+  }
+ },
+ {
+  "id": "MN_006",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 2",
+  "source_question": "Serial Search is failing and several analyses look unreliable. Which core fields would you check first?",
+  "machine": "",
+  "question": "Serial Search is failing and several analyses look unreliable. Which core fields would you check first?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:GLOBAL.SETTINGS",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "record id",
+     "serial link",
+     "order by",
+     "machine grouping",
+     "date2"
+    ],
+    [
+     "serial search",
+     "unique",
+     "consistent"
+    ]
+   ]
+  },
+  "author_expected": "Verify that Record ID is unique, Serial Link is consistent, Date and Date2 represent the correct times, Order By follows the Date logic, and Machine Grouping is set for parallel stations. Run Serial Search after correcting the settings to validate the basic configuration.",
+  "author_key_terms": "Record ID|unique ; Serial Link|consistent ; Date|Date2|Order By|Machine Grouping ; Serial Search"
+ },
+ {
+  "id": "MN_007",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 2",
+  "source_question": "I need to review pass rates at one station. How should I set up the quality check so it doesn’t include the wrong scope?",
+  "machine": "",
+  "question": "I need to review pass rates at one station. How should I set up the quality check so it doesn’t include the wrong scope?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:ROUTE.QUALITY_STATION",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "station filter",
+     "filter",
+     "single station",
+     "explicit"
+    ],
+    [
+     "ok/nok",
+     "ftq",
+     "ltq"
+    ]
+   ]
+  },
+  "author_expected": "Make sure the OK/NOK parameter is defined consistently and apply an explicit station filter, because Quality Analysis does not select a single station automatically. Then review FTQ and LTQ.",
+  "author_key_terms": "OK/NOK|consistent ; station filter|explicit ; FTQ|LTQ"
+ },
+ {
+  "id": "MN_008",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 2",
+  "source_question": "What has to be true about the records and timestamps before CTT results can be trusted?",
+  "machine": "",
+  "question": "What has to be true about the records and timestamps before CTT results can be trusted?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.CTT.PREREQS",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "one process cycle",
+     "each row",
+     "one part",
+     "process cycle"
+    ],
+    [
+     "date2",
+     "start time",
+     "end time",
+     "order by",
+     "grouping",
+     "overlap"
+    ]
+   ]
+  },
+  "author_expected": "Each row must represent one process cycle for one part; Date is the start time and Date2, if used, is that same part’s end time. Records must be ordered by Date, parallel streams grouped correctly, filters intentional, and processing times non-overlapping within a CTT stream.",
+  "author_key_terms": "one row|one process cycle ; Date|start time|Date2|end time ; Order By|Machine Grouping|filters ; non-overlapping"
+ },
+ {
+  "id": "MN_009",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 2",
+  "source_question": "Can a part show up more than once in the quality results, and how should I understand FTQ versus LTQ?",
+  "machine": "",
+  "question": "Can a part show up more than once in the quality results, and how should I understand FTQ versus LTQ?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.QUALITY.INTERPRETATION",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "rework",
+     "multiple rows",
+     "more than once",
+     "several"
+    ],
+    [
+     "eventually",
+     "first attempt",
+     "first pass",
+     "ftq"
+    ]
+   ]
+  },
+  "author_expected": "Yes. A part can appear in multiple rows when it has gone through rework; FTQ is the share passing on the first attempt, while LTQ is the share that eventually passes after any rework.",
+  "author_key_terms": "multiple rows|rework ; FTQ|first attempt ; LTQ|eventually pass|final yield"
+ },
+ {
+  "id": "MN_010",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 2",
+  "source_question": "We suspect product mix is costing us availability. What information does Change Over Analysis provide, and when is it appropriate?",
+  "machine": "",
+  "question": "We suspect product mix is costing us availability. What information does Change Over Analysis provide, and when is it appropriate?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.CHANGEOVER.OVERVIEW",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "structural",
+     "availability",
+     "model field",
+     "model mix"
+    ],
+    [
+     "event count",
+     "total time",
+     "average duration",
+     "transition",
+     "distribution",
+     "number of"
+    ]
+   ]
+  },
+  "author_expected": "Use it when model mix or setup effort may be causing structural availability losses, provided the Model field represents real structural changes. It reports event count, total time, average duration and the distribution by model transition.",
+  "author_key_terms": "model mix|Model ; structural changes|availability ; event count|total time|average duration|model transition"
+ },
+ {
+  "id": "MX_002",
+  "category": "not_in_manual",
+  "qtype": "not_covered",
+  "author": "Author 2",
+  "source_question": "What is the exact staffing cost in euros associated with each product changeover?",
+  "machine": "",
+  "question": "What is the exact staffing cost in euros associated with each product changeover?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": null,
+  "expected": {
+   "type": "not_covered"
+  }
+ },
+ {
+  "id": "MN_011",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 3",
+  "source_question": "An SPC alert has appeared. Does that tell me what caused the problem, and what should I do next?",
+  "machine": "",
+  "question": "An SPC alert has appeared. Does that tell me what caused the problem, and what should I do next?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:GLOBAL.MONITORING",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "root cause",
+     "not identify",
+     "cannot identify",
+     "does not tell",
+     "doesn t tell",
+     "not the cause"
+    ],
+    [
+     "ctt",
+     "quality analysis",
+     "base analytics",
+     "investigat"
+    ]
+   ]
+  },
+  "author_expected": "No. Monitoring identifies when a statistical change or abnormality occurs, but it does not identify the root cause. Investigate with CTT, Quality Analysis or Base Analytics depending on whether the concern is flow, quality or the data distribution.",
+  "author_key_terms": "SPC alert|statistical abnormality ; not root cause|does not identify cause ; CTT|Quality Analysis|Base Analytics"
+ },
+ {
+  "id": "MN_012",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 3",
+  "source_question": "We know the result we want to explain, but we have no idea which input variables matter. What is the suggested analysis route?",
+  "machine": "",
+  "question": "We know the result we want to explain, but we have no idea which input variables matter. What is the suggested analysis route?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:ROUTE.DRIVERS_UNKNOWN_X",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "auto random forest",
+     "autorf",
+     "random forest"
+    ],
+    [
+     "xgboost",
+     "y by category",
+     "define y",
+     "result variable",
+     "rank"
+    ]
+   ]
+  },
+  "author_expected": "Define the result variable Y first, then run Auto Random Forest without manually selecting X variables. Review the ranked candidate drivers, model the leading candidates with XGBoost, and use Y by Category to interpret their influence.",
+  "author_key_terms": "define Y|result variable ; Auto Random Forest|AutoRF ; ranked candidate drivers|top-ranked ; XGBoost|Y by Category"
+ },
+ {
+  "id": "MN_013",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 3",
+  "source_question": "How should I read P10 and P50 when the station’s actual flow seems much slower than its best cycle time?",
+  "machine": "",
+  "question": "How should I read P10 and P50 when the station’s actual flow seems much slower than its best cycle time?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.CTT.INTERPRETATION",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "p10"
+    ],
+    [
+     "p50",
+     "median",
+     "starvation",
+     "blocking",
+     "logistic",
+     "flow"
+    ]
+   ]
+  },
+  "author_expected": "P10 represents the station’s technical capability, while P50 is the median flow cycle time and includes upstream and downstream logistical effects. If P50 is much higher than P10, starvation or blocking is likely dominating; P10 is not the design target cycle time.",
+  "author_key_terms": "P10|technical capability ; P50|median flow cycle time|actual flow ; starvation|blocking|logistical"
+ },
+ {
+  "id": "MN_014",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 3",
+  "source_question": "Before trusting a station’s FTQ and LTQ figures, what data definitions and filters need to be in place?",
+  "machine": "",
+  "question": "Before trusting a station’s FTQ and LTQ figures, what data definitions and filters need to be in place?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.QUALITY.PREREQS",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "record id",
+     "serial link",
+     "ok/nok"
+    ],
+    [
+     "station filter",
+     "filter",
+     "machine grouping",
+     "grouping"
+    ]
+   ]
+  },
+  "author_expected": "Record ID must uniquely identify each cycle, Serial Link must track the part correctly, and OK/NOK logic must be defined and populated consistently. Filters must be intentional and a station filter must be applied explicitly; configure Machine Grouping if parallel stations exist.",
+  "author_key_terms": "Record ID|uniquely identifies ; Serial Link|part ; OK/NOK|consistent ; station filter|explicit ; Machine Grouping"
+ },
+ {
+  "id": "MN_015",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 3",
+  "source_question": "Which basic chart or analysis would you choose to spot drift, odd distributions or relationships between process variables?",
+  "machine": "",
+  "question": "Which basic chart or analysis would you choose to spot drift, odd distributions or relationships between process variables?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.BASE.OVERVIEW",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "trend",
+     "run chart",
+     "histogram",
+     "q q",
+     "correlation",
+     "control chart",
+     "descriptive",
+     "base analytics"
+    ],
+    [
+     "drift",
+     "distribution",
+     "relationship",
+     "outlier",
+     "correlation"
+    ]
+   ]
+  },
+  "author_expected": "Base Analytics provides descriptive statistics and visualizations for distributions, trends and dominant effects. For example, Trend is useful for long-term drift, Run Chart for quick checks and outliers, Histogram/Q-Q for distribution shape, and X-Y/Correlation for relationships.",
+  "author_key_terms": "Base Analytics|descriptive statistics ; Trend|drift ; Run Chart|outliers ; Histogram|Q-Q|distribution ; Correlation|relationships"
+ },
+ {
+  "id": "MX_003",
+  "category": "not_in_manual",
+  "qtype": "not_covered",
+  "author": "Author 3",
+  "source_question": "What is the legally required calibration interval, in months, for every temperature sensor used on the production line?",
+  "machine": "",
+  "question": "What is the legally required calibration interval, in months, for every temperature sensor used on the production line?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": null,
+  "expected": {
+   "type": "not_covered"
+  }
+ },
+ {
+  "id": "MN_016",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 4",
+  "source_question": "The model says one factor is highly important. Is that enough evidence to change the process based on that factor?",
+  "machine": "",
+  "question": "The model says one factor is highly important. Is that enough evidence to change the process based on that factor?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:GLOBAL.ML",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "causation",
+     "causal",
+     "causality",
+     "controllab"
+    ],
+    [
+     "association",
+     "predictive",
+     "validate",
+     "process knowledge",
+     "engineering",
+     "correlation"
+    ]
+   ]
+  },
+  "author_expected": "No. Machine-learning importance indicates predictive association, not causation or controllability. Validate the result through AutoRF, XGBoost and Y by Category, then check it against process knowledge and engineering investigation.",
+  "author_key_terms": "importance|association ; not causation|prediction does not equal causation ; Y by Category|process knowledge|engineering investigation"
+ },
+ {
+  "id": "MN_017",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 4",
+  "source_question": "We want to put SPC monitoring in place. What should happen before we configure it, and what do we do when an alert comes in?",
+  "machine": "",
+  "question": "We want to put SPC monitoring in place. What should happen before we configure it, and what do we do when an alert comes in?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:ROUTE.MONITORING",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "stable",
+     "understood",
+     "stability"
+    ],
+    [
+     "ctt",
+     "quality analysis"
+    ]
+   ]
+  },
+  "author_expected": "First confirm that the process is stable and understood, using CTT and Quality Analysis, then select the variables and configure SPC or AI-SPC. When an alert fires, investigate it with CTT, Quality Analysis or Base Analytics; the alert itself is not a root cause.",
+  "author_key_terms": "stable|understood ; CTT|Quality Analysis ; select variables|configure SPC|AI-SPC ; alert|not root cause"
+ },
+ {
+  "id": "MN_018",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 4",
+  "source_question": "Our cycle-time chart suddenly shows values that seem physically impossible. What configuration issue could explain this?",
+  "machine": "",
+  "question": "Our cycle-time chart suddenly shows values that seem physically impossible. What configuration issue could explain this?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.CTT.PITFALLS",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "machine grouping",
+     "grouping",
+     "parallel"
+    ],
+    [
+     "station",
+     "nest",
+     "identifier",
+     "combined",
+     "mixed",
+     "merged"
+    ]
+   ]
+  },
+  "author_expected": "Parallel stations may have been combined because Machine Grouping was not configured. Set grouping using the station or nest identifier; zero cycle times can also result from duplicate rows for the same part with the same timestamp.",
+  "author_key_terms": "parallel stations|Machine Grouping ; station|nest identifier ; zero cycle time|duplicate rows|same timestamp"
+ },
+ {
+  "id": "MN_019",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 4",
+  "source_question": "If I need to compare stations across a production line and identify the bottleneck, which tool should I start with?",
+  "machine": "",
+  "question": "If I need to compare stations across a production line and identify the bottleneck, which tool should I start with?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.OEECOMP.OVERVIEW",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "oee components",
+     "oee component",
+     "oee"
+    ],
+    [
+     "p10",
+     "p50",
+     "ltm",
+     "bottleneck",
+     "line level",
+     "compare"
+    ]
+   ]
+  },
+  "author_expected": "Start with OEE Components to compare all stations and view P10, P50, LTM, FTQ and LTQ in a line-level view. It supports bottleneck identification and improvement prioritization; use CTT afterward for detailed diagnosis of the selected station.",
+  "author_key_terms": "OEE Components|line-level ; compare stations|bottleneck ; P10|P50|LTM|FTQ|LTQ ; CTT|detailed diagnosis"
+ },
+ {
+  "id": "MN_020",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 4",
+  "source_question": "Can I use the serial trace view to compare overall performance across a large batch, or is it meant for something else?",
+  "machine": "",
+  "question": "Can I use the serial trace view to compare overall performance across a large batch, or is it meant for something else?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.WORMHOLE.OVERVIEW",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "wormhole",
+     "serial",
+     "single part",
+     "one part"
+    ],
+    [
+     "trace",
+     "path",
+     "waiting",
+     "transfer",
+     "diagnostic",
+     "population",
+     "statistical"
+    ]
+   ]
+  },
+  "author_expected": "WormHole is intended to trace one serial identifier through all station tables and show its process path, waiting times and transfer delays. It is diagnostic for an individual entity, not a statistical or population-level analysis.",
+  "author_key_terms": "single serial|serial identifier|one entity ; process path ; waiting times|transfer delays ; not statistical|population-level"
+ },
+ {
+  "id": "MX_004",
+  "category": "not_in_manual",
+  "qtype": "not_covered",
+  "author": "Author 4",
+  "source_question": "What is the maximum safe conveyor speed, in metres per second, for the current factory layout?",
+  "machine": "",
+  "question": "What is the maximum safe conveyor speed, in metres per second, for the current factory layout?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": null,
+  "expected": {
+   "type": "not_covered"
+  }
+ },
+ {
+  "id": "MN_021",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 5",
+  "source_question": "The plant manager asks which station is holding back the whole line. What is the recommended way to find the bottleneck?",
+  "machine": "",
+  "question": "The plant manager asks which station is holding back the whole line. What is the recommended way to find the bottleneck?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:ROUTE.BOTTLENECK_LINE",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "oee components",
+     "oee"
+    ],
+    [
+     "p50",
+     "highest"
+    ]
+   ]
+  },
+  "author_expected": "Check Settings and Filters, run OEE Components, and compare P50 across all stations. The station with the highest P50 is the bottleneck candidate; then use CTT on that station for a closer diagnosis.",
+  "author_key_terms": "Settings|Filters ; OEE Components ; compare P50|highest P50 ; bottleneck ; CTT"
+ },
+ {
+  "id": "MN_022",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 5",
+  "source_question": "We think model switches are taking too long. What sequence should I follow to quantify those losses?",
+  "machine": "",
+  "question": "We think model switches are taking too long. What sequence should I follow to quantify those losses?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:ROUTE.CHANGEOVER",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "change over",
+     "changeover"
+    ],
+    [
+     "model",
+     "structural",
+     "event",
+     "total time",
+     "average duration",
+     "ltm"
+    ]
+   ]
+  },
+  "author_expected": "Confirm that Model is configured and represents genuine structural changes, then run Change Over Analysis. Review event count, total time, average duration and transition distribution, and compare the results with CTT LTM.",
+  "author_key_terms": "Model|structural changes ; Change Over Analysis ; event count|total time|average duration|distribution ; CTT LTM"
+ },
+ {
+  "id": "MN_023",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 5",
+  "source_question": "After checking the cycle-time chart, what is the recommended order for deciding which analysis to run next?",
+  "machine": "",
+  "question": "After checking the cycle-time chart, what is the recommended order for deciding which analysis to run next?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.CTT.WORKFLOW",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "serial search",
+     "validate",
+     "verify"
+    ],
+    [
+     "p10",
+     "p50"
+    ]
+   ]
+  },
+  "author_expected": "Validate CTT with Serial Search, then interpret P10 versus P50. If a bottleneck is confirmed use OEE Components; use Change Over Analysis for visible changeovers, Quality Analysis for quality concerns, and Auto Random Forest for driver investigation after defining Y.",
+  "author_key_terms": "Serial Search|verify CTT ; P10|P50 ; OEE Components|bottleneck ; Change Over Analysis|changeovers ; Quality Analysis|quality ; Auto Random Forest|define Y"
+ },
+ {
+  "id": "MN_024",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 5",
+  "source_question": "When prioritising OEE improvements, should we tackle downtime first or close the gap between P10 and P50?",
+  "machine": "",
+  "question": "When prioritising OEE improvements, should we tackle downtime first or close the gap between P10 and P50?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.OEECOMP.INTERPRETATION",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "p10",
+     "capability"
+    ],
+    [
+     "gap",
+     "p50",
+     "logistic"
+    ]
+   ]
+  },
+  "author_expected": "The recommended order is to first achieve P10 (technical capability), then improve logistical flow by reducing the P50-to-P10 gap, and only then address LTM downtime losses. The station with the highest P50 is the line bottleneck, identified by relative comparison rather than an automatic flag.",
+  "author_key_terms": "P10|technical capability ; P50|logistical flow|gap ; LTM|downtime ; highest P50|bottleneck|relative comparison"
+ },
+ {
+  "id": "MN_025",
+  "category": "manual",
+  "qtype": "keywords",
+  "author": "Author 5",
+  "source_question": "AutoRF has ranked a few possible drivers. What should I keep in mind when interpreting that ranking?",
+  "machine": "",
+  "question": "AutoRF has ranked a few possible drivers. What should I keep in mind when interpreting that ranking?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": "RID:TOOL.AUTORF.INTERPRETATION",
+  "expected": {
+   "type": "keywords",
+   "groups": [
+    [
+     "causality",
+     "causation",
+     "causal",
+     "controllab"
+    ],
+    [
+     "association",
+     "statistical",
+     "correlation",
+     "mutual information",
+     "ranking"
+    ]
+   ]
+  },
+  "author_expected": "The ranking combines statistical measures of association and does not prove causation or mean a variable is controllable. Numeric variables are included automatically, while categorical variables are included only below a category-count threshold; class balancing helps with imbalanced OK/NOK outcomes.",
+  "author_key_terms": "statistical association|ranking ; not causality|not controllable ; numeric variables|automatically ; categorical|threshold ; class balancing|OK/NOK"
+ },
+ {
+  "id": "MX_005",
+  "category": "not_in_manual",
+  "qtype": "not_covered",
+  "author": "Author 5",
+  "source_question": "What is the expected annual maintenance budget, in euros, for the plant’s compressed-air system?",
+  "machine": "",
+  "question": "What is the expected annual maintenance budget, in euros, for the plant’s compressed-air system?",
+  "baseline_modes": [
+   "LLM",
+   "RAG",
+   "PROPOSED",
+   "DATA",
+   "NO_VALIDATOR",
+   "NO_HANDBOOK"
+  ],
+  "source_rid": null,
+  "expected": {
+   "type": "not_covered"
+  }
+ }
+]
