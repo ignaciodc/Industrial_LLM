@@ -40,6 +40,10 @@ def main():
 
     samples = json.loads(args.dataset.read_text(encoding="utf-8"))[: args.limit]
 
+    if any(m not in ("LLM", "TOOL", "DATA", "NO_HANDBOOK") for m in args.modes):
+        from RAG.retriever import check_index_matches_chunks
+        check_index_matches_chunks()  # abort instead of silently using a stale handbook index
+
     uses_llm = any(m != "TOOL" for m in args.modes)
     model_name = "none"
     if uses_llm:

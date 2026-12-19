@@ -344,6 +344,39 @@ def rerank_score(
 
 
 # ============================================================
+# INDEX CONSISTENCY
+# ============================================================
+
+def check_index_matches_chunks():
+    """
+    The retriever reads the texts stored in index/vector_index.db, which is built from
+    index/chunks2.jsonl but is not under version control. After editing the chunks the index
+    must be rebuilt (python RAG/build_index.py); otherwise experiments silently use stale text.
+    Raises RuntimeError when the two differ.
+    """
+    import json
+
+    chunks = Path(__file__).resolve().parents[1] / "index" / "chunks2.jsonl"
+    if not DB.exists() or not chunks.exists():
+        return
+    expected = {}
+    with open(chunks, encoding="utf-8") as fh:
+        for line in fh:
+            c = json.loads(line)
+            expected[c["chunk_id"]] = c["text"]
+    conn = sqlite3.connect(str(DB))
+    try:
+        stored = dict(conn.execute("SELECT id, text FROM chunks").fetchall())
+    finally:
+        conn.close()
+    if stored != expected:
+        raise RuntimeError(
+            "index/vector_index.db does not match index/chunks2.jsonl (stale index). "
+            "Rebuild it with:  python RAG/build_index.py"
+        )
+
+
+# ============================================================
 # RETRIEVAL
 # ============================================================
 
