@@ -446,6 +446,11 @@ def call_llm(prompt):
 
     model = get_llm()
 
+    # llama.cpp reuses the key-value cache of the previous prompt when the two share a prefix, which
+    # makes the output of a call depend on which prompt was run just before it. Resetting the model
+    # state makes every answer a function of its own prompt only (order-independent, reproducible).
+    model.reset()
+
     output = model(
         prompt,
         max_tokens=40,

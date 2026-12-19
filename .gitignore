@@ -10,3 +10,4 @@ data/*.db
 data/*.pdf
 index/vector_index.db
 experiments/results_before_handbook_fix/
+experiments/results_before_reset/
