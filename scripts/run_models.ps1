@@ -17,7 +17,7 @@ $modes = @("LLM", "RAG", "PROPOSED", "DATA", "NO_VALIDATOR", "NO_HANDBOOK")
 foreach ($name in $models.Keys) {
     $path = $models[$name]
     if (-not (Test-Path $path)) {
-        Write-Warning "Skipping $name: $path not found"
+        Write-Warning "Skipping ${name}: ${path} not found"
         continue
     }
     Write-Host "=== $name ($path) ==="

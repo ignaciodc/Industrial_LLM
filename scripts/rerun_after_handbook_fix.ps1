@@ -30,7 +30,7 @@ foreach ($f in (Get-ChildItem experiments/results -Recurse -Filter "machine_resu
 # 2) Re-run.
 foreach ($name in $models.Keys) {
     $path = $models[$name]
-    if (-not (Test-Path $path)) { Write-Warning "Skipping $name: $path not found"; continue }
+    if (-not (Test-Path $path)) { Write-Warning "Skipping ${name}: ${path} not found"; continue }
     Write-Host "=== $name ==="
     $env:ERAG_MODEL_PATH = $path
     $env:ERAG_MODEL_NAME = $name
