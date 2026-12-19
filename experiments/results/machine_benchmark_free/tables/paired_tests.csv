@@ -1,1 +1,21 @@
-
+model,comparison,n_pairs,only_PROPOSED_correct,only_other_correct,p_value_exact_mcnemar
+gemma-2-9b,PROPOSED vs DATA,75,3,3,1.0
+gemma-2-9b,PROPOSED vs LLM,75,50,0,1.78e-15
+gemma-2-9b,PROPOSED vs NO_HANDBOOK,75,1,1,1.0
+gemma-2-9b,PROPOSED vs NO_VALIDATOR,75,2,0,0.5
+gemma-2-9b,PROPOSED vs RAG,75,42,3,8.65e-10
+hermes-3-8b,PROPOSED vs DATA,75,2,19,0.000221
+hermes-3-8b,PROPOSED vs LLM,75,35,9,0.000106
+hermes-3-8b,PROPOSED vs NO_HANDBOOK,75,2,3,1.0
+hermes-3-8b,PROPOSED vs NO_VALIDATOR,75,3,4,1.0
+hermes-3-8b,PROPOSED vs RAG,75,32,3,4.18e-07
+mistral-7b,PROPOSED vs DATA,75,8,2,0.109
+mistral-7b,PROPOSED vs LLM,75,43,3,4.62e-10
+mistral-7b,PROPOSED vs NO_HANDBOOK,75,0,1,1.0
+mistral-7b,PROPOSED vs NO_VALIDATOR,75,5,1,0.219
+mistral-7b,PROPOSED vs RAG,75,43,1,5.12e-12
+qwen2.5-7b,PROPOSED vs DATA,75,0,2,0.5
+qwen2.5-7b,PROPOSED vs LLM,75,32,0,4.66e-10
+qwen2.5-7b,PROPOSED vs NO_HANDBOOK,75,0,0,1.0
+qwen2.5-7b,PROPOSED vs NO_VALIDATOR,75,0,1,1.0
+qwen2.5-7b,PROPOSED vs RAG,75,32,2,6.94e-08

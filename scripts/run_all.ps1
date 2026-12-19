@@ -8,7 +8,7 @@
 
 $ErrorActionPreference = "Stop"
 $models = [ordered]@{
-    "llama-3.1-8b" = "models/llama-3.1-8b.gguf"
+    "hermes-3-8b"  = "models/Hermes-3-Llama-3.1-8B-Q4_K_M.gguf"
     "qwen2.5-7b"   = "models/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
     "mistral-7b"   = "models/Mistral-7B-Instruct-v0.3-Q4_K_M.gguf"
     "gemma-2-9b"   = "models/gemma-2-9b-it-Q4_K_M.gguf"
@@ -27,7 +27,7 @@ Get-ChildItem experiments/results -Recurse -Filter "machine_results_*.csv" |
         $dest = Join-Path $backup ($_.FullName.Substring((Resolve-Path experiments/results).Path.Length).TrimStart('\') -replace '\\', '__')
         Copy-Item $_.FullName $dest -Force
         # Keep only the TOOL rows of the dev-set Llama file (they live there); delete the rest
-        if ($_.FullName -like "*machine_results_llama-3.1-8b.csv" -and $_.DirectoryName -eq (Resolve-Path experiments/results).Path) {
+        if ($_.FullName -like "*machine_results_hermes-3-8b.csv" -and $_.DirectoryName -eq (Resolve-Path experiments/results).Path) {
             python -c "import pandas as pd,sys; p=sys.argv[1]; d=pd.read_csv(p); d[d['mode']=='TOOL'].to_csv(p,index=False)" $_.FullName
         } else {
             Remove-Item $_.FullName

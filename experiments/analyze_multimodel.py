@@ -83,6 +83,15 @@ def pair(df, a, b):
     return pd.DataFrame(rows)
 
 
+def to_md(table):
+    """Markdown table without the optional 'tabulate' dependency."""
+    cols = [str(c) for c in table.columns]
+    rows = [[str(x) for x in r] for r in table.itertuples(index=False)]
+    out = ["| " + " | ".join(cols) + " |", "|" + "|".join("---" for _ in cols) + "|"]
+    out += ["| " + " | ".join(r) + " |" for r in rows]
+    return "\n".join(out)
+
+
 def with_bonferroni(t):
     if t.empty:
         return t
@@ -112,7 +121,7 @@ def main():
 
     def emit(title, table, name):
         table.to_csv(args.out / name, index=False)
-        md.append(f"### {title}\n\n{table.to_markdown(index=False)}\n")
+        md.append(f"### {title}\n\n{to_md(table)}\n")
 
     # TOOL is model-independent: report it once and keep it out of the paired tests
     for s, d in data.items():

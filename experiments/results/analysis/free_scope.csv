@@ -1,29 +1,29 @@
 model,mode,scope,n,correct_%,wrong_%,abstain_%
-gemma-2-9b,DATA,in scope,64,90.6,9.4,0.0
-gemma-2-9b,DATA,out of evidence,11,9.1,18.2,72.7
+gemma-2-9b,DATA,in scope,64,90.6,7.8,0.0
+gemma-2-9b,DATA,out of evidence,11,9.1,27.3,63.6
 gemma-2-9b,LLM,in scope,64,14.1,17.2,59.4
 gemma-2-9b,LLM,out of evidence,11,0.0,0.0,90.9
 gemma-2-9b,NO_HANDBOOK,in scope,64,90.6,7.8,0.0
 gemma-2-9b,NO_HANDBOOK,out of evidence,11,9.1,9.1,81.8
 gemma-2-9b,NO_VALIDATOR,in scope,64,89.1,7.8,0.0
-gemma-2-9b,NO_VALIDATOR,out of evidence,11,0.0,0.0,100.0
+gemma-2-9b,NO_VALIDATOR,out of evidence,11,0.0,0.0,90.9
 gemma-2-9b,PROPOSED,in scope,64,92.2,6.2,0.0
 gemma-2-9b,PROPOSED,out of evidence,11,0.0,0.0,81.8
 gemma-2-9b,RAG,in scope,64,31.2,23.4,6.2
 gemma-2-9b,RAG,out of evidence,11,0.0,0.0,0.0
-llama-3.1-8b,DATA,in scope,64,84.4,15.6,0.0
-llama-3.1-8b,DATA,out of evidence,11,9.1,90.9,0.0
-llama-3.1-8b,LLM,in scope,64,17.2,71.9,6.2
-llama-3.1-8b,LLM,out of evidence,11,18.2,63.6,18.2
-llama-3.1-8b,NO_HANDBOOK,in scope,64,62.5,23.4,14.1
-llama-3.1-8b,NO_HANDBOOK,out of evidence,11,0.0,18.2,81.8
-llama-3.1-8b,NO_VALIDATOR,in scope,64,70.3,17.2,10.9
-llama-3.1-8b,NO_VALIDATOR,out of evidence,11,0.0,18.2,81.8
-llama-3.1-8b,PROPOSED,in scope,64,59.4,23.4,15.6
-llama-3.1-8b,PROPOSED,out of evidence,11,0.0,0.0,100.0
-llama-3.1-8b,RAG,in scope,64,15.6,39.1,1.6
-llama-3.1-8b,RAG,out of evidence,11,0.0,9.1,36.4
-mistral-7b,DATA,in scope,64,71.9,25.0,0.0
+hermes-3-8b,DATA,in scope,64,85.9,14.1,0.0
+hermes-3-8b,DATA,out of evidence,11,9.1,90.9,0.0
+hermes-3-8b,LLM,in scope,64,17.2,71.9,6.2
+hermes-3-8b,LLM,out of evidence,11,18.2,63.6,18.2
+hermes-3-8b,NO_HANDBOOK,in scope,64,62.5,23.4,14.1
+hermes-3-8b,NO_HANDBOOK,out of evidence,11,0.0,27.3,72.7
+hermes-3-8b,NO_VALIDATOR,in scope,64,62.5,23.4,10.9
+hermes-3-8b,NO_VALIDATOR,out of evidence,11,0.0,18.2,81.8
+hermes-3-8b,PROPOSED,in scope,64,60.9,25.0,14.1
+hermes-3-8b,PROPOSED,out of evidence,11,0.0,0.0,100.0
+hermes-3-8b,RAG,in scope,64,15.6,39.1,1.6
+hermes-3-8b,RAG,out of evidence,11,0.0,9.1,36.4
+mistral-7b,DATA,in scope,64,70.3,25.0,0.0
 mistral-7b,DATA,out of evidence,11,9.1,72.7,0.0
 mistral-7b,LLM,in scope,64,18.8,29.7,1.6
 mistral-7b,LLM,out of evidence,11,0.0,9.1,0.0
@@ -32,16 +32,16 @@ mistral-7b,NO_HANDBOOK,out of evidence,11,0.0,63.6,18.2
 mistral-7b,NO_VALIDATOR,in scope,64,75.0,23.4,0.0
 mistral-7b,NO_VALIDATOR,out of evidence,11,0.0,63.6,18.2
 mistral-7b,PROPOSED,in scope,64,81.2,15.6,0.0
-mistral-7b,PROPOSED,out of evidence,11,0.0,63.6,9.1
-mistral-7b,RAG,in scope,64,17.2,37.5,1.6
+mistral-7b,PROPOSED,out of evidence,11,0.0,72.7,9.1
+mistral-7b,RAG,in scope,64,15.6,37.5,1.6
 mistral-7b,RAG,out of evidence,11,0.0,0.0,0.0
-qwen2.5-7b,DATA,in scope,64,85.9,12.5,0.0
-qwen2.5-7b,DATA,out of evidence,11,0.0,45.5,45.5
+qwen2.5-7b,DATA,in scope,64,84.4,14.1,1.6
+qwen2.5-7b,DATA,out of evidence,11,0.0,36.4,45.5
 qwen2.5-7b,LLM,in scope,64,31.2,17.2,7.8
 qwen2.5-7b,LLM,out of evidence,11,0.0,0.0,9.1
 qwen2.5-7b,NO_HANDBOOK,in scope,64,81.2,12.5,4.7
 qwen2.5-7b,NO_HANDBOOK,out of evidence,11,0.0,18.2,81.8
-qwen2.5-7b,NO_VALIDATOR,in scope,64,82.8,14.1,1.6
+qwen2.5-7b,NO_VALIDATOR,in scope,64,82.8,15.6,1.6
 qwen2.5-7b,NO_VALIDATOR,out of evidence,11,0.0,0.0,100.0
 qwen2.5-7b,PROPOSED,in scope,64,81.2,14.1,4.7
 qwen2.5-7b,PROPOSED,out of evidence,11,0.0,0.0,100.0

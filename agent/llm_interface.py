@@ -39,8 +39,8 @@ from pathlib import Path
 from analytics.specs import SPECS, TREND_THRESHOLD, ROOT
 
 # Model location can be overridden to compare several LLMs
-# (e.g. ERAG_MODEL_PATH=models/other-model.gguf). Default: Llama 3.1 8B GGUF.
-MODEL_PATH = os.environ.get("ERAG_MODEL_PATH", str(ROOT / "models" / "llama-3.1-8b.gguf"))
+# (e.g. ERAG_MODEL_PATH=models/other-model.gguf). Default: Hermes 3 Llama 3.1 8B GGUF (Q4_K_M).
+MODEL_PATH = os.environ.get("ERAG_MODEL_PATH", str(ROOT / "models" / "Hermes-3-Llama-3.1-8B-Q4_K_M.gguf"))
 MODEL_NAME = os.environ.get("ERAG_MODEL_NAME", Path(MODEL_PATH).stem)
 VERBOSE = os.environ.get("ERAG_VERBOSE", "0") == "1"
 
