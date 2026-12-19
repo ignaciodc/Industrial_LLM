@@ -1,0 +1,21 @@
+model,contrast,n_pairs,only_PROPOSED,only_DATA,p_exact_mcnemar,only_LLM,only_NO_HANDBOOK,only_NO_VALIDATOR,only_RAG,bonferroni_threshold,significant_after_bonferroni
+gemma-2-9b,PROPOSED vs DATA,30,17,0.0,1.53e-05,,,,,0.0025,True
+llama-3.1-8b,PROPOSED vs DATA,30,10,0.0,0.00195,,,,,0.0025,True
+mistral-7b,PROPOSED vs DATA,30,12,0.0,0.000488,,,,,0.0025,True
+qwen2.5-7b,PROPOSED vs DATA,30,16,0.0,3.05e-05,,,,,0.0025,True
+gemma-2-9b,PROPOSED vs LLM,30,13,,0.000244,0.0,,,,0.0025,True
+llama-3.1-8b,PROPOSED vs LLM,30,13,,0.0213,3.0,,,,0.0025,False
+mistral-7b,PROPOSED vs LLM,30,18,,7.63e-06,0.0,,,,0.0025,True
+qwen2.5-7b,PROPOSED vs LLM,30,15,,6.1e-05,0.0,,,,0.0025,True
+gemma-2-9b,PROPOSED vs NO_HANDBOOK,30,15,,6.1e-05,,0.0,,,0.0025,True
+llama-3.1-8b,PROPOSED vs NO_HANDBOOK,30,10,,0.00195,,0.0,,,0.0025,True
+mistral-7b,PROPOSED vs NO_HANDBOOK,30,14,,0.000122,,0.0,,,0.0025,True
+qwen2.5-7b,PROPOSED vs NO_HANDBOOK,30,14,,0.000122,,0.0,,,0.0025,True
+gemma-2-9b,PROPOSED vs NO_VALIDATOR,30,0,,1.0,,,0.0,,0.0025,False
+llama-3.1-8b,PROPOSED vs NO_VALIDATOR,30,1,,1.0,,,1.0,,0.0025,False
+mistral-7b,PROPOSED vs NO_VALIDATOR,30,0,,1.0,,,0.0,,0.0025,False
+qwen2.5-7b,PROPOSED vs NO_VALIDATOR,30,1,,1.0,,,0.0,,0.0025,False
+gemma-2-9b,PROPOSED vs RAG,30,8,,0.0391,,,,1.0,0.0025,False
+llama-3.1-8b,PROPOSED vs RAG,30,6,,1.0,,,,5.0,0.0025,False
+mistral-7b,PROPOSED vs RAG,30,11,,0.0225,,,,2.0,0.0025,False
+qwen2.5-7b,PROPOSED vs RAG,30,13,,0.00739,,,,2.0,0.0025,False
