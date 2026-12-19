@@ -1,7 +1,7 @@
 """
 Summarise the machine-level benchmark.
 
-    python -m experiments.evaluate_machine_benchmark [results.csv ...]
+    python -m experiments.evaluate_machine_benchmark [results.csv ...] [--dataset FILE]
 
 Without arguments all experiments/results/machine_results_*.csv are used.
 Answers are re-scored from the stored text with experiments/machine_eval.py.
@@ -13,9 +13,9 @@ Outputs (experiments/results/machine_tables/):
   paired_tests.csv exact McNemar tests (PROPOSED vs every other mode, same model)
   *_lenient_posthoc.csv  secondary scoring that accepts the first Yes/No token anywhere (post-hoc)
 """
+import argparse
 import json
 import math
-import sys
 from pathlib import Path
 
 import pandas as pd
@@ -72,10 +72,23 @@ def summarise(df, keys):
 
 
 def main():
-    files = [Path(p) for p in sys.argv[1:]] or sorted(RESULTS.glob("machine_results_*.csv"))
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("files", nargs="*", type=Path, help="result CSVs (default: all in the results folder)")
+    ap.add_argument("--dataset", type=Path, default=DATASET,
+                    help="question set the results belong to (default: the template benchmark)")
+    ap.add_argument("--results-dir", type=Path, default=None,
+                    help="folder with machine_results_*.csv (default: experiments/results, or "
+                         "experiments/results/<dataset name> for another dataset)")
+    args = ap.parse_args()
+    custom = args.dataset != DATASET
+    rdir = args.results_dir or (RESULTS / args.dataset.stem if custom else RESULTS)
+    if custom:
+        OUT = rdir / "tables"
+    files = args.files or sorted(rdir.glob("machine_results_*.csv"))
     if not files:
-        raise SystemExit("No machine_results_*.csv found. Run experiments.run_machine_benchmark first.")
-    samples = {s["id"]: s for s in json.loads(DATASET.read_text(encoding="utf-8"))}
+        raise SystemExit(f"No machine_results_*.csv found in {rdir}. Run experiments.run_machine_benchmark first.")
+    samples = {s["id"]: s for s in json.loads(args.dataset.read_text(encoding="utf-8"))}
 
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     df["answer"] = df["answer"].fillna("")

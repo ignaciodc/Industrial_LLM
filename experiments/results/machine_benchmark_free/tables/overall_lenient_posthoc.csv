@@ -1,0 +1,2 @@
+model,mode,n,correct_%,ci95_low_%,ci95_high_%,wrong_%,abstain_%,unparsed_%,latency_mean_s,latency_median_s
+none,TOOL,75,85.3,75.6,91.6,0.0,14.7,0.0,0.001,0.001

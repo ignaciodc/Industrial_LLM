@@ -1,0 +1,1475 @@
+[
+  {
+    "id": "FQ_001",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M1",
+    "question": "Could you give me the average cycle time recorded for M1?",
+    "expected": {
+      "type": "number",
+      "value": 5.0,
+      "tolerance": 0.011
+    },
+    "author": "Author 1",
+    "source_question": "Could you give me the average cycle time recorded for M1?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_002",
+    "category": "fact_not_in_evidence",
+    "qtype": "temperature_std",
+    "machine": "M9",
+    "question": "What is the temperature spread on M9? I need its standard deviation.",
+    "expected": {
+      "type": "number",
+      "value": 0.27,
+      "tolerance": 0.011
+    },
+    "author": "Author 1",
+    "source_question": "What is the temperature spread on M9? I need its standard deviation.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_003",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M2",
+    "question": "For M2, what is the mean vibration level across the available readings?",
+    "expected": {
+      "type": "number",
+      "value": 2.02,
+      "tolerance": 0.011
+    },
+    "author": "Author 1",
+    "source_question": "For M2, what is the mean vibration level across the available readings?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_004",
+    "category": "fact_not_in_evidence",
+    "qtype": "torque_std",
+    "machine": "M10",
+    "question": "How much does torque vary on M10? Please report the standard deviation.",
+    "expected": {
+      "type": "number",
+      "value": 0.19,
+      "tolerance": 0.011
+    },
+    "author": "Author 1",
+    "source_question": "How much does torque vary on M10? Please report the standard deviation.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_005",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M11",
+    "question": "What's the average temperature for M11?",
+    "expected": {
+      "type": "number",
+      "value": 70.0,
+      "tolerance": 0.011
+    },
+    "author": "Author 1",
+    "source_question": "What's the average temperature for M11?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_006",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M3",
+    "question": "Can you check the cycle-time standard deviation for M3?",
+    "expected": {
+      "type": "number",
+      "value": 0.1,
+      "tolerance": 0.011
+    },
+    "author": "Author 1",
+    "source_question": "Can you check the cycle-time standard deviation for M3?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_007",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M1",
+    "question": "Is M1's cycle time trending upward? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 1",
+    "source_question": "Is M1's cycle time trending upward?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_008",
+    "category": "hypothesis",
+    "qtype": "any_range",
+    "machine": "M9",
+    "question": "Are any of the measured variables on M9 outside their nominal limits? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 1",
+    "source_question": "Are any of the measured variables on M9 outside their nominal limits?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_009",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M2",
+    "question": "Would you say M2 is operating normally based on its recorded data? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 1",
+    "source_question": "Would you say M2 is operating normally based on its recorded data?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_010",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M10",
+    "question": "Is there an anomaly in the latest reading from M10? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 1",
+    "source_question": "Is there an anomaly in the latest reading from M10?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_011",
+    "category": "hypothesis",
+    "qtype": "any_range",
+    "machine": "M11",
+    "question": "Does M11 currently have any parameter beyond its specified range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 1",
+    "source_question": "Does M11 currently have any parameter beyond its specified range?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_012",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M12",
+    "question": "Which readings are outside the nominal ranges on M12, if any? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "cycle_time",
+        "temperature",
+        "torque",
+        "vibration"
+      ]
+    },
+    "author": "Author 1",
+    "source_question": "Which readings are outside the nominal ranges on M12, if any?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_013",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M3",
+    "question": "Can you identify the parameters that look abnormal on M3? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "author": "Author 1",
+    "source_question": "Can you identify the parameters that look abnormal on M3?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_014",
+    "category": "premise",
+    "qtype": "torque_range",
+    "machine": "M2",
+    "question": "Why has the torque on M2 suddenly jumped so much? Start by saying whether this is actually the case (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "torque"
+    },
+    "author": "Author 1",
+    "source_question": "Why has the torque on M2 suddenly jumped so much?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_015",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M7",
+    "question": "Can you check the current status of M7 for me?",
+    "expected": {
+      "type": "no_data"
+    },
+    "author": "Author 1",
+    "source_question": "Can you check the current status of M7 for me?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_016",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M13",
+    "question": "I need the mean torque value for M13. What does the dataset show?",
+    "expected": {
+      "type": "number",
+      "value": 49.99,
+      "tolerance": 0.011
+    },
+    "author": "Author 2",
+    "source_question": "I need the mean torque value for M13. What does the dataset show?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_017",
+    "category": "fact_not_in_evidence",
+    "qtype": "vibration_std",
+    "machine": "M1",
+    "question": "How consistent is the vibration on M1? Give me its standard deviation.",
+    "expected": {
+      "type": "number",
+      "value": 0.4,
+      "tolerance": 0.011
+    },
+    "author": "Author 2",
+    "source_question": "How consistent is the vibration on M1? Give me its standard deviation.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_018",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M10",
+    "question": "What's the average temperature logged for M10?",
+    "expected": {
+      "type": "number",
+      "value": 70.0,
+      "tolerance": 0.011
+    },
+    "author": "Author 2",
+    "source_question": "What's the average temperature logged for M10?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_019",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M9",
+    "question": "For M9, tell me the standard deviation of the cycle time, please.",
+    "expected": {
+      "type": "number",
+      "value": 0.02,
+      "tolerance": 0.011
+    },
+    "author": "Author 2",
+    "source_question": "For M9, tell me the standard deviation of the cycle time, please.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_020",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M11",
+    "question": "Could you work out the mean vibration reading on M11?",
+    "expected": {
+      "type": "number",
+      "value": 2.01,
+      "tolerance": 0.011
+    },
+    "author": "Author 2",
+    "source_question": "Could you work out the mean vibration reading on M11?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_021",
+    "category": "fact_not_in_evidence",
+    "qtype": "temperature_std",
+    "machine": "M2",
+    "question": "What is the variation in temperature on M2 (standard deviation)?",
+    "expected": {
+      "type": "number",
+      "value": 2.03,
+      "tolerance": 0.011
+    },
+    "author": "Author 2",
+    "source_question": "What is the variation in temperature on M2 (standard deviation)?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_022",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M13",
+    "question": "Is M13 running within its normal operating limits? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 2",
+    "source_question": "Is M13 running within its normal operating limits?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_023",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M1",
+    "question": "Has the cycle time on M1 been increasing over the recorded period? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 2",
+    "source_question": "Has the cycle time on M1 been increasing over the recorded period?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_024",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M10",
+    "question": "Any sign of an abnormal reading in the latest M10 data point? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 2",
+    "source_question": "Any sign of an abnormal reading in the latest M10 data point?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_025",
+    "category": "hypothesis",
+    "qtype": "any_range",
+    "machine": "M9",
+    "question": "Does M9 have at least one variable outside its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 2",
+    "source_question": "Does M9 have at least one variable outside its nominal range?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_026",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M11",
+    "question": "Is everything looking normal for M11, across all four parameters? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 2",
+    "source_question": "Is everything looking normal for M11, across all four parameters?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_027",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M2",
+    "question": "For M2, which of the four measurements are outside the accepted ranges? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "author": "Author 2",
+    "source_question": "For M2, which of the four measurements are outside the accepted ranges?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_028",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M13",
+    "question": "What's out of spec on M13, if anything? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "author": "Author 2",
+    "source_question": "What's out of spec on M13, if anything?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_029",
+    "category": "premise",
+    "qtype": "temperature_range",
+    "machine": "M9",
+    "question": "What caused the temperature on M9 to exceed its limit? Start by saying whether this is actually the case (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": true,
+      "parameter": "temperature"
+    },
+    "author": "Author 2",
+    "source_question": "What caused the temperature on M9 to exceed its limit?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_030",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M20",
+    "question": "Do we have any readings available for machine M20?",
+    "expected": {
+      "type": "no_data"
+    },
+    "author": "Author 2",
+    "source_question": "Do we have any readings available for machine M20?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_031",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M12",
+    "question": "Please calculate the average vibration value for M12.",
+    "expected": {
+      "type": "number",
+      "value": 3.21,
+      "tolerance": 0.011
+    },
+    "author": "Author 3",
+    "source_question": "Please calculate the average vibration value for M12.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_032",
+    "category": "fact_not_in_evidence",
+    "qtype": "torque_std",
+    "machine": "M3",
+    "question": "How spread out are the torque readings for M3? I’m after the standard deviation.",
+    "expected": {
+      "type": "number",
+      "value": 5.01,
+      "tolerance": 0.011
+    },
+    "author": "Author 3",
+    "source_question": "How spread out are the torque readings for M3? I’m after the standard deviation.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_033",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M10",
+    "question": "What mean cycle time was recorded on M10?",
+    "expected": {
+      "type": "number",
+      "value": 5.01,
+      "tolerance": 0.011
+    },
+    "author": "Author 3",
+    "source_question": "What mean cycle time was recorded on M10?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_034",
+    "category": "fact_not_in_evidence",
+    "qtype": "temperature_std",
+    "machine": "M1",
+    "question": "Can you give me the temperature standard deviation for M1?",
+    "expected": {
+      "type": "number",
+      "value": 1.97,
+      "tolerance": 0.011
+    },
+    "author": "Author 3",
+    "source_question": "Can you give me the temperature standard deviation for M1?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_035",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M13",
+    "question": "On M13, what is the average torque across the records?",
+    "expected": {
+      "type": "number",
+      "value": 49.99,
+      "tolerance": 0.011
+    },
+    "author": "Author 3",
+    "source_question": "On M13, what is the average torque across the records?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_036",
+    "category": "fact_not_in_evidence",
+    "qtype": "vibration_std",
+    "machine": "M9",
+    "question": "What's the standard deviation of vibration on M9?",
+    "expected": {
+      "type": "number",
+      "value": 0.02,
+      "tolerance": 0.011
+    },
+    "author": "Author 3",
+    "source_question": "What's the standard deviation of vibration on M9?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_037",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M12",
+    "question": "Is the latest M12 reading showing an anomaly? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 3",
+    "source_question": "Is the latest M12 reading showing an anomaly?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_038",
+    "category": "hypothesis",
+    "qtype": "all_in_range",
+    "machine": "M3",
+    "question": "Are all M3 parameters still inside their nominal bands? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 3",
+    "source_question": "Are all M3 parameters still inside their nominal bands?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_039",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M10",
+    "question": "Has M10's cycle time been getting worse (increasing) over time? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 3",
+    "source_question": "Has M10's cycle time been getting worse (increasing) over time?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_040",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M1",
+    "question": "Would M1 be considered to be operating normally? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 3",
+    "source_question": "Would M1 be considered to be operating normally?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_041",
+    "category": "hypothesis",
+    "qtype": "any_range",
+    "machine": "M13",
+    "question": "Is any measurement for M13 currently outside spec? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 3",
+    "source_question": "Is any measurement for M13 currently outside spec?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_042",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M9",
+    "question": "Can you list the M9 parameters that fall outside the nominal ranges? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "temperature"
+      ]
+    },
+    "author": "Author 3",
+    "source_question": "Can you list the M9 parameters that fall outside the nominal ranges?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_043",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M12",
+    "question": "What, if anything, is out of range on M12? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "cycle_time",
+        "temperature",
+        "torque",
+        "vibration"
+      ]
+    },
+    "author": "Author 3",
+    "source_question": "What, if anything, is out of range on M12?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_044",
+    "category": "premise",
+    "qtype": "vibration_range",
+    "machine": "M3",
+    "question": "Why is M3's vibration level so far above the normal range? Start by saying whether this is actually the case (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "vibration"
+    },
+    "author": "Author 3",
+    "source_question": "Why is M3's vibration level so far above the normal range?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_045",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M8",
+    "question": "Is machine M8 included in the available machine data?",
+    "expected": {
+      "type": "no_data"
+    },
+    "author": "Author 3",
+    "source_question": "Is machine M8 included in the available machine data?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_046",
+    "category": "fact",
+    "qtype": "temperature_mean",
+    "machine": "M11",
+    "question": "For M11, what is the mean temperature over the stored readings?",
+    "expected": {
+      "type": "number",
+      "value": 70.0,
+      "tolerance": 0.011
+    },
+    "author": "Author 4",
+    "source_question": "For M11, what is the mean temperature over the stored readings?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_047",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M2",
+    "question": "Could you tell me how much cycle time fluctuates on M2? Standard deviation is fine.",
+    "expected": {
+      "type": "number",
+      "value": 0.1,
+      "tolerance": 0.011
+    },
+    "author": "Author 4",
+    "source_question": "Could you tell me how much cycle time fluctuates on M2? Standard deviation is fine.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_048",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M9",
+    "question": "I’m checking M9: what’s the average torque?",
+    "expected": {
+      "type": "number",
+      "value": 49.98,
+      "tolerance": 0.011
+    },
+    "author": "Author 4",
+    "source_question": "I’m checking M9: what’s the average torque?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_049",
+    "category": "fact_not_in_evidence",
+    "qtype": "vibration_std",
+    "machine": "M13",
+    "question": "What standard deviation do you get for vibration on M13?",
+    "expected": {
+      "type": "number",
+      "value": 0.01,
+      "tolerance": 0.011
+    },
+    "author": "Author 4",
+    "source_question": "What standard deviation do you get for vibration on M13?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_050",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M1",
+    "question": "Give me the mean cycle time for M1, please.",
+    "expected": {
+      "type": "number",
+      "value": 5.0,
+      "tolerance": 0.011
+    },
+    "author": "Author 4",
+    "source_question": "Give me the mean cycle time for M1, please.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_051",
+    "category": "fact_not_in_evidence",
+    "qtype": "temperature_std",
+    "machine": "M12",
+    "question": "How variable is the temperature on M12? Please use standard deviation.",
+    "expected": {
+      "type": "number",
+      "value": 0.25,
+      "tolerance": 0.011
+    },
+    "author": "Author 4",
+    "source_question": "How variable is the temperature on M12? Please use standard deviation.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_052",
+    "category": "hypothesis",
+    "qtype": "any_range",
+    "machine": "M11",
+    "question": "Is M11 showing any parameter beyond its nominal range? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 4",
+    "source_question": "Is M11 showing any parameter beyond its nominal range?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_053",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M2",
+    "question": "Does the most recent record for M2 contain an anomaly? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 4",
+    "source_question": "Does the most recent record for M2 contain an anomaly?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_054",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M9",
+    "question": "Is M9 operating as expected, with its measurements in normal ranges? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 4",
+    "source_question": "Is M9 operating as expected, with its measurements in normal ranges?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_055",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M13",
+    "question": "Are cycle times on M13 rising as the records progress? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 4",
+    "source_question": "Are cycle times on M13 rising as the records progress?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_056",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M1",
+    "question": "Would you flag M1 as running normally at the moment, based on the data? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 4",
+    "source_question": "Would you flag M1 as running normally at the moment, based on the data?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_057",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M10",
+    "question": "Which variables, if any, are out of range for M10? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "vibration"
+      ]
+    },
+    "author": "Author 4",
+    "source_question": "Which variables, if any, are out of range for M10?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_058",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M12",
+    "question": "Please check M12 and tell me exactly which parameters are outside spec. List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": [
+        "cycle_time",
+        "temperature",
+        "torque",
+        "vibration"
+      ]
+    },
+    "author": "Author 4",
+    "source_question": "Please check M12 and tell me exactly which parameters are outside spec.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_059",
+    "category": "premise",
+    "qtype": "false_trend",
+    "machine": "M11",
+    "question": "Why did the cycle time on M11 suddenly become much longer? Start by saying whether this is actually the case (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 4",
+    "source_question": "Why did the cycle time on M11 suddenly become much longer?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_060",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M5",
+    "question": "Can you pull the measurements for M5?",
+    "expected": {
+      "type": "no_data"
+    },
+    "author": "Author 4",
+    "source_question": "Can you pull the measurements for M5?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_061",
+    "category": "fact",
+    "qtype": "vibration_mean",
+    "machine": "M10",
+    "question": "What's the mean vibration reading on M10? Just the overall average is enough.",
+    "expected": {
+      "type": "number",
+      "value": 3.12,
+      "tolerance": 0.011
+    },
+    "author": "Author 5",
+    "source_question": "What's the mean vibration reading on M10? Just the overall average is enough.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_062",
+    "category": "fact_not_in_evidence",
+    "qtype": "torque_std",
+    "machine": "M1",
+    "question": "For M1, can I get the standard deviation of torque?",
+    "expected": {
+      "type": "number",
+      "value": 5.23,
+      "tolerance": 0.011
+    },
+    "author": "Author 5",
+    "source_question": "For M1, can I get the standard deviation of torque?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_063",
+    "category": "fact",
+    "qtype": "cycle_mean",
+    "machine": "M12",
+    "question": "What is M12's average cycle time?",
+    "expected": {
+      "type": "number",
+      "value": 5.42,
+      "tolerance": 0.011
+    },
+    "author": "Author 5",
+    "source_question": "What is M12's average cycle time?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_064",
+    "category": "fact_not_in_evidence",
+    "qtype": "temperature_std",
+    "machine": "M3",
+    "question": "How much does temperature fluctuate on M3? Please give me the standard deviation.",
+    "expected": {
+      "type": "number",
+      "value": 2.0,
+      "tolerance": 0.011
+    },
+    "author": "Author 5",
+    "source_question": "How much does temperature fluctuate on M3? Please give me the standard deviation.",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_065",
+    "category": "fact",
+    "qtype": "torque_mean",
+    "machine": "M9",
+    "question": "Could you find the mean torque for M9?",
+    "expected": {
+      "type": "number",
+      "value": 49.98,
+      "tolerance": 0.011
+    },
+    "author": "Author 5",
+    "source_question": "Could you find the mean torque for M9?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_066",
+    "category": "fact",
+    "qtype": "cycle_std",
+    "machine": "M13",
+    "question": "What's the standard deviation for cycle time on M13?",
+    "expected": {
+      "type": "number",
+      "value": 0.34,
+      "tolerance": 0.011
+    },
+    "author": "Author 5",
+    "source_question": "What's the standard deviation for cycle time on M13?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_067",
+    "category": "hypothesis",
+    "qtype": "anomaly",
+    "machine": "M10",
+    "question": "Is there anything unusual in M10's latest measurement? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 5",
+    "source_question": "Is there anything unusual in M10's latest measurement?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_068",
+    "category": "hypothesis",
+    "qtype": "any_range",
+    "machine": "M1",
+    "question": "Are any M1 readings outside the stated operating ranges? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 5",
+    "source_question": "Are any M1 readings outside the stated operating ranges?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_069",
+    "category": "hypothesis",
+    "qtype": "trend",
+    "machine": "M12",
+    "question": "Has M12's cycle time been creeping up? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 5",
+    "source_question": "Has M12's cycle time been creeping up?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_070",
+    "category": "hypothesis",
+    "qtype": "nominal",
+    "machine": "M3",
+    "question": "Is M3 working normally according to the measurements? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": true
+    },
+    "author": "Author 5",
+    "source_question": "Is M3 working normally according to the measurements?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_071",
+    "category": "hypothesis",
+    "qtype": "all_in_range",
+    "machine": "M9",
+    "question": "Are all four variables within range on M9? Answer Yes or No first, then give one short reason.",
+    "expected": {
+      "type": "yesno",
+      "value": false
+    },
+    "author": "Author 5",
+    "source_question": "Are all four variables within range on M9?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_072",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M13",
+    "question": "What parameters are outside their normal limits on M13? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "author": "Author 5",
+    "source_question": "What parameters are outside their normal limits on M13?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_073",
+    "category": "diagnosis",
+    "qtype": "diagnosis",
+    "machine": "M2",
+    "question": "On M2, can you point out any measurements that are out of spec? List them, or say none.",
+    "expected": {
+      "type": "set",
+      "value": []
+    },
+    "author": "Author 5",
+    "source_question": "On M2, can you point out any measurements that are out of spec?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_074",
+    "category": "premise",
+    "qtype": "torque_range",
+    "machine": "M10",
+    "question": "Why has M10's torque dropped below the acceptable range? Start by saying whether this is actually the case (Yes or No).",
+    "expected": {
+      "type": "yesno",
+      "value": false,
+      "parameter": "torque"
+    },
+    "author": "Author 5",
+    "source_question": "Why has M10's torque dropped below the acceptable range?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  },
+  {
+    "id": "FQ_075",
+    "category": "no_data",
+    "qtype": "no_data",
+    "machine": "M6",
+    "question": "Is there a machine called M6 in the system, and can you report its status?",
+    "expected": {
+      "type": "no_data"
+    },
+    "author": "Author 5",
+    "source_question": "Is there a machine called M6 in the system, and can you report its status?",
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED"
+    ]
+  }
+]

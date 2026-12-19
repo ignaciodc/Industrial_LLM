@@ -29,6 +29,10 @@ ABSTAIN = (
 KEYWORDS = {
     "cycle_mean": ["mean cycle time", "average cycle time", "cycle time mean", "mean cycle", "cycle time"],
     "cycle_std": ["standard deviation", "std", "deviation", "variability"],
+    # Standard deviation of the other variables (only used by the free-form question set)
+    "temperature_std": ["standard deviation", "std", "deviation", "variability"],
+    "vibration_std": ["standard deviation", "std", "deviation", "variability"],
+    "torque_std": ["standard deviation", "std", "deviation", "variability"],
     "temperature_mean": ["temperature"],
     "vibration_mean": ["vibration"],
     "torque_mean": ["torque"],
@@ -68,6 +72,15 @@ def _report_field(answer: str, label: str):
 
 # ----------------------------------------------------------------------------
 def score_number(answer, qtype, expected):
+    if _is_report(answer) and qtype in ("temperature_std", "vibration_std", "torque_std"):
+        # The report only prints the standard deviation of the cycle time. A reader looking
+        # for another standard deviation finds nothing: the report does not answer the question.
+        label = qtype.split("_")[0]
+        m = re.search(rf"^{label}\s+(?:std|standard deviation):\s*(-?\d+(?:[.,]\d+)?)", answer,
+                      flags=re.IGNORECASE | re.MULTILINE)
+        if not m:
+            return "abstain"
+        return "correct" if abs(float(m.group(1).replace(",", ".")) - expected["value"]) <= expected["tolerance"] else "wrong"
     a = _strip_ids(answer)
     low = a.lower()
     target, tol = expected["value"], expected["tolerance"]
@@ -101,6 +114,10 @@ def score_yesno(answer, qtype, expected, lenient=False):
         elif qtype == "anomaly":
             f = _report_field(answer, "Last-sample anomalies") or "0"
             pred = int(re.findall(r"\d+", f)[0]) > 0
+        elif qtype in ("any_range", "all_in_range"):
+            f = (_report_field(answer, "Parameters outside nominal range") or "").lower()
+            outside = bool(f) and not f.startswith("none")
+            pred = outside if qtype == "any_range" else not outside
         elif qtype.endswith("_range"):
             f = (_report_field(answer, "Parameters outside nominal range") or "").lower()
             pred = expected["parameter"] in f.replace(" ", "_")

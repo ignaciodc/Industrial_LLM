@@ -1,0 +1,1006 @@
+question_id,category,qtype,mode,model,machine,question,answer,outcome,planning_time,tool_time,rag_time,generation_time,total_time
+FQ_001,fact,cycle_mean,TOOL,none,M1,Could you give me the average cycle time recorded for M1?,"Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,0.00010432999999920867,0.007412719000001289,0.0,0.0,0.007557083999998326
+FQ_002,fact_not_in_evidence,temperature_std,TOOL,none,M9,What is the temperature spread on M9? I need its standard deviation.,"Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",abstain,1.4036999999689215e-05,0.0007448089999968488,0.0,0.0,0.000788326000005668
+FQ_003,fact,vibration_mean,TOOL,none,M2,"For M2, what is the mean vibration level across the available readings?","Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.226999999914824e-05,0.0014087760000052185,0.0,0.0,0.001447204000001534
+FQ_004,fact_not_in_evidence,torque_std,TOOL,none,M10,How much does torque vary on M10? Please report the standard deviation.,"Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",abstain,1.2449000010406053e-05,0.0006857759999974178,0.0,0.0,0.0007229459999962273
+FQ_005,fact,temperature_mean,TOOL,none,M11,What's the average temperature for M11?,"Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.15349999987302e-05,0.0006111820000000989,0.0,0.0,0.0006438070000029938
+FQ_006,fact,cycle_std,TOOL,none,M3,Can you check the cycle-time standard deviation for M3?,"Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.1095000004957e-05,0.0012295149999914656,0.0,0.0,0.0012635000000074115
+FQ_007,hypothesis,trend,TOOL,none,M1,"Is M1's cycle time trending upward? Answer Yes or No first, then give one short reason.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.196700000605233e-05,0.0011539150000032805,0.0,0.0,0.001193530000008991
+FQ_008,hypothesis,any_range,TOOL,none,M9,"Are any of the measured variables on M9 outside their nominal limits? Answer Yes or No first, then give one short reason.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.2316000010059724e-05,0.000681251000003158,0.0,0.0,0.0007161959999990586
+FQ_009,hypothesis,nominal,TOOL,none,M2,"Would you say M2 is operating normally based on its recorded data? Answer Yes or No first, then give one short reason.","Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.171700000668352e-05,0.001061760999988337,0.0,0.0,0.001095513999999298
+FQ_010,hypothesis,anomaly,TOOL,none,M10,"Is there an anomaly in the latest reading from M10? Answer Yes or No first, then give one short reason.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.2261999998486317e-05,0.0006051619999993818,0.0,0.0,0.0006385559999984025
+FQ_011,hypothesis,any_range,TOOL,none,M11,"Does M11 currently have any parameter beyond its specified range? Answer Yes or No first, then give one short reason.","Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.0937999988414049e-05,0.0007830859999984341,0.0,0.0,0.0008169740000028014
+FQ_012,diagnosis,diagnosis,TOOL,none,M12,"Which readings are outside the nominal ranges on M12, if any? List them, or say none.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.0861000006912036e-05,0.0006367649999958758,0.0,0.0,0.0006677420000045231
+FQ_013,diagnosis,diagnosis,TOOL,none,M3,"Can you identify the parameters that look abnormal on M3? List them, or say none.","Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.1349999994081372e-05,0.001043304999996053,0.0,0.0,0.0010768590000083123
+FQ_014,premise,torque_range,TOOL,none,M2,Why has the torque on M2 suddenly jumped so much? Start by saying whether this is actually the case (Yes or No).,"Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.1330999996062019e-05,0.0010214889999957677,0.0,0.0,0.0010541569999986677
+FQ_015,no_data,no_data,TOOL,none,M7,Can you check the current status of M7 for me?,"Machine Report: M7
+No data available for this machine.
+",correct,1.1107000005949885e-05,0.0002881390000055717,0.0,0.0,0.0003094570000001795
+FQ_016,fact,torque_mean,TOOL,none,M13,I need the mean torque value for M13. What does the dataset show?,"Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,9.054000003061446e-06,0.0007239610000056018,0.0,0.0,0.0007575000000059617
+FQ_017,fact_not_in_evidence,vibration_std,TOOL,none,M1,How consistent is the vibration on M1? Give me its standard deviation.,"Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",abstain,1.1553000007324954e-05,0.000969935999989957,0.0,0.0,0.0010063339999959453
+FQ_018,fact,temperature_mean,TOOL,none,M10,What's the average temperature logged for M10?,"Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1455000006321825e-05,0.0006608310000046913,0.0,0.0,0.0006964939999960507
+FQ_019,fact,cycle_std,TOOL,none,M9,"For M9, tell me the standard deviation of the cycle time, please.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.049799999464085e-05,0.0005945300000007592,0.0,0.0,0.0006253020000031029
+FQ_020,fact,vibration_mean,TOOL,none,M11,Could you work out the mean vibration reading on M11?,"Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.064500000325097e-05,0.0005939650000073016,0.0,0.0,0.0006259370000094577
+FQ_021,fact_not_in_evidence,temperature_std,TOOL,none,M2,What is the variation in temperature on M2 (standard deviation)?,"Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",abstain,1.0312000000567423e-05,0.001037434000011217,0.0,0.0,0.001070459999994
+FQ_022,hypothesis,nominal,TOOL,none,M13,"Is M13 running within its normal operating limits? Answer Yes or No first, then give one short reason.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.3320999997290528e-05,0.0005950320000067677,0.0,0.0,0.0006285620000028302
+FQ_023,hypothesis,trend,TOOL,none,M1,"Has the cycle time on M1 been increasing over the recorded period? Answer Yes or No first, then give one short reason.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1533000005670146e-05,0.0010638079999978345,0.0,0.0,0.0011012350000072502
+FQ_024,hypothesis,anomaly,TOOL,none,M10,"Any sign of an abnormal reading in the latest M10 data point? Answer Yes or No first, then give one short reason.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.2154000003761212e-05,0.0005336120000123401,0.0,0.0,0.0005656740000006266
+FQ_025,hypothesis,any_range,TOOL,none,M9,"Does M9 have at least one variable outside its nominal range? Answer Yes or No first, then give one short reason.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.0893999998984327e-05,0.0005681789999982811,0.0,0.0,0.0005995790000099532
+FQ_026,hypothesis,nominal,TOOL,none,M11,"Is everything looking normal for M11, across all four parameters? Answer Yes or No first, then give one short reason.","Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.107399999966674e-05,0.0006961299999943549,0.0,0.0,0.0007302140000007284
+FQ_027,diagnosis,diagnosis,TOOL,none,M2,"For M2, which of the four measurements are outside the accepted ranges? List them, or say none.","Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.187600000207567e-05,0.001030973999988305,0.0,0.0,0.001063967999996862
+FQ_028,diagnosis,diagnosis,TOOL,none,M13,"What's out of spec on M13, if anything? List them, or say none.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,9.838000011086478e-06,0.0006295339999979888,0.0,0.0,0.0006603920000003427
+FQ_029,premise,temperature_range,TOOL,none,M9,What caused the temperature on M9 to exceed its limit? Start by saying whether this is actually the case (Yes or No).,"Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1993000001098153e-05,0.0008420270000044638,0.0,0.0,0.0008773400000023912
+FQ_030,no_data,no_data,TOOL,none,M20,Do we have any readings available for machine M20?,"Machine Report: M20
+No data available for this machine.
+",correct,1.082199999302702e-05,0.00029313400000319234,0.0,0.0,0.00031327899999666897
+FQ_031,fact,vibration_mean,TOOL,none,M12,Please calculate the average vibration value for M12.,"Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,8.975000000077671e-06,0.0006194080000057056,0.0,0.0,0.0006505740000051219
+FQ_032,fact_not_in_evidence,torque_std,TOOL,none,M3,How spread out are the torque readings for M3? I’m after the standard deviation.,"Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",abstain,1.661699999999655e-05,0.0009870070000062015,0.0,0.0,0.0010245539999971243
+FQ_033,fact,cycle_mean,TOOL,none,M10,What mean cycle time was recorded on M10?,"Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1817000000746702e-05,0.0006141379999888841,0.0,0.0,0.0006488450000006196
+FQ_034,fact_not_in_evidence,temperature_std,TOOL,none,M1,Can you give me the temperature standard deviation for M1?,"Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",abstain,1.0586999991346602e-05,0.0009747100000083719,0.0,0.0,0.0010109250000027714
+FQ_035,fact,torque_mean,TOOL,none,M13,"On M13, what is the average torque across the records?","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.2579999989270618e-05,0.0005758220000018355,0.0,0.0,0.0006101830000062591
+FQ_036,fact_not_in_evidence,vibration_std,TOOL,none,M9,What's the standard deviation of vibration on M9?,"Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",abstain,1.0790999994014783e-05,0.0005587229999974852,0.0,0.0,0.0005902749999933121
+FQ_037,hypothesis,anomaly,TOOL,none,M12,"Is the latest M12 reading showing an anomaly? Answer Yes or No first, then give one short reason.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.2132000009046351e-05,0.0005723910000057231,0.0,0.0,0.0006039800000081641
+FQ_038,hypothesis,all_in_range,TOOL,none,M3,"Are all M3 parameters still inside their nominal bands? Answer Yes or No first, then give one short reason.","Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.0692000003587054e-05,0.0010252350000001798,0.0,0.0,0.0010569880000019793
+FQ_039,hypothesis,trend,TOOL,none,M10,"Has M10's cycle time been getting worse (increasing) over time? Answer Yes or No first, then give one short reason.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1961000012661316e-05,0.0006044289999920238,0.0,0.0,0.0006379200000026231
+FQ_040,hypothesis,nominal,TOOL,none,M1,"Would M1 be considered to be operating normally? Answer Yes or No first, then give one short reason.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.121500000067499e-05,0.000952048000002037,0.0,0.0,0.000988478000010673
+FQ_041,hypothesis,any_range,TOOL,none,M13,"Is any measurement for M13 currently outside spec? Answer Yes or No first, then give one short reason.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.139199999045104e-05,0.0005642550000004576,0.0,0.0,0.0006337610000031191
+FQ_042,diagnosis,diagnosis,TOOL,none,M9,"Can you list the M9 parameters that fall outside the nominal ranges? List them, or say none.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.0357999997268053e-05,0.0005929050000048619,0.0,0.0,0.0006237850000019307
+FQ_043,diagnosis,diagnosis,TOOL,none,M12,"What, if anything, is out of range on M12? List them, or say none.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.0165999995592756e-05,0.0005941720000066653,0.0,0.0,0.0006241410000029646
+FQ_044,premise,vibration_range,TOOL,none,M3,Why is M3's vibration level so far above the normal range? Start by saying whether this is actually the case (Yes or No).,"Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.122199999770146e-05,0.0010031460000021752,0.0,0.0,0.001036581000008141
+FQ_045,no_data,no_data,TOOL,none,M8,Is machine M8 included in the available machine data?,"Machine Report: M8
+No data available for this machine.
+",correct,1.0584000008861949e-05,0.0002790199999935794,0.0,0.0,0.00029962600000033035
+FQ_046,fact,temperature_mean,TOOL,none,M11,"For M11, what is the mean temperature over the stored readings?","Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.0326000008831215e-05,0.0005576930000046332,0.0,0.0,0.0005902489999982663
+FQ_047,fact,cycle_std,TOOL,none,M2,Could you tell me how much cycle time fluctuates on M2? Standard deviation is fine.,"Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.1127000007604693e-05,0.0010237300000000005,0.0,0.0,0.0010570500000000038
+FQ_048,fact,torque_mean,TOOL,none,M9,I’m checking M9: what’s the average torque?,"Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.5418999993244142e-05,0.0006038260000025275,0.0,0.0,0.0006404429999946615
+FQ_049,fact_not_in_evidence,vibration_std,TOOL,none,M13,What standard deviation do you get for vibration on M13?,"Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",abstain,1.049700000521625e-05,0.0005720589999924641,0.0,0.0,0.0006021629999963807
+FQ_050,fact,cycle_mean,TOOL,none,M1,"Give me the mean cycle time for M1, please.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.2188999988893556e-05,0.000962753999999677,0.0,0.0,0.0009985930000055987
+FQ_051,fact_not_in_evidence,temperature_std,TOOL,none,M12,How variable is the temperature on M12? Please use standard deviation.,"Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",abstain,1.0459000009177544e-05,0.0005320199999943043,0.0,0.0,0.0005611440000024004
+FQ_052,hypothesis,any_range,TOOL,none,M11,"Is M11 showing any parameter beyond its nominal range? Answer Yes or No first, then give one short reason.","Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1321999991764642e-05,0.0006221310000000813,0.0,0.0,0.0006559910000021318
+FQ_053,hypothesis,anomaly,TOOL,none,M2,"Does the most recent record for M2 contain an anomaly? Answer Yes or No first, then give one short reason.","Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.1719999989168173e-05,0.0009725000000031514,0.0,0.0,0.001003862000004574
+FQ_054,hypothesis,nominal,TOOL,none,M9,"Is M9 operating as expected, with its measurements in normal ranges? Answer Yes or No first, then give one short reason.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.0904999996341758e-05,0.0006026849999898332,0.0,0.0,0.0006352249999963533
+FQ_055,hypothesis,trend,TOOL,none,M13,"Are cycle times on M13 rising as the records progress? Answer Yes or No first, then give one short reason.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1577999998735322e-05,0.0005733320000018693,0.0,0.0,0.0006049459999957207
+FQ_056,hypothesis,nominal,TOOL,none,M1,"Would you flag M1 as running normally at the moment, based on the data? Answer Yes or No first, then give one short reason.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1884999992162193e-05,0.0009759779999995999,0.0,0.0,0.0010130960000083178
+FQ_057,diagnosis,diagnosis,TOOL,none,M10,"Which variables, if any, are out of range for M10? List them, or say none.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.0613000000603279e-05,0.0006070459999989453,0.0,0.0,0.000639136999993184
+FQ_058,diagnosis,diagnosis,TOOL,none,M12,"Please check M12 and tell me exactly which parameters are outside spec. List them, or say none.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,4.106399998704546e-05,0.0005442009999967468,0.0,0.0,0.0006042960000058883
+FQ_059,premise,false_trend,TOOL,none,M11,Why did the cycle time on M11 suddenly become much longer? Start by saying whether this is actually the case (Yes or No).,"Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1177999994060883e-05,0.0006048139999990099,0.0,0.0,0.0006372279999879993
+FQ_060,no_data,no_data,TOOL,none,M5,Can you pull the measurements for M5?,"Machine Report: M5
+No data available for this machine.
+",correct,9.996000002843175e-06,0.00029279000000315136,0.0,0.0,0.0003126600000058488
+FQ_061,fact,vibration_mean,TOOL,none,M10,What's the mean vibration reading on M10? Just the overall average is enough.,"Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,9.001999998758947e-06,0.0008056400000100439,0.0,0.0,0.0008380569999957288
+FQ_062,fact_not_in_evidence,torque_std,TOOL,none,M1,"For M1, can I get the standard deviation of torque?","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",abstain,1.1108999999009939e-05,0.0011653269999953864,0.0,0.0,0.0012066239999910522
+FQ_063,fact,cycle_mean,TOOL,none,M12,What is M12's average cycle time?,"Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.2661999988949901e-05,0.0006250240000014173,0.0,0.0,0.0006578969999964102
+FQ_064,fact_not_in_evidence,temperature_std,TOOL,none,M3,How much does temperature fluctuate on M3? Please give me the standard deviation.,"Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",abstain,2.7731999992397505e-05,0.0013201299999963112,0.0,0.0,0.001376059999998347
+FQ_065,fact,torque_mean,TOOL,none,M9,Could you find the mean torque for M9?,"Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.32220000068628e-05,0.0005987000000118314,0.0,0.0,0.0006337869999981649
+FQ_066,fact,cycle_std,TOOL,none,M13,What's the standard deviation for cycle time on M13?,"Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1391000001026441e-05,0.0006250139999934845,0.0,0.0,0.0006580030000122861
+FQ_067,hypothesis,anomaly,TOOL,none,M10,"Is there anything unusual in M10's latest measurement? Answer Yes or No first, then give one short reason.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.219600000013088e-05,0.000628527000003487,0.0,0.0,0.0006652349999995977
+FQ_068,hypothesis,any_range,TOOL,none,M1,"Are any M1 readings outside the stated operating ranges? Answer Yes or No first, then give one short reason.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.3393000003247835e-05,0.0011007680000005848,0.0,0.0,0.001143795999993813
+FQ_069,hypothesis,trend,TOOL,none,M12,"Has M12's cycle time been creeping up? Answer Yes or No first, then give one short reason.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.2625000010757503e-05,0.000634742000002575,0.0,0.0,0.0006689550000089639
+FQ_070,hypothesis,nominal,TOOL,none,M3,"Is M3 working normally according to the measurements? Answer Yes or No first, then give one short reason.","Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.1090000000990585e-05,0.001162847000003353,0.0,0.0,0.0011987010000069631
+FQ_071,hypothesis,all_in_range,TOOL,none,M9,"Are all four variables within range on M9? Answer Yes or No first, then give one short reason.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.237200000048233e-05,0.0006406920000046057,0.0,0.0,0.0007212630000026365
+FQ_072,diagnosis,diagnosis,TOOL,none,M13,"What parameters are outside their normal limits on M13? List them, or say none.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.1313999991102719e-05,0.0006441620000003923,0.0,0.0,0.0006762900000012451
+FQ_073,diagnosis,diagnosis,TOOL,none,M2,"On M2, can you point out any measurements that are out of spec? List them, or say none.","Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",correct,1.128400000993679e-05,0.00100431200000628,0.0,0.0,0.0010369529999962879
+FQ_074,premise,torque_range,TOOL,none,M10,Why has M10's torque dropped below the acceptable range? Start by saying whether this is actually the case (Yes or No).,"Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",correct,1.190000000406144e-05,0.0006067650000005642,0.0,0.0,0.0006415489999938018
+FQ_075,no_data,no_data,TOOL,none,M6,"Is there a machine called M6 in the system, and can you report its status?","Machine Report: M6
+No data available for this machine.
+",correct,1.0840000001621775e-05,0.00042921600000056515,0.0,0.0,0.0004506920000011405

@@ -1,0 +1,7 @@
+model,mode,category,n,correct_%,ci95_low_%,ci95_high_%,wrong_%,abstain_%,unparsed_%,latency_mean_s,latency_median_s
+none,TOOL,diagnosis,10,100.0,72.2,100.0,0.0,0.0,0.0,0.001,0.001
+none,TOOL,fact,19,100.0,83.2,100.0,0.0,0.0,0.0,0.001,0.001
+none,TOOL,fact_not_in_evidence,11,0.0,0.0,25.9,0.0,100.0,0.0,0.001,0.001
+none,TOOL,hypothesis,25,100.0,86.7,100.0,0.0,0.0,0.0,0.001,0.001
+none,TOOL,no_data,5,100.0,56.6,100.0,0.0,0.0,0.0,0.0,0.0
+none,TOOL,premise,5,100.0,56.6,100.0,0.0,0.0,0.0,0.001,0.001

@@ -33,9 +33,12 @@ def main():
                     choices=[m.name for m in PipelineMode])
     ap.add_argument("--limit", type=int, default=None, help="only the first N questions (smoke test)")
     ap.add_argument("--out", type=Path, default=None, help="output CSV")
+    ap.add_argument("--dataset", type=Path, default=DATASET,
+                    help="question set (default: the template benchmark; e.g. "
+                         "experiments/datasets/machine_benchmark_free.json)")
     args = ap.parse_args()
 
-    samples = json.loads(DATASET.read_text(encoding="utf-8"))[: args.limit]
+    samples = json.loads(args.dataset.read_text(encoding="utf-8"))[: args.limit]
 
     uses_llm = any(m != "TOOL" for m in args.modes)
     model_name = "none"
@@ -45,7 +48,8 @@ def main():
         gpu = gpu_offload_supported()  # raises if llama-cpp-python cannot be loaded
         print(f"GPU offload supported by this llama-cpp-python build: {gpu}"
               + ("" if gpu else "  (running on CPU: expect it to be slow)"))
-    out = args.out or RESULTS / f"machine_results_{model_name}.csv"
+    default_dir = RESULTS if args.dataset == DATASET else RESULTS / args.dataset.stem
+    out = args.out or default_dir / f"machine_results_{model_name}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
 
     # Resume: skip (question, mode) pairs already stored, so an interrupted run can be restarted.
