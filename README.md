@@ -17,7 +17,9 @@ three evidence sources before a small local LLM writes the answer:
 4. **Handbook retrieval** (`RAG/`): MiniLM (`all-MiniLM-L6-v2`) embeddings stored in SQLite, cosine similarity plus lexical re-ranking, top-2 chunks.
 5. **Local LLM** (`agent/llm_interface.py`): one of four open-weight models (GGUF, Q4_K_M) through `llama-cpp-python`, `temperature=0`, `seed=42`.
 
-The benchmark (`experiments/`) compares four execution modes (`LLM`, `RAG`, `TOOL`, `PROPOSED`) defined in `experiments/pipeline.py`. Three ablation variants of `PROPOSED` isolate the contribution of each component: `DATA` (LLM + machine evidence only), `NO_VALIDATOR` (without the hypothesis annotation) and `NO_HANDBOOK` (without the retrieved handbook sections).
+The benchmark (`experiments/`) compares four execution modes (`LLM`, `RAG`, `TOOL`, `PROPOSED`) defined in `experiments/pipeline.py`. Three ablation variants of `PROPOSED` isolate the contribution of each component: `DATA` (LLM + machine evidence only), `NO_VALIDATOR` (without the hypothesis annotation) and `NO_HANDBOOK` (without the retrieved handbook sections). A fourth variant, `NEITHER`, uses the `PROPOSED` prompt template without annotation and handbook, so that the contrasts can be made within one template (`DATA` uses the simpler `TOOL` template).
+
+Two further analyses are run by `scripts/run_ablation_and_chat.ps1`: the `NEITHER` mode on the main configuration, and a chat-template arm in which the same prompts are wrapped in each model's own chat template (`ERAG_CHAT_TEMPLATE=1`) with up to 128 generated tokens (`ERAG_MAX_TOKENS`); its results are written to `experiments/results_chat/` (`ERAG_RESULTS_DIR`).
 
 ## Status and limitations (please read)
 

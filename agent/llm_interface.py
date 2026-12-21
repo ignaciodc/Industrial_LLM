@@ -43,6 +43,11 @@ from analytics.specs import SPECS, TREND_THRESHOLD, ROOT
 MODEL_PATH = os.environ.get("ERAG_MODEL_PATH", str(ROOT / "models" / "Hermes-3-Llama-3.1-8B-Q4_K_M.gguf"))
 MODEL_NAME = os.environ.get("ERAG_MODEL_NAME", Path(MODEL_PATH).stem)
 VERBOSE = os.environ.get("ERAG_VERBOSE", "0") == "1"
+# Generation settings. Defaults reproduce the main experiments (raw text completion, 40 tokens).
+# ERAG_CHAT_TEMPLATE=1 wraps the same prompt text as one user message in the chat template stored
+# in the GGUF file of the model; ERAG_MAX_TOKENS changes the generation limit.
+CHAT_TEMPLATE = os.environ.get("ERAG_CHAT_TEMPLATE", "0") == "1"
+MAX_TOKENS = int(os.environ.get("ERAG_MAX_TOKENS", "40"))
 
 # Singleton instance
 _llm = None
@@ -451,20 +456,32 @@ def call_llm(prompt):
     # state makes every answer a function of its own prompt only (order-independent, reproducible).
     model.reset()
 
-    output = model(
-        prompt,
-        max_tokens=40,
-        temperature=0.0,
-        top_p=1.0,
-        stop=[
-            "\n\n",
-            "You are an industrial handbook",
-            "Question:",
-            "Handbook:",
-            "Answer:",
-            "###",
-        ],
-    )
+    stop = [
+        "\n\n",
+        "You are an industrial handbook",
+        "Question:",
+        "Handbook:",
+        "Answer:",
+        "###",
+    ]
+
+    if CHAT_TEMPLATE:
+        chat = model.create_chat_completion(
+            messages=[{"role": "user", "content": prompt.strip()}],
+            max_tokens=MAX_TOKENS,
+            temperature=0.0,
+            top_p=1.0,
+            stop=stop,
+        )
+        output = {"choices": [{"text": chat["choices"][0]["message"].get("content") or ""}]}
+    else:
+        output = model(
+            prompt,
+            max_tokens=MAX_TOKENS,
+            temperature=0.0,
+            top_p=1.0,
+            stop=stop,
+        )
 
     if VERBOSE:
         print("PROMPT\n" + prompt)

@@ -102,3 +102,33 @@ def test_ablation_modes_use_the_expected_components(monkeypatch):
         assert seen["evidence"], name  # every variant receives the same evidence record
         assert (seen["chunks"] is not None) == handbook, name
         assert (seen["hypothesis"] is not None) == hypothesis, name
+
+
+def test_ablation_prompts_share_template_when_expected(monkeypatch):
+    """NEITHER uses the PROPOSED template without validator and handbook; DATA uses the TOOL template."""
+    import experiments.pipeline as pl
+    from agent import llm_interface as li
+
+    prompts = {}
+
+    def fake_call(prompt):
+        prompts["last"] = prompt
+        return "Yes."
+
+    monkeypatch.setattr(li, "call_llm", fake_call)
+    monkeypatch.setattr(pl, "retrieve", lambda q, top_k=2: ["HANDBOOK-CHUNK"])
+    q = "Is the temperature of machine M9 outside its nominal range?"
+
+    pl.run_pipeline(q, pl.PipelineMode.NEITHER)
+    neither = prompts["last"]
+    assert "Machine evidence" in neither and "76.95" in neither
+    assert "Hypothesis: " not in neither and "HANDBOOK-CHUNK" not in neither and "Not available" in neither
+
+    pl.run_pipeline(q, pl.PipelineMode.PROPOSED)
+    full = prompts["last"]
+    assert "Hypothesis: temperature_out_of_range" in full and "HANDBOOK-CHUNK" in full
+    # identical template: the only differences are the two optional blocks
+    assert full.replace("HANDBOOK-CHUNK", "").count("Industrial handbook") == neither.count("Industrial handbook")
+
+    pl.run_pipeline(q, pl.PipelineMode.DATA)
+    assert "You are an industrial monitoring assistant" in prompts["last"] and "Hypothesis validation" not in prompts["last"]

@@ -26,6 +26,9 @@ class PipelineMode(Enum):
     DATA = "DATA"                  # LLM + machine evidence only (no validator, no handbook)
     NO_VALIDATOR = "NO_VALIDATOR"  # PROPOSED without the hypothesis annotation
     NO_HANDBOOK = "NO_HANDBOOK"    # PROPOSED without the retrieved handbook sections
+    # Same prompt template as PROPOSED, with neither the hypothesis annotation nor the handbook
+    # (the evidence-only variant DATA uses the simpler TOOL template, so it differs in the prompt):
+    NEITHER = "NEITHER"
 
 def run_pipeline(
     question: str,
@@ -138,8 +141,8 @@ def run_pipeline(
     # PROPOSED E-RAG
     # =====================================================
 
-    elif mode in (PipelineMode.PROPOSED, PipelineMode.DATA,
-                  PipelineMode.NO_VALIDATOR, PipelineMode.NO_HANDBOOK):
+    elif mode in (PipelineMode.PROPOSED, PipelineMode.DATA, PipelineMode.NO_VALIDATOR,
+                  PipelineMode.NO_HANDBOOK, PipelineMode.NEITHER):
 
         use_validator = mode in (PipelineMode.PROPOSED, PipelineMode.NO_HANDBOOK)
         use_handbook = mode in (PipelineMode.PROPOSED, PipelineMode.NO_VALIDATOR)

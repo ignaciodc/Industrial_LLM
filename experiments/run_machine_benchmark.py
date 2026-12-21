@@ -12,6 +12,7 @@ Results are appended per run to experiments/results/machine_results_<model>.csv
 import argparse
 import csv
 import json
+import os
 import time
 from pathlib import Path
 
@@ -20,7 +21,9 @@ from experiments.pipeline import PipelineMode, run_pipeline
 
 HERE = Path(__file__).resolve().parent
 DATASET = HERE / "datasets" / "machine_benchmark.json"
-RESULTS = HERE / "results"
+# ERAG_RESULTS_DIR sends the results of an alternative configuration (e.g. the chat-template arm)
+# to another folder, so that the main results are never mixed with it.
+RESULTS = Path(os.environ.get("ERAG_RESULTS_DIR", HERE / "results"))
 
 FIELDS = ["question_id", "category", "qtype", "mode", "model", "machine", "question",
           "answer", "outcome", "planning_time", "tool_time", "rag_time",
@@ -40,7 +43,7 @@ def main():
 
     samples = json.loads(args.dataset.read_text(encoding="utf-8"))[: args.limit]
 
-    if any(m not in ("LLM", "TOOL", "DATA", "NO_HANDBOOK") for m in args.modes):
+    if any(m not in ("LLM", "TOOL", "DATA", "NO_HANDBOOK", "NEITHER") for m in args.modes):
         from RAG.retriever import check_index_matches_chunks
         check_index_matches_chunks()  # abort instead of silently using a stale handbook index
 

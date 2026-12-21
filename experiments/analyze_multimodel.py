@@ -141,7 +141,12 @@ def main():
         d = in_scope(d) if label in views else d
         d = d[d["mode"] != "TOOL"]
         for a, b, what in [("PROPOSED", "DATA", "evidence-only vs full"), ("PROPOSED", "NO_VALIDATOR", "validator"),
-                           ("PROPOSED", "NO_HANDBOOK", "handbook")]:
+                           ("PROPOSED", "NO_HANDBOOK", "handbook"),
+                           # same-template contrasts (only when the NEITHER mode was run):
+                           ("NO_HANDBOOK", "NEITHER", "validator, same template (no handbook)"),
+                           ("NO_VALIDATOR", "NEITHER", "handbook, same template (no validator)")]:
+            if a not in set(d["mode"]) or b not in set(d["mode"]):
+                continue
             t = pair(d, a, b)
             if not t.empty:
                 t.insert(0, "component", what)
