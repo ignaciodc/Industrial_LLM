@@ -13,6 +13,13 @@
 # Safe to stop and restart.
 
 $ErrorActionPreference = "Stop"
+
+# Fail fast (instead of failing every run) if llama-cpp-python cannot be loaded, e.g. because the
+# CUDA DLL directory is not on PATH in this PowerShell window.
+python -c "import llama_cpp"
+if ($LASTEXITCODE -ne 0) {
+    throw "llama_cpp cannot be loaded: activate the .venv and put the CUDA bin folder on PATH in this window, then retry."
+}
 $models = [ordered]@{
     "hermes-3-8b"  = "models/Hermes-3-Llama-3.1-8B-Q4_K_M.gguf"
     "qwen2.5-7b"   = "models/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
