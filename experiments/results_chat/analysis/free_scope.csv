@@ -1,0 +1,57 @@
+model,mode,scope,n,correct_%,wrong_%,abstain_%
+gemma-2-9b,DATA,in scope,64,85.9,12.5,0.0
+gemma-2-9b,DATA,out of evidence,11,0.0,9.1,90.9
+gemma-2-9b,LLM,in scope,64,12.5,15.6,57.8
+gemma-2-9b,LLM,out of evidence,11,0.0,0.0,90.9
+gemma-2-9b,NEITHER,in scope,64,90.6,9.4,0.0
+gemma-2-9b,NEITHER,out of evidence,11,0.0,36.4,54.5
+gemma-2-9b,NO_HANDBOOK,in scope,64,92.2,7.8,0.0
+gemma-2-9b,NO_HANDBOOK,out of evidence,11,0.0,63.6,36.4
+gemma-2-9b,NO_VALIDATOR,in scope,64,93.8,6.2,0.0
+gemma-2-9b,NO_VALIDATOR,out of evidence,11,0.0,27.3,63.6
+gemma-2-9b,PROPOSED,in scope,64,93.8,6.2,0.0
+gemma-2-9b,PROPOSED,out of evidence,11,0.0,36.4,54.5
+gemma-2-9b,RAG,in scope,64,26.6,23.4,3.1
+gemma-2-9b,RAG,out of evidence,11,0.0,0.0,9.1
+hermes-3-8b,DATA,in scope,64,70.3,25.0,0.0
+hermes-3-8b,DATA,out of evidence,11,0.0,9.1,81.8
+hermes-3-8b,LLM,in scope,64,18.8,50.0,9.4
+hermes-3-8b,LLM,out of evidence,11,0.0,54.5,18.2
+hermes-3-8b,NEITHER,in scope,64,67.2,23.4,1.6
+hermes-3-8b,NEITHER,out of evidence,11,0.0,27.3,54.5
+hermes-3-8b,NO_HANDBOOK,in scope,64,62.5,25.0,4.7
+hermes-3-8b,NO_HANDBOOK,out of evidence,11,0.0,18.2,63.6
+hermes-3-8b,NO_VALIDATOR,in scope,64,64.1,23.4,4.7
+hermes-3-8b,NO_VALIDATOR,out of evidence,11,0.0,0.0,100.0
+hermes-3-8b,PROPOSED,in scope,64,64.1,21.9,6.2
+hermes-3-8b,PROPOSED,out of evidence,11,0.0,0.0,100.0
+hermes-3-8b,RAG,in scope,64,21.9,31.2,18.8
+hermes-3-8b,RAG,out of evidence,11,0.0,0.0,81.8
+mistral-7b,DATA,in scope,64,67.2,31.2,0.0
+mistral-7b,DATA,out of evidence,11,0.0,54.5,18.2
+mistral-7b,LLM,in scope,64,18.8,34.4,1.6
+mistral-7b,LLM,out of evidence,11,0.0,9.1,0.0
+mistral-7b,NEITHER,in scope,64,68.8,31.2,0.0
+mistral-7b,NEITHER,out of evidence,11,9.1,45.5,18.2
+mistral-7b,NO_HANDBOOK,in scope,64,76.6,18.8,0.0
+mistral-7b,NO_HANDBOOK,out of evidence,11,0.0,45.5,18.2
+mistral-7b,NO_VALIDATOR,in scope,64,75.0,25.0,0.0
+mistral-7b,NO_VALIDATOR,out of evidence,11,0.0,18.2,27.3
+mistral-7b,PROPOSED,in scope,64,75.0,20.3,0.0
+mistral-7b,PROPOSED,out of evidence,11,0.0,18.2,27.3
+mistral-7b,RAG,in scope,64,21.9,35.9,0.0
+mistral-7b,RAG,out of evidence,11,0.0,0.0,0.0
+qwen2.5-7b,DATA,in scope,64,87.5,12.5,0.0
+qwen2.5-7b,DATA,out of evidence,11,9.1,36.4,36.4
+qwen2.5-7b,LLM,in scope,64,31.2,18.8,17.2
+qwen2.5-7b,LLM,out of evidence,11,0.0,0.0,63.6
+qwen2.5-7b,NEITHER,in scope,64,89.1,9.4,0.0
+qwen2.5-7b,NEITHER,out of evidence,11,0.0,0.0,100.0
+qwen2.5-7b,NO_HANDBOOK,in scope,64,89.1,9.4,0.0
+qwen2.5-7b,NO_HANDBOOK,out of evidence,11,0.0,0.0,100.0
+qwen2.5-7b,NO_VALIDATOR,in scope,64,85.9,10.9,1.6
+qwen2.5-7b,NO_VALIDATOR,out of evidence,11,0.0,0.0,100.0
+qwen2.5-7b,PROPOSED,in scope,64,85.9,10.9,3.1
+qwen2.5-7b,PROPOSED,out of evidence,11,0.0,0.0,100.0
+qwen2.5-7b,RAG,in scope,64,40.6,28.1,0.0
+qwen2.5-7b,RAG,out of evidence,11,0.0,0.0,9.1

@@ -1,0 +1,73 @@
+set,component,model,contrast,n_pairs,only_PROPOSED,only_other,p_exact_mcnemar,only_first,only_second,bonferroni_threshold,significant_after_bonferroni
+dev,evidence-only vs full,gemma-2-9b,PROPOSED vs DATA,107,7.0,0.0,0.0156,,,0.004166666666666667,False
+dev,evidence-only vs full,hermes-3-8b,PROPOSED vs DATA,107,16.0,4.0,0.0118,,,0.004166666666666667,False
+dev,evidence-only vs full,mistral-7b,PROPOSED vs DATA,107,23.0,5.0,0.000912,,,0.004166666666666667,True
+dev,evidence-only vs full,qwen2.5-7b,PROPOSED vs DATA,107,3.0,6.0,0.508,,,0.004166666666666667,False
+dev,validator,gemma-2-9b,PROPOSED vs NO_VALIDATOR,107,6.0,0.0,0.0312,,,0.004166666666666667,False
+dev,validator,hermes-3-8b,PROPOSED vs NO_VALIDATOR,107,7.0,1.0,0.0703,,,0.004166666666666667,False
+dev,validator,mistral-7b,PROPOSED vs NO_VALIDATOR,107,28.0,1.0,1.12e-07,,,0.004166666666666667,True
+dev,validator,qwen2.5-7b,PROPOSED vs NO_VALIDATOR,107,4.0,2.0,0.688,,,0.004166666666666667,False
+dev,handbook,gemma-2-9b,PROPOSED vs NO_HANDBOOK,107,1.0,0.0,1.0,,,0.004166666666666667,False
+dev,handbook,hermes-3-8b,PROPOSED vs NO_HANDBOOK,107,3.0,2.0,1.0,,,0.004166666666666667,False
+dev,handbook,mistral-7b,PROPOSED vs NO_HANDBOOK,107,1.0,7.0,0.0703,,,0.004166666666666667,False
+dev,handbook,qwen2.5-7b,PROPOSED vs NO_HANDBOOK,107,0.0,3.0,0.25,,,0.004166666666666667,False
+dev,"validator, same template (no handbook)",gemma-2-9b,NO_HANDBOOK vs NEITHER,107,6.0,1.0,0.125,,,0.004166666666666667,False
+dev,"validator, same template (no handbook)",hermes-3-8b,NO_HANDBOOK vs NEITHER,107,5.0,0.0,0.0625,,,0.004166666666666667,False
+dev,"validator, same template (no handbook)",mistral-7b,NO_HANDBOOK vs NEITHER,107,31.0,1.0,1.54e-08,,,0.004166666666666667,True
+dev,"validator, same template (no handbook)",qwen2.5-7b,NO_HANDBOOK vs NEITHER,107,2.0,1.0,1.0,,,0.004166666666666667,False
+dev,"handbook, same template (no validator)",gemma-2-9b,NO_VALIDATOR vs NEITHER,107,2.0,2.0,1.0,,,0.004166666666666667,False
+dev,"handbook, same template (no validator)",hermes-3-8b,NO_VALIDATOR vs NEITHER,107,3.0,3.0,1.0,,,0.004166666666666667,False
+dev,"handbook, same template (no validator)",mistral-7b,NO_VALIDATOR vs NEITHER,107,1.0,4.0,0.375,,,0.004166666666666667,False
+dev,"handbook, same template (no validator)",qwen2.5-7b,NO_VALIDATOR vs NEITHER,107,0.0,4.0,0.125,,,0.004166666666666667,False
+free,evidence-only vs full,gemma-2-9b,PROPOSED vs DATA,64,6.0,1.0,0.125,,,0.004166666666666667,False
+free,evidence-only vs full,hermes-3-8b,PROPOSED vs DATA,64,10.0,14.0,0.541,,,0.004166666666666667,False
+free,evidence-only vs full,mistral-7b,PROPOSED vs DATA,64,6.0,1.0,0.125,,,0.004166666666666667,False
+free,evidence-only vs full,qwen2.5-7b,PROPOSED vs DATA,64,2.0,3.0,1.0,,,0.004166666666666667,False
+free,validator,gemma-2-9b,PROPOSED vs NO_VALIDATOR,64,1.0,1.0,1.0,,,0.004166666666666667,False
+free,validator,hermes-3-8b,PROPOSED vs NO_VALIDATOR,64,3.0,3.0,1.0,,,0.004166666666666667,False
+free,validator,mistral-7b,PROPOSED vs NO_VALIDATOR,64,2.0,2.0,1.0,,,0.004166666666666667,False
+free,validator,qwen2.5-7b,PROPOSED vs NO_VALIDATOR,64,2.0,2.0,1.0,,,0.004166666666666667,False
+free,handbook,gemma-2-9b,PROPOSED vs NO_HANDBOOK,64,2.0,1.0,1.0,,,0.004166666666666667,False
+free,handbook,hermes-3-8b,PROPOSED vs NO_HANDBOOK,64,3.0,2.0,1.0,,,0.004166666666666667,False
+free,handbook,mistral-7b,PROPOSED vs NO_HANDBOOK,64,3.0,4.0,1.0,,,0.004166666666666667,False
+free,handbook,qwen2.5-7b,PROPOSED vs NO_HANDBOOK,64,1.0,3.0,0.625,,,0.004166666666666667,False
+free,"validator, same template (no handbook)",gemma-2-9b,NO_HANDBOOK vs NEITHER,64,2.0,1.0,1.0,,,0.004166666666666667,False
+free,"validator, same template (no handbook)",hermes-3-8b,NO_HANDBOOK vs NEITHER,64,2.0,5.0,0.453,,,0.004166666666666667,False
+free,"validator, same template (no handbook)",mistral-7b,NO_HANDBOOK vs NEITHER,64,7.0,2.0,0.18,,,0.004166666666666667,False
+free,"validator, same template (no handbook)",qwen2.5-7b,NO_HANDBOOK vs NEITHER,64,0.0,0.0,1.0,,,0.004166666666666667,False
+free,"handbook, same template (no validator)",gemma-2-9b,NO_VALIDATOR vs NEITHER,64,2.0,0.0,0.5,,,0.004166666666666667,False
+free,"handbook, same template (no validator)",hermes-3-8b,NO_VALIDATOR vs NEITHER,64,2.0,4.0,0.688,,,0.004166666666666667,False
+free,"handbook, same template (no validator)",mistral-7b,NO_VALIDATOR vs NEITHER,64,4.0,0.0,0.125,,,0.004166666666666667,False
+free,"handbook, same template (no validator)",qwen2.5-7b,NO_VALIDATOR vs NEITHER,64,0.0,2.0,0.5,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",evidence-only vs full,gemma-2-9b,PROPOSED vs DATA,171,13.0,1.0,0.00183,,,0.004166666666666667,True
+"dev+free (pooled, in scope)",evidence-only vs full,hermes-3-8b,PROPOSED vs DATA,171,26.0,18.0,0.291,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",evidence-only vs full,mistral-7b,PROPOSED vs DATA,171,29.0,6.0,0.000117,,,0.004166666666666667,True
+"dev+free (pooled, in scope)",evidence-only vs full,qwen2.5-7b,PROPOSED vs DATA,171,5.0,9.0,0.424,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",validator,gemma-2-9b,PROPOSED vs NO_VALIDATOR,171,7.0,1.0,0.0703,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",validator,hermes-3-8b,PROPOSED vs NO_VALIDATOR,171,10.0,4.0,0.18,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",validator,mistral-7b,PROPOSED vs NO_VALIDATOR,171,30.0,3.0,1.4e-06,,,0.004166666666666667,True
+"dev+free (pooled, in scope)",validator,qwen2.5-7b,PROPOSED vs NO_VALIDATOR,171,6.0,4.0,0.754,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",handbook,gemma-2-9b,PROPOSED vs NO_HANDBOOK,171,3.0,1.0,0.625,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",handbook,hermes-3-8b,PROPOSED vs NO_HANDBOOK,171,6.0,4.0,0.754,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",handbook,mistral-7b,PROPOSED vs NO_HANDBOOK,171,4.0,11.0,0.118,,,0.004166666666666667,False
+"dev+free (pooled, in scope)",handbook,qwen2.5-7b,PROPOSED vs NO_HANDBOOK,171,1.0,6.0,0.125,,,0.004166666666666667,False
+"dev+free (pooled, in scope)","validator, same template (no handbook)",gemma-2-9b,NO_HANDBOOK vs NEITHER,171,8.0,2.0,0.109,,,0.004166666666666667,False
+"dev+free (pooled, in scope)","validator, same template (no handbook)",hermes-3-8b,NO_HANDBOOK vs NEITHER,171,7.0,5.0,0.774,,,0.004166666666666667,False
+"dev+free (pooled, in scope)","validator, same template (no handbook)",mistral-7b,NO_HANDBOOK vs NEITHER,171,38.0,3.0,1.05e-08,,,0.004166666666666667,True
+"dev+free (pooled, in scope)","validator, same template (no handbook)",qwen2.5-7b,NO_HANDBOOK vs NEITHER,171,2.0,1.0,1.0,,,0.004166666666666667,False
+"dev+free (pooled, in scope)","handbook, same template (no validator)",gemma-2-9b,NO_VALIDATOR vs NEITHER,171,4.0,2.0,0.688,,,0.004166666666666667,False
+"dev+free (pooled, in scope)","handbook, same template (no validator)",hermes-3-8b,NO_VALIDATOR vs NEITHER,171,5.0,7.0,0.774,,,0.004166666666666667,False
+"dev+free (pooled, in scope)","handbook, same template (no validator)",mistral-7b,NO_VALIDATOR vs NEITHER,171,5.0,4.0,1.0,,,0.004166666666666667,False
+"dev+free (pooled, in scope)","handbook, same template (no validator)",qwen2.5-7b,NO_VALIDATOR vs NEITHER,171,0.0,6.0,0.0312,,,0.004166666666666667,False
+manual,handbook,gemma-2-9b,PROPOSED vs NO_HANDBOOK,30,,,0.000275,16.0,1.0,0.004166666666666667,True
+manual,handbook,hermes-3-8b,PROPOSED vs NO_HANDBOOK,30,,,0.00781,8.0,0.0,0.004166666666666667,False
+manual,handbook,mistral-7b,PROPOSED vs NO_HANDBOOK,30,,,0.000244,13.0,0.0,0.004166666666666667,True
+manual,handbook,qwen2.5-7b,PROPOSED vs NO_HANDBOOK,30,,,7.63e-06,18.0,0.0,0.004166666666666667,True
+manual,RAG vs LLM-only,gemma-2-9b,RAG vs LLM,30,,,0.0386,10.0,2.0,0.004166666666666667,False
+manual,RAG vs LLM-only,hermes-3-8b,RAG vs LLM,30,,,0.0386,10.0,2.0,0.004166666666666667,False
+manual,RAG vs LLM-only,mistral-7b,RAG vs LLM,30,,,0.00635,11.0,1.0,0.004166666666666667,False
+manual,RAG vs LLM-only,qwen2.5-7b,RAG vs LLM,30,,,0.581,8.0,5.0,0.004166666666666667,False
+manual,PROPOSED vs RAG,gemma-2-9b,PROPOSED vs RAG,30,,,0.0117,10.0,1.0,0.004166666666666667,False
+manual,PROPOSED vs RAG,hermes-3-8b,PROPOSED vs RAG,30,,,1.0,5.0,4.0,0.004166666666666667,False
+manual,PROPOSED vs RAG,mistral-7b,PROPOSED vs RAG,30,,,0.0574,11.0,3.0,0.004166666666666667,False
+manual,PROPOSED vs RAG,qwen2.5-7b,PROPOSED vs RAG,30,,,0.000519,15.0,1.0,0.004166666666666667,True

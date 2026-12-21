@@ -1,0 +1,7 @@
+set,category,n_yes_no,expected_yes,always_No_%,always_Yes_%
+dev,false_premise,7,0,100.0,0.0
+dev,hypothesis,48,11,77.1,22.9
+dev,ALL,55,11,80.0,20.0
+free,hypothesis,25,10,60.0,40.0
+free,premise,5,1,80.0,20.0
+free,ALL,30,11,63.3,36.7
