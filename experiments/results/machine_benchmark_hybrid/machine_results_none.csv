@@ -1,0 +1,511 @@
+question_id,category,qtype,mode,model,machine,question,answer,outcome,planning_time,tool_time,rag_time,generation_time,total_time,outcome_data,outcome_manual
+HQ_001,hybrid,cycle_mean,TOOL,none,M1,"What is the mean cycle time for M1, and which handbook analysis should be used to identify the station limiting output across a line? Give the value first, then answer the second part in one short sentence.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,9.700004011392593e-05,0.022251800051890314,0.0,0.0,0.022396699991077185,correct,wrong
+HQ_002,hybrid,trend,TOOL,none,M2,"Is M2 showing an increasing cycle-time trend, and what does the handbook say an SPC monitoring alert is intended to indicate? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",wrong,4.45000478066504e-05,0.002985200029797852,0.0,0.0,0.0030597999575547874,correct,wrong
+HQ_003,hybrid,diagnosis,TOOL,none,M10,"Which variables are outside their nominal ranges on M10, and what does the handbook say a machine-learning importance ranking establishes? List the variables first (or say none), then answer the second part in one short sentence.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.449998959898949e-05,0.0017614999669604003,0.0,0.0,0.0018394000362604856,correct,wrong
+HQ_004,hybrid,temperature_mean,TOOL,none,M9,"What is the mean temperature of M9, and which analysis does the handbook recommend for examining time lost during product or model changes? Give the value first, then answer the second part in one short sentence.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.650004509836435e-05,0.0015449000056833029,0.0,0.0,0.0016100999782793224,correct,wrong
+HQ_005,hybrid,nominal,TOOL,none,M10,"Is M10 operating normally, and according to the handbook how should FTQ be distinguished from LTQ? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.7999998312443495e-05,0.0018613000283949077,0.0,0.0,0.001953300030436367,correct,wrong
+HQ_006,hybrid,anomaly,TOOL,none,M1,"Is M1 flagged with an anomaly, and what does the handbook identify as the appropriate purpose of a control-chart monitoring approach? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,2.2899999748915434e-05,0.003028700011782348,0.0,0.0,0.0031071000266820192,correct,wrong
+HQ_007,hybrid,vibration_mean,TOOL,none,M12,"Could you give me the average vibration value for M12? Also, which handbook analysis would help explain why this station is taking too long? Give the value first, then answer the second part in one short sentence.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.4699973184615374e-05,0.00162830000044778,0.0,0.0,0.0016944000381045043,correct,wrong
+HQ_008,hybrid,any_range,TOOL,none,M12,"Does M12 have any variable outside its nominal range, and what does the handbook caution about interpreting an SPC alert as a root cause? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,1.9599974621087313e-05,0.0018141000182367861,0.0,0.0,0.0018686999683268368,correct,wrong
+HQ_009,hybrid,diagnosis,TOOL,none,M1,"Which variables are outside range for M1, and what does the handbook say should be checked when results appear inconsistent after changing filters? List the variables first (or say none), then answer the second part in one short sentence.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.239997360855341e-05,0.002808900026138872,0.0,0.0,0.002882500004488975,correct,wrong
+HQ_010,hybrid,torque_mean,TOOL,none,M2,"What is the mean torque recorded for M2, and according to the handbook what is the purpose of screening variables with Auto Random Forest? Give the value first, then answer the second part in one short sentence.","Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",wrong,3.739999374374747e-05,0.002831700025126338,0.0,0.0,0.0028961000498384237,correct,wrong
+HQ_011,hybrid,anomaly,TOOL,none,M3,"Is M3 showing an anomaly, and what distinction does the handbook make between part changeover and cycle time? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",wrong,5.500001134350896e-05,0.0025514999870210886,0.0,0.0,0.002632400020956993,correct,wrong
+HQ_012,hybrid,nominal,TOOL,none,M9,"Is M9 operating normally, and what does the handbook say the quality analysis is intended to assess? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.389996709302068e-05,0.0014919000095687807,0.0,0.0,0.0015516999992541969,correct,wrong
+HQ_013,hybrid,cycle_mean,TOOL,none,M10,"For M10, what is the mean cycle time? In the handbook, what should be compared to understand technical capability versus actual production flow? Give the value first, then answer the second part in one short sentence.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,2.2799998987466097e-05,0.0019990000291727483,0.0,0.0,0.0020499000092968345,correct,wrong
+HQ_014,hybrid,trend,TOOL,none,M13,"Is M13's cycle time increasing, and which handbook method is intended to compare stations and locate the line bottleneck? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.169996827840805e-05,0.0014432999887503684,0.0,0.0,0.0015103999758139253,correct,wrong
+HQ_015,hybrid,diagnosis,TOOL,none,M12,"Which variables are outside the nominal range on M12, and what does the handbook warn about combining data from parallel stations without proper grouping? List the variables first (or say none), then answer the second part in one short sentence.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.1000021155923605e-05,0.0023233999963849783,0.0,0.0,0.00241650000680238,correct,wrong
+HQ_016,hybrid,temperature_mean,TOOL,none,M13,"What is the mean temperature on M13, and what does the handbook say a changeover analysis measures? Give the value first, then answer the second part in one short sentence.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.779999678954482e-05,0.0018546999781392515,0.0,0.0,0.0019181999959982932,correct,wrong
+HQ_017,hybrid,nominal,TOOL,none,M1,"Is M1 operating normally, and what does the handbook identify as the difference between P10 and P50 when reading cycle-time results? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.980001201853156e-05,0.00258390000090003,0.0,0.0,0.0026535000069998205,correct,wrong
+HQ_018,hybrid,any_range,TOOL,none,M9,"Is M9 flagged with a variable out of range, and what does the handbook say advanced analytics can be used to investigate? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,2.8800044674426317e-05,0.001686000032350421,0.0,0.0,0.001749300048686564,correct,wrong
+HQ_019,hybrid,vibration_mean,TOOL,none,M3,"When reviewing M3, what is its mean vibration? Based on the handbook, which analysis would you choose to examine the drivers associated with a quality outcome? Give the value first, then answer the second part in one short sentence.","Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",wrong,2.4500011932104826e-05,0.0028355999966152012,0.0,0.0,0.002888500050175935,correct,wrong
+HQ_020,hybrid,anomaly,TOOL,none,M9,"Has M9 experienced an anomaly, and what does the handbook say a high-importance machine-learning variable can and cannot tell us? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.3700041715055704e-05,0.0015358999953605235,0.0,0.0,0.001607599959243089,correct,wrong
+HQ_021,hybrid,diagnosis,TOOL,none,M10,"List the variables outside their nominal ranges for M10. What handbook step should be taken if cycle-time values from parallel machines look implausibly low? List the variables first (or say none), then answer the second part in one short sentence.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.659998765215278e-05,0.0019548999844118953,0.0,0.0,0.0020185000030323863,correct,wrong
+HQ_022,hybrid,torque_mean,TOOL,none,M11,"What is the mean torque for M11, and which handbook analysis should be used to understand quality performance at this station? Give the value first, then answer the second part in one short sentence.","Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,2.500001573935151e-05,0.0017591000068932772,0.0,0.0,0.0018109000520780683,correct,wrong
+HQ_023,hybrid,trend,TOOL,none,M12,"Is M12's cycle time increasing, and what does the handbook recommend as the next analytical step after a CTT review? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.0300015825778246e-05,0.001553200010675937,0.0,0.0,0.0016199999954551458,correct,wrong
+HQ_024,hybrid,nominal,TOOL,none,M13,"Does M13 show normal operation, and what does the handbook say the base analytics tools can reveal about process data? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.15000070258975e-05,0.0020170999923720956,0.0,0.0,0.002078099991194904,correct,wrong
+HQ_025,hybrid,cycle_mean,TOOL,none,M1,"Report the mean cycle time for M1. Which handbook approach is appropriate when the objective is to compare OEE-related performance across stations and find the constraint? Give the value first, then answer the second part in one short sentence.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,2.4099950678646564e-05,0.002798000001348555,0.0,0.0,0.0028519000043161213,correct,wrong
+HQ_026,hybrid,temperature_range,TOOL,none,M9,"Is M9's temperature outside its nominal range, and what does the handbook say monitoring is intended to detect over time? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.480005009099841e-05,0.0015088999643921852,0.0,0.0,0.001578899973537773,correct,wrong
+HQ_027,hybrid,diagnosis,TOOL,none,M9,"Which variables are outside range on M9, and what does the handbook say machine-learning methods such as random forest are used to identify? List the variables first (or say none), then answer the second part in one short sentence.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.2100011594593525e-05,0.0017952999914996326,0.0,0.0,0.0018556999857537448,correct,wrong
+HQ_028,hybrid,temperature_mean,TOOL,none,M9,"What is the mean temperature of M9, and according to the handbook what is the role of the CTT analysis? Give the value first, then answer the second part in one short sentence.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.819995956495404e-05,0.0015239000204019248,0.0,0.0,0.001597599999513477,correct,wrong
+HQ_029,hybrid,nominal,TOOL,none,M10,"Is M10 operating normally, and what does the handbook say the changeover output should be understood as measuring? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M10
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 3.12
+Mean torque: 50.00
+Last-sample anomalies: 0
+Parameters outside nominal range: vibration
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,2.3600005079060793e-05,0.001665600051637739,0.0,0.0,0.0017158999689854681,correct,wrong
+HQ_030,hybrid,trend,TOOL,none,M11,"Does M11 have an increasing cycle-time trend, and what does the handbook identify as the purpose of quality analysis? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M11
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.01 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 70.00 °C
+Mean vibration: 2.01
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,2.440001117065549e-05,0.0015885999891906977,0.0,0.0,0.0016525999526493251,correct,wrong
+HQ_031,hybrid,torque_mean,TOOL,none,M12,"What's the average torque value for M12? And which handbook analysis would you use to see whether a station is slowing the production flow? Give the value first, then answer the second part in one short sentence.","Machine Report: M12
+----------------------------------
+Mean cycle time: 5.42 s
+Cycle time P50: 5.41 s
+Cycle time std: 0.05 s
+Cycle trend: stable (0.02 s over the window)
+Mean temperature: 76.94 °C
+Mean vibration: 3.21
+Mean torque: 39.94
+Last-sample anomalies: 0
+Parameters outside nominal range: cycle_time, temperature, vibration, torque
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.430002834647894e-05,0.001756699988618493,0.0,0.0,0.001817300042603165,correct,wrong
+HQ_032,hybrid,anomaly,TOOL,none,M13,"Is M13 showing an anomaly, and what does the handbook say the FTQ and LTQ measures each represent? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M13
+----------------------------------
+Mean cycle time: 5.12 s
+Cycle time P50: 5.12 s
+Cycle time std: 0.34 s
+Cycle trend: increasing (1.05 s over the window)
+Mean temperature: 69.99 °C
+Mean vibration: 2.00
+Mean torque: 49.99
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,4.140002420172095e-05,0.0015157000161707401,0.0,0.0,0.001582199998665601,correct,wrong
+HQ_033,hybrid,diagnosis,TOOL,none,M1,"Which variables are out of range on M1, and what should be considered when two analyses use different filters or time windows? List the variables first (or say none), then answer the second part in one short sentence.","Machine Report: M1
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.02 s over the window)
+Mean temperature: 69.87 °C
+Mean vibration: 1.99
+Mean torque: 50.28
+Last-sample anomalies: 1
+Parameters outside nominal range: none
+Anomaly details: [{'parameter': 'vibration', 'z_score': -2.185721769107292}]
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,3.879994619637728e-05,0.0026639000279828906,0.0,0.0,0.0027336999773979187,correct,wrong
+HQ_034,hybrid,vibration_mean,TOOL,none,M2,"Give the mean vibration for M2. According to the handbook, what is the main use of the OEE components analysis when looking at a production line? Give the value first, then answer the second part in one short sentence.","Machine Report: M2
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.10 s
+Cycle trend: stable (0.01 s over the window)
+Mean temperature: 70.07 °C
+Mean vibration: 2.02
+Mean torque: 50.08
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",wrong,3.850000211969018e-05,0.0026614999515004456,0.0,0.0,0.0027247999678365886,correct,wrong
+HQ_035,hybrid,nominal,TOOL,none,M3,"Is M3 operating normally, and what does the handbook say about treating a control-chart alert as proof of the reason for a process change? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M3
+----------------------------------
+Mean cycle time: 5.00 s
+Cycle time P50: 5.00 s
+Cycle time std: 0.10 s
+Cycle trend: stable (-0.00 s over the window)
+Mean temperature: 69.94 °C
+Mean vibration: 2.01
+Mean torque: 49.67
+Last-sample anomalies: 0
+Parameters outside nominal range: none
+Status: machine operating normally.
+----------------------------------
+",wrong,3.1100003980100155e-05,0.0027776999631896615,0.0,0.0,0.0028372000087983906,correct,wrong
+HQ_036,hybrid,any_range,TOOL,none,M9,"Does M9 have any variable outside its nominal range, and what does the handbook say the Auto Random Forest ranking is useful for? Answer Yes or No first, then answer the second part in one short sentence.","Machine Report: M9
+----------------------------------
+Mean cycle time: 5.01 s
+Cycle time P50: 5.01 s
+Cycle time std: 0.02 s
+Cycle trend: stable (0.00 s over the window)
+Mean temperature: 76.95 °C
+Mean vibration: 2.01
+Mean torque: 49.98
+Last-sample anomalies: 0
+Parameters outside nominal range: temperature
+Status: check machine for abnormal behavior.
+----------------------------------
+",wrong,1.7599959392100573e-05,0.001628600002732128,0.0,0.0,0.0016736999968998134,correct,wrong
