@@ -132,3 +132,19 @@ def test_ablation_prompts_share_template_when_expected(monkeypatch):
 
     pl.run_pipeline(q, pl.PipelineMode.DATA)
     assert "You are an industrial monitoring assistant" in prompts["last"] and "Hypothesis validation" not in prompts["last"]
+
+
+def test_hybrid_scoring_and_rubric_reduction():
+    from experiments.build_hybrid_benchmark import reduce_groups
+    from experiments.machine_eval import score_parts
+    q = "What is the mean cycle time of M1, and which handbook analysis finds the line bottleneck?"
+    assert reduce_groups(q, [["bottleneck", "line constraint"], ["cycle time", "ctt"]]) == [["line constraint"], ["ctt"]]
+    assert reduce_groups(q, [["bottleneck"], ["ctt"]]) == [["ctt"]]
+    s = {"qtype": "cycle_mean", "expected": {
+        "type": "hybrid", "data": {"type": "number", "value": 5.0, "tolerance": 0.011},
+        "groups": [["oee components"], ["slowest station", "constraint"]]}}
+    ok = "The mean cycle time is 5.0 s; use the OEE components analysis to find the slowest station."
+    assert score_parts(s, ok) == ("correct", "correct")
+    assert score(s, ok) == "correct"
+    assert score(s, "The mean cycle time is 4.1 s; use the OEE components analysis, the slowest station.") == "wrong"
+    assert score(s, "The mean cycle time is 5.0 s.") == "wrong"

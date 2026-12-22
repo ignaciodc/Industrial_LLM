@@ -16,7 +16,7 @@ import os
 import time
 from pathlib import Path
 
-from experiments.machine_eval import score
+from experiments.machine_eval import score, score_parts
 from experiments.pipeline import PipelineMode, run_pipeline
 
 HERE = Path(__file__).resolve().parent
@@ -67,9 +67,11 @@ def main():
         if done:
             print(f"Resuming: {len(done)} runs already in {out}")
 
+    hybrid = bool(samples) and samples[0]["expected"]["type"] == "hybrid"
+    fields = FIELDS + (["outcome_data", "outcome_manual"] if hybrid else [])
     new = not out.exists()
     with open(out, "a", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=FIELDS)
+        w = csv.DictWriter(fh, fieldnames=fields)
         if new:
             w.writeheader()
         for i, s in enumerate(samples, 1):
@@ -85,6 +87,8 @@ def main():
                     "planning_time": r["planning_time"], "tool_time": r["tool_time"],
                     "rag_time": r["rag_time"], "generation_time": r["generation_time"],
                     "total_time": r["total_time"],
+                    **(dict(zip(("outcome_data", "outcome_manual"), score_parts(s, r["answer"])))
+                       if hybrid else {}),
                 })
                 fh.flush()
             print(f"[{i}/{len(samples)}] {s['id']} done", flush=True)

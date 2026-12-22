@@ -21,6 +21,8 @@ The benchmark (`experiments/`) compares four execution modes (`LLM`, `RAG`, `TOO
 
 Two further analyses are run by `scripts/run_ablation_and_chat.ps1`: the `NEITHER` mode on the main configuration, and a chat-template arm in which the same prompts are wrapped in each model's own chat template (`ERAG_CHAT_TEMPLATE=1`) with up to 128 generated tokens (`ERAG_MAX_TOKENS`); its results are written to `experiments/results_chat/` (`ERAG_RESULTS_DIR`).
 
+A hybrid question set (`experiments/datasets/machine_benchmark_hybrid.json`, 36 questions written by the co-authors, each combining one quantity of a machine with one rule of the handbook) is built by `experiments/build_hybrid_benchmark.py` and run by `scripts/run_hybrid.ps1` in both configurations. The data part, the handbook part and the joint outcome are scored separately (`experiments/machine_eval.score_parts`). The machine identifier of seven questions was replaced to balance the data answers, before any model was run (documented in the builder; original text and machine kept in the JSON).
+
 ## Status and limitations (please read)
 
 * Research prototype, not a production system.

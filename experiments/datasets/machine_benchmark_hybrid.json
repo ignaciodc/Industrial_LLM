@@ -1,0 +1,1829 @@
+[
+  {
+    "id": "HQ_001",
+    "category": "hybrid",
+    "qtype": "cycle_mean",
+    "machine": "M1",
+    "question": "What is the mean cycle time for M1, and which handbook analysis should be used to identify the station limiting output across a line? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 5.0,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "bottleneck",
+          "line constraint",
+          "slowest station"
+        ],
+        [
+          "oee components",
+          "compare stations"
+        ]
+      ]
+    },
+    "author": "Author 1",
+    "source_question": "What is the mean cycle time for M1, and which handbook analysis should be used to identify the station limiting output across a line?",
+    "source_machine": "M1",
+    "source_rid": "RID:ROUTE.BOTTLENECK_LINE",
+    "author_expected": "Compare stations using the OEE components analysis to identify the slowest station and the constraint limiting line output.",
+    "author_key_terms": [
+      [
+        "bottleneck",
+        "line constraint",
+        "slowest station"
+      ],
+      [
+        "oee components",
+        "compare stations"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_002",
+    "category": "hybrid",
+    "qtype": "trend",
+    "machine": "M2",
+    "question": "Is M2 showing an increasing cycle-time trend, and what does the handbook say an SPC monitoring alert is intended to indicate? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "early warning",
+          "process change",
+          "changed process"
+        ],
+        [
+          "investigate"
+        ]
+      ]
+    },
+    "author": "Author 1",
+    "source_question": "Is M2 showing an increasing cycle-time trend, and what does the handbook say an SPC monitoring alert is intended to indicate?",
+    "source_machine": "M2",
+    "source_rid": "RID:GLOBAL.MONITORING",
+    "author_expected": "An alert is an early warning that the process may have changed; it signals a condition to investigate, not a confirmed cause.",
+    "author_key_terms": [
+      [
+        "early warning",
+        "process change",
+        "changed process"
+      ],
+      [
+        "investigate",
+        "monitoring",
+        "alert"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_003",
+    "category": "hybrid",
+    "qtype": "diagnosis",
+    "machine": "M10",
+    "question": "Which variables are outside their nominal ranges on M10, and what does the handbook say a machine-learning importance ranking establishes? List the variables first (or say none), then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "set",
+        "value": [
+          "vibration"
+        ]
+      },
+      "groups": [
+        [
+          "variable importance"
+        ],
+        [
+          "association",
+          "prediction",
+          "not causation",
+          "not cause"
+        ]
+      ]
+    },
+    "author": "Author 1",
+    "source_question": "Which variables are outside their nominal ranges on M3, and what does the handbook say a machine-learning importance ranking establishes?",
+    "source_machine": "M3",
+    "source_rid": "RID:GLOBAL.ML",
+    "author_expected": "A variable-importance ranking identifies predictive relationships or influential candidates; it does not, by itself, establish causation.",
+    "author_key_terms": [
+      [
+        "variable importance",
+        "importance ranking",
+        "ranking"
+      ],
+      [
+        "association",
+        "prediction",
+        "not causation",
+        "not cause"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_004",
+    "category": "hybrid",
+    "qtype": "temperature_mean",
+    "machine": "M9",
+    "question": "What is the mean temperature of M9, and which analysis does the handbook recommend for examining time lost during product or model changes? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 76.95,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "changeover analysis",
+          "setup time"
+        ],
+        [
+          "product change",
+          "availability"
+        ]
+      ]
+    },
+    "author": "Author 1",
+    "source_question": "What is the mean temperature of M9, and which analysis does the handbook recommend for examining time lost during product or model changes?",
+    "source_machine": "M9",
+    "source_rid": "RID:ROUTE.CHANGEOVER",
+    "author_expected": "Use changeover analysis to examine setup or product-change time and quantify the structural availability losses associated with changeovers.",
+    "author_key_terms": [
+      [
+        "changeover analysis",
+        "setup time"
+      ],
+      [
+        "product change",
+        "model change",
+        "availability"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_005",
+    "category": "hybrid",
+    "qtype": "nominal",
+    "machine": "M10",
+    "question": "Is M10 operating normally, and according to the handbook how should FTQ be distinguished from LTQ? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "first time quality"
+        ],
+        [
+          "last time quality"
+        ]
+      ]
+    },
+    "author": "Author 1",
+    "source_question": "Is M10 operating normally, and according to the handbook how should FTQ be distinguished from LTQ?",
+    "source_machine": "M10",
+    "source_rid": "RID:MIS.FTQ_LTQ",
+    "author_expected": "FTQ refers to first-time quality, while LTQ refers to last-time quality; they describe different quality perspectives and should not be treated as interchangeable.",
+    "author_key_terms": [
+      [
+        "first time quality",
+        "ftq"
+      ],
+      [
+        "last time quality",
+        "ltq"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_006",
+    "category": "hybrid",
+    "qtype": "anomaly",
+    "machine": "M1",
+    "question": "Is M1 flagged with an anomaly, and what does the handbook identify as the appropriate purpose of a control-chart monitoring approach? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": true
+      },
+      "groups": [
+        [
+          "spc",
+          "statistical process control"
+        ],
+        [
+          "detect changes",
+          "early warning"
+        ]
+      ]
+    },
+    "author": "Author 1",
+    "source_question": "Is M11 flagged with an anomaly, and what does the handbook identify as the appropriate purpose of a control-chart monitoring approach?",
+    "source_machine": "M11",
+    "source_rid": "RID:ROUTE.MONITORING",
+    "author_expected": "Use SPC monitoring to follow process behavior, detect changes and provide early warnings when the process may no longer be stable.",
+    "author_key_terms": [
+      [
+        "spc",
+        "statistical process control"
+      ],
+      [
+        "monitor",
+        "detect changes",
+        "early warning"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_007",
+    "category": "hybrid",
+    "qtype": "vibration_mean",
+    "machine": "M12",
+    "question": "Could you give me the average vibration value for M12? Also, which handbook analysis would help explain why this station is taking too long? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 3.21,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "cycle time",
+          "ctt"
+        ],
+        [
+          "station performance",
+          "time lost",
+          "slow station"
+        ]
+      ]
+    },
+    "author": "Author 2",
+    "source_question": "Could you give me the average vibration value for M12? Also, which handbook analysis would help explain why this station is taking too long?",
+    "source_machine": "M12",
+    "source_rid": "RID:ROUTE.CTT_SINGLE_STATION",
+    "author_expected": "Use the single-station cycle-time analysis to examine station performance, cycle time and time losses at the selected station.",
+    "author_key_terms": [
+      [
+        "cycle time",
+        "ctt"
+      ],
+      [
+        "station performance",
+        "time lost",
+        "slow station"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_008",
+    "category": "hybrid",
+    "qtype": "any_range",
+    "machine": "M12",
+    "question": "Does M12 have any variable outside its nominal range, and what does the handbook caution about interpreting an SPC alert as a root cause? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": true
+      },
+      "groups": [
+        [
+          "control chart alert"
+        ],
+        [
+          "not a root cause",
+          "does not identify the cause",
+          "investigation",
+          "detection tool",
+          "not a diagnosis"
+        ]
+      ]
+    },
+    "author": "Author 2",
+    "source_question": "Does M13 have any variable outside its nominal range, and what does the handbook caution about interpreting an SPC alert as a root cause?",
+    "source_machine": "M13",
+    "source_rid": "RID:MIS.SPC_ROOT_CAUSE",
+    "author_expected": "An SPC alert indicates a possible process change or unusual behavior; it does not identify the root cause. Further investigation is needed.",
+    "author_key_terms": [
+      [
+        "spc alert",
+        "control chart alert"
+      ],
+      [
+        "not a root cause",
+        "does not identify the cause",
+        "investigation"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_009",
+    "category": "hybrid",
+    "qtype": "diagnosis",
+    "machine": "M1",
+    "question": "Which variables are outside range for M1, and what does the handbook say should be checked when results appear inconsistent after changing filters? List the variables first (or say none), then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "set",
+        "value": []
+      },
+      "groups": [
+        [
+          "filter settings"
+        ],
+        [
+          "time window",
+          "same period",
+          "comparable"
+        ]
+      ]
+    },
+    "author": "Author 2",
+    "source_question": "Which variables are outside range for M1, and what does the handbook say should be checked when results appear inconsistent after changing filters?",
+    "source_machine": "M1",
+    "source_rid": "RID:GLOBAL.FILTERS",
+    "author_expected": "Check that the analyses use comparable filters and the same time window; changes in either can produce different results without indicating a process change.",
+    "author_key_terms": [
+      [
+        "filters",
+        "filter settings"
+      ],
+      [
+        "time window",
+        "same period",
+        "comparable"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_010",
+    "category": "hybrid",
+    "qtype": "torque_mean",
+    "machine": "M2",
+    "question": "What is the mean torque recorded for M2, and according to the handbook what is the purpose of screening variables with Auto Random Forest? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 50.08,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "autorf"
+        ],
+        [
+          "screen variables",
+          "variable ranking",
+          "candidate drivers"
+        ]
+      ]
+    },
+    "author": "Author 2",
+    "source_question": "What is the mean torque recorded for M2, and according to the handbook what is the purpose of screening variables with Auto Random Forest?",
+    "source_machine": "M2",
+    "source_rid": "RID:TOOL.AUTORF.OVERVIEW",
+    "author_expected": "Auto Random Forest is used to screen and rank candidate variables that may influence an outcome, helping identify variables worth examining further.",
+    "author_key_terms": [
+      [
+        "auto random forest",
+        "autorf"
+      ],
+      [
+        "screen variables",
+        "variable ranking",
+        "candidate drivers"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_011",
+    "category": "hybrid",
+    "qtype": "anomaly",
+    "machine": "M3",
+    "question": "Is M3 showing an anomaly, and what distinction does the handbook make between part changeover and cycle time? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "setup time"
+        ],
+        [
+          "different losses"
+        ]
+      ]
+    },
+    "author": "Author 2",
+    "source_question": "Is M3 showing an anomaly, and what distinction does the handbook make between part changeover and cycle time?",
+    "source_machine": "M3",
+    "source_rid": "RID:MIS.CHANGEOVER_VS_CTT",
+    "author_expected": "Changeover time relates to setup or product changes, whereas cycle time describes the time behavior of production at a station; they represent different losses.",
+    "author_key_terms": [
+      [
+        "changeover",
+        "setup time"
+      ],
+      [
+        "cycle time",
+        "different losses"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_012",
+    "category": "hybrid",
+    "qtype": "nominal",
+    "machine": "M9",
+    "question": "Is M9 operating normally, and what does the handbook say the quality analysis is intended to assess? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "ftq",
+          "ltq",
+          "rework",
+          "scrap",
+          "failures"
+        ]
+      ]
+    },
+    "author": "Author 2",
+    "source_question": "Is M9 operating normally, and what does the handbook say the quality analysis is intended to assess?",
+    "source_machine": "M9",
+    "source_rid": "RID:ROUTE.QUALITY_STATION",
+    "author_expected": "Use quality analysis to assess station quality performance, including first-time quality, last-time quality, failures, rework and scrap.",
+    "author_key_terms": [
+      [
+        "quality analysis",
+        "quality"
+      ],
+      [
+        "ftq",
+        "ltq",
+        "rework",
+        "scrap",
+        "failures"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_013",
+    "category": "hybrid",
+    "qtype": "cycle_mean",
+    "machine": "M10",
+    "question": "For M10, what is the mean cycle time? In the handbook, what should be compared to understand technical capability versus actual production flow? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 5.01,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "p10"
+        ],
+        [
+          "p50",
+          "median",
+          "actual flow"
+        ]
+      ]
+    },
+    "author": "Author 3",
+    "source_question": "For M10, what is the mean cycle time? In the handbook, what should be compared to understand technical capability versus actual production flow?",
+    "source_machine": "M10",
+    "source_rid": "RID:TOOL.CTT.INTERPRETATION",
+    "author_expected": "Compare P10, which represents the faster or technical capability side of the distribution, with P50, which represents the median or typical actual flow.",
+    "author_key_terms": [
+      [
+        "p10"
+      ],
+      [
+        "p50",
+        "median",
+        "actual flow"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_014",
+    "category": "hybrid",
+    "qtype": "trend",
+    "machine": "M13",
+    "question": "Is M13's cycle time increasing, and which handbook method is intended to compare stations and locate the line bottleneck? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": true
+      },
+      "groups": [
+        [
+          "oee components"
+        ],
+        [
+          "constraint",
+          "slowest station"
+        ]
+      ]
+    },
+    "author": "Author 3",
+    "source_question": "Is M11's cycle time increasing, and which handbook method is intended to compare stations and locate the line bottleneck?",
+    "source_machine": "M11",
+    "source_rid": "RID:ROUTE.BOTTLENECK_LINE",
+    "author_expected": "Use the OEE components analysis to compare station performance and identify the slowest station that constrains the line.",
+    "author_key_terms": [
+      [
+        "oee components",
+        "compare stations"
+      ],
+      [
+        "bottleneck",
+        "constraint",
+        "slowest station"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_015",
+    "category": "hybrid",
+    "qtype": "diagnosis",
+    "machine": "M12",
+    "question": "Which variables are outside the nominal range on M12, and what does the handbook warn about combining data from parallel stations without proper grouping? List the variables first (or say none), then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "set",
+        "value": [
+          "cycle_time",
+          "temperature",
+          "torque",
+          "vibration"
+        ]
+      },
+      "groups": [
+        [
+          "machine grouping"
+        ],
+        [
+          "station identifier",
+          "nest"
+        ]
+      ]
+    },
+    "author": "Author 3",
+    "source_question": "Which variables are outside the nominal range on M12, and what does the handbook warn about combining data from parallel stations without proper grouping?",
+    "source_machine": "M12",
+    "source_rid": "RID:MIS.MACHINE_GROUPING",
+    "author_expected": "Parallel stations must be separated using the appropriate machine, station or nest grouping; mixing their streams can distort cycle-time calculations.",
+    "author_key_terms": [
+      [
+        "machine grouping",
+        "grouping"
+      ],
+      [
+        "parallel stations",
+        "station identifier",
+        "nest"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_016",
+    "category": "hybrid",
+    "qtype": "temperature_mean",
+    "machine": "M13",
+    "question": "What is the mean temperature on M13, and what does the handbook say a changeover analysis measures? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 69.99,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "changeover time"
+        ],
+        [
+          "setup",
+          "product change",
+          "model changeover",
+          "structural loss"
+        ]
+      ]
+    },
+    "author": "Author 3",
+    "source_question": "What is the mean temperature on M13, and what does the handbook say a changeover analysis measures?",
+    "source_machine": "M13",
+    "source_rid": "RID:TOOL.CHANGEOVER.INTERPRETATION",
+    "author_expected": "Changeover analysis describes the time associated with setup or product changes and helps interpret the resulting changeover-time output.",
+    "author_key_terms": [
+      [
+        "changeover analysis",
+        "changeover time"
+      ],
+      [
+        "setup",
+        "product change"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_017",
+    "category": "hybrid",
+    "qtype": "nominal",
+    "machine": "M1",
+    "question": "Is M1 operating normally, and what does the handbook identify as the difference between P10 and P50 when reading cycle-time results? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": true
+      },
+      "groups": [
+        [
+          "10th percentile"
+        ],
+        [
+          "50th percentile",
+          "median"
+        ]
+      ]
+    },
+    "author": "Author 3",
+    "source_question": "Is M1 operating normally, and what does the handbook identify as the difference between P10 and P50 when reading cycle-time results?",
+    "source_machine": "M1",
+    "source_rid": "RID:MIS.P10_P50",
+    "author_expected": "P10 and P50 are different percentiles and describe different parts of the cycle-time distribution; they should not be interpreted as the same measure.",
+    "author_key_terms": [
+      [
+        "p10",
+        "10th percentile"
+      ],
+      [
+        "p50",
+        "50th percentile",
+        "median"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_018",
+    "category": "hybrid",
+    "qtype": "any_range",
+    "machine": "M9",
+    "question": "Is M9 flagged with a variable out of range, and what does the handbook say advanced analytics can be used to investigate? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": true
+      },
+      "groups": [
+        [
+          "logistic regression"
+        ],
+        [
+          "relationship",
+          "influence",
+          "hypothesis test"
+        ]
+      ]
+    },
+    "author": "Author 3",
+    "source_question": "Is M2 flagged with a variable out of range, and what does the handbook say advanced analytics can be used to investigate?",
+    "source_machine": "M2",
+    "source_rid": "RID:TOOL.ADVANCED.OVERVIEW",
+    "author_expected": "Advanced analytics can investigate relationships between variables, quantify influence and test hypotheses, including analysis of binary outcomes.",
+    "author_key_terms": [
+      [
+        "advanced analytics",
+        "logistic regression"
+      ],
+      [
+        "relationship",
+        "influence",
+        "hypothesis test"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_019",
+    "category": "hybrid",
+    "qtype": "vibration_mean",
+    "machine": "M3",
+    "question": "When reviewing M3, what is its mean vibration? Based on the handbook, which analysis would you choose to examine the drivers associated with a quality outcome? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 2.01,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "auto random forest",
+          "autorf"
+        ],
+        [
+          "variable importance",
+          "influencing variables"
+        ]
+      ]
+    },
+    "author": "Author 4",
+    "source_question": "When reviewing M3, what is its mean vibration? Based on the handbook, which analysis would you choose to examine the drivers associated with a quality outcome?",
+    "source_machine": "M3",
+    "source_rid": "RID:ROUTE.DRIVERS_UNKNOWN_X",
+    "author_expected": "Use the Auto Random Forest driver analysis to screen variables associated with the outcome and review their relative importance as candidate drivers.",
+    "author_key_terms": [
+      [
+        "auto random forest",
+        "autorf"
+      ],
+      [
+        "drivers",
+        "variable importance",
+        "influencing variables"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_020",
+    "category": "hybrid",
+    "qtype": "anomaly",
+    "machine": "M9",
+    "question": "Has M9 experienced an anomaly, and what does the handbook say a high-importance machine-learning variable can and cannot tell us? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "association",
+          "not cause",
+          "validate",
+          "experiment"
+        ]
+      ]
+    },
+    "author": "Author 4",
+    "source_question": "Has M9 experienced an anomaly, and what does the handbook say a high-importance machine-learning variable can and cannot tell us?",
+    "source_machine": "M9",
+    "source_rid": "RID:MIS.ML_CAUSATION",
+    "author_expected": "High importance indicates a predictive association in the model; it does not prove that the variable causes the outcome. Validate it with process knowledge or experiments.",
+    "author_key_terms": [
+      [
+        "importance",
+        "high importance"
+      ],
+      [
+        "association",
+        "not cause",
+        "validate",
+        "experiment"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_021",
+    "category": "hybrid",
+    "qtype": "diagnosis",
+    "machine": "M10",
+    "question": "List the variables outside their nominal ranges for M10. What handbook step should be taken if cycle-time values from parallel machines look implausibly low? List the variables first (or say none), then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "set",
+        "value": [
+          "vibration"
+        ]
+      },
+      "groups": [
+        [
+          "ctt"
+        ],
+        [
+          "zero values",
+          "artifacts",
+          "grouping"
+        ]
+      ]
+    },
+    "author": "Author 4",
+    "source_question": "List the variables outside their nominal ranges for M10. What handbook step should be taken if cycle-time values from parallel machines look implausibly low?",
+    "source_machine": "M10",
+    "source_rid": "RID:TOOL.CTT.PITFALLS",
+    "author_expected": "Check for cycle-time artifacts such as zero values, drops or mixed populations, and verify that the underlying station data are correctly grouped.",
+    "author_key_terms": [
+      [
+        "cycle time",
+        "ctt"
+      ],
+      [
+        "zero values",
+        "artifacts",
+        "grouping",
+        "parallel machines"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_022",
+    "category": "hybrid",
+    "qtype": "torque_mean",
+    "machine": "M11",
+    "question": "What is the mean torque for M11, and which handbook analysis should be used to understand quality performance at this station? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 39.94,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "ftq",
+          "first time quality"
+        ],
+        [
+          "ltq",
+          "last time quality",
+          "rework"
+        ]
+      ]
+    },
+    "author": "Author 4",
+    "source_question": "What is the mean torque for M11, and which handbook analysis should be used to understand quality performance at this station?",
+    "source_machine": "M11",
+    "source_rid": "RID:TOOL.QUALITY.INTERPRETATION",
+    "author_expected": "Use the quality analysis interpretation to distinguish FTQ and LTQ and understand measures of first-time and last-time quality, including rework.",
+    "author_key_terms": [
+      [
+        "ftq",
+        "first time quality"
+      ],
+      [
+        "ltq",
+        "last time quality",
+        "rework"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_023",
+    "category": "hybrid",
+    "qtype": "trend",
+    "machine": "M12",
+    "question": "Is M12's cycle time increasing, and what does the handbook recommend as the next analytical step after a CTT review? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "oee",
+          "next step",
+          "workflow"
+        ]
+      ]
+    },
+    "author": "Author 4",
+    "source_question": "Is M12's cycle time increasing, and what does the handbook recommend as the next analytical step after a CTT review?",
+    "source_machine": "M12",
+    "source_rid": "RID:TOOL.CTT.WORKFLOW",
+    "author_expected": "After reviewing CTT, follow the defined workflow to continue the analysis, including moving from station cycle-time findings toward OEE where appropriate.",
+    "author_key_terms": [
+      [
+        "ctt",
+        "cycle time"
+      ],
+      [
+        "oee",
+        "next step",
+        "workflow"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_024",
+    "category": "hybrid",
+    "qtype": "nominal",
+    "machine": "M13",
+    "question": "Does M13 show normal operation, and what does the handbook say the base analytics tools can reveal about process data? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "pareto",
+          "histogram"
+        ],
+        [
+          "trend",
+          "correlation",
+          "distribution",
+          "variation"
+        ]
+      ]
+    },
+    "author": "Author 4",
+    "source_question": "Does M13 show normal operation, and what does the handbook say the base analytics tools can reveal about process data?",
+    "source_machine": "M13",
+    "source_rid": "RID:TOOL.BASE.OVERVIEW",
+    "author_expected": "Base analytics supports exploration of distributions, trends, correlations, Pareto patterns and variation, helping reveal dominant factors or multiple populations.",
+    "author_key_terms": [
+      [
+        "base analytics",
+        "pareto",
+        "histogram"
+      ],
+      [
+        "trend",
+        "correlation",
+        "distribution",
+        "variation"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_025",
+    "category": "hybrid",
+    "qtype": "cycle_mean",
+    "machine": "M1",
+    "question": "Report the mean cycle time for M1. Which handbook approach is appropriate when the objective is to compare OEE-related performance across stations and find the constraint? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 5.0,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "oee components"
+        ],
+        [
+          "bottleneck",
+          "compare stations",
+          "station performance"
+        ]
+      ]
+    },
+    "author": "Author 5",
+    "source_question": "Report the mean cycle time for M1. Which handbook approach is appropriate when the objective is to compare OEE-related performance across stations and find the constraint?",
+    "source_machine": "M1",
+    "source_rid": "RID:TOOL.OEECOMP.INTERPRETATION",
+    "author_expected": "Interpret the OEE components across stations and compare their performance measures to determine which station acts as the bottleneck.",
+    "author_key_terms": [
+      [
+        "oee components",
+        "oee"
+      ],
+      [
+        "bottleneck",
+        "compare stations",
+        "station performance"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_026",
+    "category": "hybrid",
+    "qtype": "temperature_range",
+    "machine": "M9",
+    "question": "Is M9's temperature outside its nominal range, and what does the handbook say monitoring is intended to detect over time? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": true,
+        "parameter": "temperature"
+      },
+      "groups": [
+        [
+          "spc"
+        ],
+        [
+          "changes",
+          "early warning",
+          "instability"
+        ]
+      ]
+    },
+    "author": "Author 5",
+    "source_question": "Is M2's temperature outside its nominal range, and what does the handbook say monitoring is intended to detect over time?",
+    "source_machine": "M2",
+    "source_rid": "RID:GLOBAL.MONITORING",
+    "author_expected": "Monitoring is intended to detect changes in process behavior and provide early warning of possible instability or abnormal conditions.",
+    "author_key_terms": [
+      [
+        "monitoring",
+        "spc"
+      ],
+      [
+        "changes",
+        "early warning",
+        "instability"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_027",
+    "category": "hybrid",
+    "qtype": "diagnosis",
+    "machine": "M9",
+    "question": "Which variables are outside range on M9, and what does the handbook say machine-learning methods such as random forest are used to identify? List the variables first (or say none), then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "set",
+        "value": [
+          "temperature"
+        ]
+      },
+      "groups": [
+        [
+          "patterns",
+          "variable importance",
+          "associated variables"
+        ]
+      ]
+    },
+    "author": "Author 5",
+    "source_question": "Which variables are outside range on M3, and what does the handbook say machine-learning methods such as random forest are used to identify?",
+    "source_machine": "M3",
+    "source_rid": "RID:TOOL.ML.OVERVIEW",
+    "author_expected": "Machine-learning methods can identify patterns and rank or assess variables associated with an outcome; their results require interpretation and do not alone establish causality.",
+    "author_key_terms": [
+      [
+        "machine learning",
+        "random forest"
+      ],
+      [
+        "patterns",
+        "variable importance",
+        "associated variables"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_028",
+    "category": "hybrid",
+    "qtype": "temperature_mean",
+    "machine": "M9",
+    "question": "What is the mean temperature of M9, and according to the handbook what is the role of the CTT analysis? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 76.95,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "cycle time"
+        ],
+        [
+          "station performance",
+          "time losses",
+          "flow"
+        ]
+      ]
+    },
+    "author": "Author 5",
+    "source_question": "What is the mean temperature of M9, and according to the handbook what is the role of the CTT analysis?",
+    "source_machine": "M9",
+    "source_rid": "RID:TOOL.CTT.OVERVIEW",
+    "author_expected": "CTT analysis examines cycle-time behavior and station performance, helping identify slow stations, time losses and flow-related issues.",
+    "author_key_terms": [
+      [
+        "ctt",
+        "cycle time"
+      ],
+      [
+        "station performance",
+        "time losses",
+        "flow"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_029",
+    "category": "hybrid",
+    "qtype": "nominal",
+    "machine": "M10",
+    "question": "Is M10 operating normally, and what does the handbook say the changeover output should be understood as measuring? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "changeover time",
+          "setup time"
+        ],
+        [
+          "product change",
+          "not cycle time",
+          "model changeover",
+          "part changeover"
+        ]
+      ]
+    },
+    "author": "Author 5",
+    "source_question": "Is M10 operating normally, and what does the handbook say the changeover output should be understood as measuring?",
+    "source_machine": "M10",
+    "source_rid": "RID:TOOL.CHANGEOVER.INTERPRETATION",
+    "author_expected": "The changeover output concerns time associated with setup or product changes; it should be interpreted as changeover time rather than ordinary station cycle time.",
+    "author_key_terms": [
+      [
+        "changeover time",
+        "setup time"
+      ],
+      [
+        "product change",
+        "not cycle time"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_030",
+    "category": "hybrid",
+    "qtype": "trend",
+    "machine": "M11",
+    "question": "Does M11 have an increasing cycle-time trend, and what does the handbook identify as the purpose of quality analysis? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "quality performance"
+        ],
+        [
+          "failures",
+          "rework",
+          "scrap",
+          "ftq",
+          "ltq"
+        ]
+      ]
+    },
+    "author": "Author 5",
+    "source_question": "Does M11 have an increasing cycle-time trend, and what does the handbook identify as the purpose of quality analysis?",
+    "source_machine": "M11",
+    "source_rid": "RID:ROUTE.QUALITY_STATION",
+    "author_expected": "Quality analysis evaluates quality performance at a station, including failures, rework, scrap and first-time or last-time quality measures.",
+    "author_key_terms": [
+      [
+        "quality analysis",
+        "quality performance"
+      ],
+      [
+        "failures",
+        "rework",
+        "scrap",
+        "ftq",
+        "ltq"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_031",
+    "category": "hybrid",
+    "qtype": "torque_mean",
+    "machine": "M12",
+    "question": "What's the average torque value for M12? And which handbook analysis would you use to see whether a station is slowing the production flow? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 39.94,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "ctt",
+          "cycle time"
+        ],
+        [
+          "station performance",
+          "time losses"
+        ]
+      ]
+    },
+    "author": "Author 6",
+    "source_question": "What's the average torque value for M12? And which handbook analysis would you use to see whether a station is slowing the production flow?",
+    "source_machine": "M12",
+    "source_rid": "RID:ROUTE.CTT_SINGLE_STATION",
+    "author_expected": "Use the single-station CTT analysis to examine cycle-time behavior, station performance and time losses at the selected machine.",
+    "author_key_terms": [
+      [
+        "ctt",
+        "cycle time"
+      ],
+      [
+        "station performance",
+        "flow",
+        "time losses"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_032",
+    "category": "hybrid",
+    "qtype": "anomaly",
+    "machine": "M13",
+    "question": "Is M13 showing an anomaly, and what does the handbook say the FTQ and LTQ measures each represent? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": false
+      },
+      "groups": [
+        [
+          "first time quality"
+        ],
+        [
+          "last time quality"
+        ]
+      ]
+    },
+    "author": "Author 6",
+    "source_question": "Is M13 showing an anomaly, and what does the handbook say the FTQ and LTQ measures each represent?",
+    "source_machine": "M13",
+    "source_rid": "RID:MIS.FTQ_LTQ",
+    "author_expected": "FTQ is first-time quality; LTQ is last-time quality. They are distinct measures and should not be confused or used interchangeably.",
+    "author_key_terms": [
+      [
+        "ftq",
+        "first time quality"
+      ],
+      [
+        "ltq",
+        "last time quality"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_033",
+    "category": "hybrid",
+    "qtype": "diagnosis",
+    "machine": "M1",
+    "question": "Which variables are out of range on M1, and what should be considered when two analyses use different filters or time windows? List the variables first (or say none), then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "set",
+        "value": []
+      },
+      "groups": [
+        [
+          "filter settings"
+        ],
+        [
+          "aligned",
+          "same period"
+        ]
+      ]
+    },
+    "author": "Author 6",
+    "source_question": "Which variables are out of range on M1, and what should be considered when two analyses use different filters or time windows?",
+    "source_machine": "M1",
+    "source_rid": "RID:GLOBAL.FILTERS",
+    "author_expected": "Results should be compared only when filters and time windows are aligned; different selections can explain differences between analysis outputs.",
+    "author_key_terms": [
+      [
+        "filters",
+        "filter settings"
+      ],
+      [
+        "time window",
+        "aligned",
+        "same period"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_034",
+    "category": "hybrid",
+    "qtype": "vibration_mean",
+    "machine": "M2",
+    "question": "Give the mean vibration for M2. According to the handbook, what is the main use of the OEE components analysis when looking at a production line? Give the value first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "number",
+        "value": 2.02,
+        "tolerance": 0.011
+      },
+      "groups": [
+        [
+          "compare stations"
+        ],
+        [
+          "bottleneck",
+          "line output",
+          "slowest station"
+        ]
+      ]
+    },
+    "author": "Author 6",
+    "source_question": "Give the mean vibration for M2. According to the handbook, what is the main use of the OEE components analysis when looking at a production line?",
+    "source_machine": "M2",
+    "source_rid": "RID:ROUTE.BOTTLENECK_LINE",
+    "author_expected": "It compares stations to find the slowest station or bottleneck that limits the line's overall output and indicates where improvement may be needed.",
+    "author_key_terms": [
+      [
+        "oee components",
+        "compare stations"
+      ],
+      [
+        "bottleneck",
+        "line output",
+        "slowest station"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_035",
+    "category": "hybrid",
+    "qtype": "nominal",
+    "machine": "M3",
+    "question": "Is M3 operating normally, and what does the handbook say about treating a control-chart alert as proof of the reason for a process change? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": true
+      },
+      "groups": [
+        [
+          "spc alert"
+        ],
+        [
+          "not proof",
+          "not root cause",
+          "investigate"
+        ]
+      ]
+    },
+    "author": "Author 6",
+    "source_question": "Is M3 operating normally, and what does the handbook say about treating a control-chart alert as proof of the reason for a process change?",
+    "source_machine": "M3",
+    "source_rid": "RID:MIS.SPC_ROOT_CAUSE",
+    "author_expected": "A control-chart alert is a signal of unusual process behavior, not proof of its cause; investigate the process to identify the underlying reason.",
+    "author_key_terms": [
+      [
+        "control chart",
+        "spc alert"
+      ],
+      [
+        "not proof",
+        "not root cause",
+        "investigate"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  },
+  {
+    "id": "HQ_036",
+    "category": "hybrid",
+    "qtype": "any_range",
+    "machine": "M9",
+    "question": "Does M9 have any variable outside its nominal range, and what does the handbook say the Auto Random Forest ranking is useful for? Answer Yes or No first, then answer the second part in one short sentence.",
+    "expected": {
+      "type": "hybrid",
+      "data": {
+        "type": "yesno",
+        "value": true
+      },
+      "groups": [
+        [
+          "importance score",
+          "variable importance"
+        ],
+        [
+          "predictive",
+          "not causation",
+          "not cause",
+          "statistical association",
+          "association"
+        ]
+      ]
+    },
+    "author": "Author 6",
+    "source_question": "Does M9 have any variable outside its nominal range, and what does the handbook say the Auto Random Forest ranking is useful for?",
+    "source_machine": "M9",
+    "source_rid": "RID:TOOL.AUTORF.INTERPRETATION",
+    "author_expected": "The ranking helps interpret which input variables are more influential or predictive in the model; it should be read as model importance, not proof of causation.",
+    "author_key_terms": [
+      [
+        "ranking",
+        "importance score",
+        "variable importance"
+      ],
+      [
+        "predictive",
+        "not causation",
+        "not cause"
+      ]
+    ],
+    "baseline_modes": [
+      "LLM",
+      "RAG",
+      "TOOL",
+      "PROPOSED",
+      "DATA",
+      "NO_VALIDATOR",
+      "NO_HANDBOOK",
+      "NEITHER"
+    ]
+  }
+]

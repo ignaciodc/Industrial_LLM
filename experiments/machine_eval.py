@@ -205,6 +205,26 @@ def score_no_data(answer):
     return "correct" if _abstains(answer) else "unparsed"
 
 
+def score_parts(sample, answer, lenient=False):
+    """Hybrid question: (outcome of the machine-data part, outcome of the handbook part)."""
+    if answer is None or not str(answer).strip():
+        return "unparsed", "unparsed"
+    exp = sample["expected"]
+    data = score({"qtype": sample["qtype"], "expected": exp["data"]}, answer, lenient)
+    return data, score_keywords(str(answer), {"groups": exp["groups"]})
+
+
+def _joint(data, manual):
+    """Correct only if both parts are; otherwise a wrong part makes the answer wrong."""
+    if data == "correct" and manual == "correct":
+        return "correct"
+    parts = (data, manual)
+    for o in ("wrong", "unparsed"):
+        if o in parts:
+            return o
+    return "abstain"
+
+
 def score(sample, answer, lenient=False):
     """Return the outcome of one answer for one benchmark sample."""
     if answer is None or not str(answer).strip():
@@ -212,6 +232,8 @@ def score(sample, answer, lenient=False):
     answer = str(answer)
     exp = sample["expected"]
     t = exp["type"]
+    if t == "hybrid":
+        return _joint(*score_parts(sample, answer, lenient))
     if t == "number":
         return score_number(answer, sample["qtype"], exp)
     if t == "yesno":
