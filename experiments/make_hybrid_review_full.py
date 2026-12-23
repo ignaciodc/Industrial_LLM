@@ -1,14 +1,14 @@
 """
 Blind-review sheets for the comparison PROPOSED vs NO_HANDBOOK on the handbook part of the hybrid set.
 
-    python -m experiments.make_hybrid_review_full OUT_DIR
+    python -m experiments.make_hybrid_review_full OUT_DIR [raw|chat]
 
-Main (raw) configuration, four models, 36 questions, two modes = 288 answers. The unit is the pair
+Main (raw) configuration (or, with "chat", the chat-template arm, 128 tokens), four models, 36 questions, two modes = 288 answers. The unit is the pair
 (model, question): both answers of a pair go to the same reviewer (so that the leniency of the reviewer
 applies equally to both modes) but appear far apart in the sheet. 15 pairs (30 answers) are given to
 both reviewers to measure agreement; the remaining pairs are split between them. Seed 2026.
 Writes Revision_ciega_2_Revisor_1.xlsx, Revision_ciega_2_Revisor_2.xlsx and (keep it away from the
-reviewers) clave_revision_ciega_2.csv.
+reviewers) clave_revision_ciega_2.csv; for "chat" the files are named Revision_ciega_3_* and clave_revision_ciega_3.csv.
 """
 import sys
 from pathlib import Path
@@ -24,7 +24,7 @@ N_COMMON = 15
 MODES = ("PROPOSED", "NO_HANDBOOK")
 
 INSTR = [
-    ("REVISIÓN CIEGA (2.ª fase): PARTE DEL MANUAL DE LAS PREGUNTAS HÍBRIDAS", True),
+    ("REVISIÓN CIEGA (fase 3, configuración con plantilla de chat): PARTE DEL MANUAL DE LAS PREGUNTAS HÍBRIDAS", True),
     ("", False),
     ("Para qué: es la comparación principal del conjunto híbrido (con manual frente a sin manual). Vuestro juicio es la medida; el puntuador automático no es fiable (lo comprobamos en la fase 1).", False),
     ("", False),
@@ -77,13 +77,14 @@ def write_sheet(path, rows):
     wb.save(path)
 
 
-def main(out_dir):
+def main(out_dir, config="raw"):
     import glob
     import json
+    phase = 2 if config == "raw" else 3
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     qs = {s["id"]: s for s in json.loads((HERE / "datasets" / "machine_benchmark_hybrid.json").read_text(encoding="utf-8"))}
-    df = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(str(HERE / "results" / "machine_benchmark_hybrid" / "machine_results_*.csv")))
+    df = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(str(HERE / ("results" if config == "raw" else "results_chat") / "machine_benchmark_hybrid" / "machine_results_*.csv")))
                     if "none" not in f], ignore_index=True)
     df = df[df["mode"].isin(MODES)].copy()
     df["answer"] = df["answer"].fillna("").astype(str)
@@ -96,16 +97,16 @@ def main(out_dir):
     key = []
     for rev, p in assign.items():
         sub = df.merge(p, on=["model", "question_id"]).sample(frac=1, random_state=SEED + rev).reset_index(drop=True)
-        sub["rid"] = [f"S{rev}{i:03d}" for i in range(1, len(sub) + 1)]
+        sub["rid"] = [f"{'S' if phase == 2 else 'T'}{rev}{i:03d}" for i in range(1, len(sub) + 1)]
         sub["reviewer"] = rev
         sub["common"] = [(m, q) in set(zip(common.model, common.question_id)) for m, q in zip(sub.model, sub.question_id)]
-        write_sheet(out_dir / f"Revision_ciega_2_Revisor_{rev}.xlsx", sub.to_dict("records"))
+        write_sheet(out_dir / f"Revision_ciega_{phase}_Revisor_{rev}.xlsx", sub.to_dict("records"))
         key.append(sub[["rid", "reviewer", "common", "question_id", "model", "mode", "outcome_data", "outcome_manual"]])
         print(f"reviewer {rev}: {len(sub)} answers")
-    pd.concat(key).to_csv(out_dir / "clave_revision_ciega_2.csv", index=False)
+    pd.concat(key).to_csv(out_dir / f"clave_revision_ciega_{phase}.csv", index=False)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         raise SystemExit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) == 3 else "raw")
