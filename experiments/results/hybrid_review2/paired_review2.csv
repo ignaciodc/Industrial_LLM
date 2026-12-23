@@ -1,0 +1,11 @@
+model,outcome,n,proposed,no_handbook,only_proposed,only_no_handbook,p_exact,proposed_ci,no_handbook_ci
+gemma-2-9b,handbook_ok,36,28,17,14,3,0.012725830078125,62-88,32-63
+gemma-2-9b,joint,36,23,15,11,3,0.057373046875,48-78,27-58
+hermes-3-8b,handbook_ok,36,22,15,10,3,0.09228515625,45-75,27-58
+hermes-3-8b,joint,36,18,13,8,3,0.2265625,34-66,22-52
+mistral-7b,handbook_ok,36,22,14,10,2,0.03857421875,45-75,25-55
+mistral-7b,joint,36,20,12,9,1,0.021484375,40-70,20-50
+qwen2.5-7b,handbook_ok,36,21,10,12,1,0.00341796875,42-73,16-44
+qwen2.5-7b,joint,36,17,9,9,1,0.021484375,32-63,14-41
+all,handbook_ok,144,93,56,46,9,4.336383137015787e-07,56-72,31-47
+all,joint,144,78,49,37,8,1.5374090196473844e-05,46-62,27-42
