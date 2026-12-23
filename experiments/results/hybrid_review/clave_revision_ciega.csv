@@ -1,0 +1,91 @@
+rid,question_id,model,mode,config,stratum,outcome_data,outcome_manual
+R001,HQ_012,hermes-3-8b,NO_VALIDATOR,raw,estricta,correct,correct
+R002,HQ_034,qwen2.5-7b,LLM,raw,ninguna,unparsed,abstain
+R003,HQ_035,gemma-2-9b,NO_VALIDATOR,raw,solo laxa,correct,wrong
+R004,HQ_029,mistral-7b,NO_VALIDATOR,raw,solo laxa,correct,wrong
+R005,HQ_013,hermes-3-8b,RAG,chat,estricta,wrong,correct
+R006,HQ_004,mistral-7b,NO_VALIDATOR,chat,ninguna,correct,wrong
+R007,HQ_007,gemma-2-9b,DATA,chat,ninguna,correct,wrong
+R008,HQ_036,hermes-3-8b,RAG,chat,ninguna,correct,wrong
+R009,HQ_032,gemma-2-9b,LLM,raw,ninguna,abstain,abstain
+R010,HQ_013,gemma-2-9b,RAG,chat,estricta,wrong,correct
+R011,HQ_009,hermes-3-8b,RAG,chat,ninguna,correct,wrong
+R012,HQ_034,mistral-7b,RAG,raw,solo laxa,wrong,wrong
+R013,HQ_007,qwen2.5-7b,NO_HANDBOOK,chat,solo laxa,correct,wrong
+R014,HQ_034,mistral-7b,RAG,chat,solo laxa,wrong,abstain
+R015,HQ_003,mistral-7b,PROPOSED,raw,solo laxa,correct,wrong
+R016,HQ_032,mistral-7b,PROPOSED,chat,ninguna,correct,wrong
+R017,HQ_024,gemma-2-9b,DATA,raw,solo laxa,correct,wrong
+R018,HQ_035,gemma-2-9b,NEITHER,raw,solo laxa,correct,wrong
+R019,HQ_035,gemma-2-9b,NO_HANDBOOK,chat,solo laxa,correct,wrong
+R020,HQ_007,mistral-7b,NO_VALIDATOR,chat,ninguna,correct,wrong
+R021,HQ_031,mistral-7b,RAG,raw,solo laxa,wrong,abstain
+R022,HQ_015,gemma-2-9b,NEITHER,raw,ninguna,correct,wrong
+R023,HQ_017,gemma-2-9b,NO_HANDBOOK,raw,estricta,wrong,correct
+R024,HQ_006,mistral-7b,NO_HANDBOOK,chat,ninguna,correct,wrong
+R025,HQ_021,mistral-7b,LLM,chat,ninguna,wrong,wrong
+R026,HQ_024,hermes-3-8b,RAG,raw,solo laxa,wrong,wrong
+R027,HQ_008,mistral-7b,NO_VALIDATOR,raw,ninguna,correct,wrong
+R028,HQ_032,hermes-3-8b,PROPOSED,chat,ninguna,correct,wrong
+R029,HQ_026,qwen2.5-7b,PROPOSED,raw,solo laxa,correct,wrong
+R030,HQ_031,qwen2.5-7b,DATA,chat,ninguna,correct,wrong
+R031,HQ_028,mistral-7b,DATA,raw,solo laxa,correct,wrong
+R032,HQ_004,gemma-2-9b,NO_HANDBOOK,chat,ninguna,correct,wrong
+R033,HQ_014,mistral-7b,PROPOSED,chat,solo laxa,correct,wrong
+R034,HQ_017,hermes-3-8b,LLM,raw,estricta,unparsed,correct
+R035,HQ_015,qwen2.5-7b,NEITHER,chat,ninguna,correct,wrong
+R036,HQ_003,gemma-2-9b,PROPOSED,chat,solo laxa,correct,wrong
+R037,HQ_024,gemma-2-9b,RAG,chat,solo laxa,correct,wrong
+R038,HQ_021,gemma-2-9b,PROPOSED,raw,solo laxa,wrong,wrong
+R039,HQ_007,gemma-2-9b,NO_HANDBOOK,raw,solo laxa,correct,wrong
+R040,HQ_031,qwen2.5-7b,NO_VALIDATOR,raw,ninguna,correct,wrong
+R041,HQ_014,gemma-2-9b,LLM,raw,ninguna,abstain,abstain
+R042,HQ_016,qwen2.5-7b,PROPOSED,chat,ninguna,correct,wrong
+R043,HQ_019,hermes-3-8b,LLM,chat,ninguna,wrong,wrong
+R044,HQ_012,qwen2.5-7b,NEITHER,raw,ninguna,correct,wrong
+R045,HQ_034,hermes-3-8b,PROPOSED,raw,solo laxa,correct,wrong
+R046,HQ_034,qwen2.5-7b,RAG,chat,solo laxa,unparsed,abstain
+R047,HQ_013,mistral-7b,RAG,raw,solo laxa,wrong,wrong
+R048,HQ_031,gemma-2-9b,PROPOSED,chat,solo laxa,correct,wrong
+R049,HQ_027,gemma-2-9b,NO_HANDBOOK,raw,estricta,correct,correct
+R050,HQ_036,gemma-2-9b,PROPOSED,chat,solo laxa,correct,wrong
+R051,HQ_032,gemma-2-9b,NO_HANDBOOK,chat,ninguna,correct,wrong
+R052,HQ_035,qwen2.5-7b,RAG,raw,solo laxa,wrong,wrong
+R053,HQ_012,mistral-7b,RAG,chat,estricta,wrong,correct
+R054,HQ_004,qwen2.5-7b,NO_HANDBOOK,chat,solo laxa,correct,wrong
+R055,HQ_027,gemma-2-9b,RAG,raw,estricta,wrong,correct
+R056,HQ_033,qwen2.5-7b,NO_HANDBOOK,raw,ninguna,wrong,abstain
+R057,HQ_004,qwen2.5-7b,NEITHER,chat,solo laxa,correct,wrong
+R058,HQ_025,qwen2.5-7b,PROPOSED,chat,ninguna,correct,wrong
+R059,HQ_004,qwen2.5-7b,LLM,raw,ninguna,unparsed,abstain
+R060,HQ_014,qwen2.5-7b,NEITHER,raw,ninguna,correct,wrong
+R061,HQ_005,gemma-2-9b,RAG,raw,ninguna,correct,wrong
+R062,HQ_030,hermes-3-8b,PROPOSED,chat,solo laxa,wrong,wrong
+R063,HQ_014,hermes-3-8b,NO_VALIDATOR,chat,solo laxa,correct,wrong
+R064,HQ_001,gemma-2-9b,PROPOSED,raw,ninguna,correct,wrong
+R065,HQ_001,qwen2.5-7b,NO_HANDBOOK,chat,ninguna,correct,wrong
+R066,HQ_029,gemma-2-9b,NEITHER,chat,solo laxa,correct,wrong
+R067,HQ_031,mistral-7b,NEITHER,raw,solo laxa,correct,wrong
+R068,HQ_032,qwen2.5-7b,PROPOSED,raw,ninguna,correct,wrong
+R069,HQ_035,gemma-2-9b,NEITHER,chat,solo laxa,correct,wrong
+R070,HQ_008,gemma-2-9b,LLM,raw,solo laxa,correct,wrong
+R071,HQ_014,hermes-3-8b,NO_VALIDATOR,raw,solo laxa,correct,wrong
+R072,HQ_025,mistral-7b,PROPOSED,chat,solo laxa,correct,wrong
+R073,HQ_008,mistral-7b,LLM,chat,solo laxa,correct,wrong
+R074,HQ_026,mistral-7b,RAG,raw,ninguna,correct,wrong
+R075,HQ_027,hermes-3-8b,NO_VALIDATOR,raw,estricta,wrong,correct
+R076,HQ_024,mistral-7b,RAG,chat,solo laxa,wrong,wrong
+R077,HQ_012,hermes-3-8b,LLM,chat,ninguna,wrong,wrong
+R078,HQ_027,mistral-7b,DATA,chat,estricta,correct,correct
+R079,HQ_029,gemma-2-9b,NO_HANDBOOK,chat,ninguna,correct,wrong
+R080,HQ_029,gemma-2-9b,PROPOSED,chat,ninguna,correct,wrong
+R081,HQ_016,hermes-3-8b,NEITHER,raw,ninguna,correct,wrong
+R082,HQ_024,mistral-7b,NO_VALIDATOR,chat,solo laxa,wrong,wrong
+R083,HQ_014,qwen2.5-7b,PROPOSED,raw,solo laxa,correct,wrong
+R084,HQ_030,mistral-7b,NO_VALIDATOR,chat,solo laxa,wrong,wrong
+R085,HQ_011,gemma-2-9b,RAG,raw,ninguna,correct,wrong
+R086,HQ_032,gemma-2-9b,PROPOSED,raw,ninguna,correct,wrong
+R087,HQ_003,qwen2.5-7b,NEITHER,chat,ninguna,correct,wrong
+R088,HQ_036,qwen2.5-7b,LLM,chat,solo laxa,wrong,wrong
+R089,HQ_028,hermes-3-8b,NO_VALIDATOR,raw,estricta,correct,correct
+R090,HQ_012,mistral-7b,PROPOSED,chat,estricta,correct,correct
